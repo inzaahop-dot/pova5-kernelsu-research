@@ -424,3 +424,45 @@ A second-pass inspection of the exact workflow and profile files refines section
 The pipeline has a useful exact GKI branch target and a KSUN integration recipe, and the stock release suffix overlap is a useful clue that both devices may share a common GKI release lineage. However, the `lake` profile mapping is not evidence that the generated image supports LH7n. The pipeline is still generic GKI output, and its AnyKernel3 artifact must not be treated as a POVA 5-compatible package.
 
 The decisive unresolved items remain LH7n-specific KMI/module compatibility, DTB/DTBO and boot/vendor_boot integration, and exact stock V782 source/build provenance. No workflow was triggered, no artifact was downloaded, and no device image was changed or flashed.
+
+
+## 17. OnePlus Pad Go MT6789 / 5.10.209 KSUN source lead (2026-12-15)
+
+A more device-relevant public source lead was found through the WildKernels OnePlus build matrix.
+
+### Exact source and build references
+
+- Official kernel source: https://github.com/OnePlusOSS/android_kernel_oneplus_mt6789/tree/oneplus/mt6789_u_14.0.0_onepluspad_go
+- Official kernel Makefile on that branch reports:
+  `VERSION = 5`, `PATCHLEVEL = 10`, `SUBLEVEL = 209`.
+- WildKernels device profile: https://github.com/WildKernels/OnePlus_KernelSU_SUSFS/blob/main/configs/a14/OP-PAD-GO.json
+- WildKernels manifest: https://github.com/WildKernels/OnePlus_KernelSU_SUSFS/blob/main/manifests/a14/oneplus_pad_go_u.xml
+- WildKernels build workflow: https://github.com/WildKernels/OnePlus_KernelSU_SUSFS/blob/main/.github/workflows/build-kernel-release.yml
+- WildKernels build action: https://github.com/WildKernels/OnePlus_KernelSU_SUSFS/blob/main/.github/actions/build-kernel/action.yml
+
+### What is confirmed
+
+1. OnePlus Pad Go is identified in the profile as Helio G99 / MT6789, Android 14 userspace, Android 12 kernel branch, Linux 5.10.
+2. The manifest fetches the OnePlusOSS MT6789 kernel source branch `oneplus/mt6789_u_14.0.0_onepluspad_go`, plus a separate OnePlus MT6789 kernel-modules repository.
+3. The same source branch's Makefile reports Linux 5.10.209, matching the user's stock kernel sublevel.
+4. WildKernels' action has an explicit `KSUN` selection path and injects `CONFIG_KSU=y`, then applies SUSFS patches when enabled.
+5. The profile enables many optional changes (SUSFS, optimization, DroidSpaces-related changes, BBG, BBR/BBRv3, TTL, IP set, NTSync, USB/ADB gate, SDP charging). It is not a minimal KSUN-only recipe.
+6. WildKernels' compatibility page states that its kernels are built on OnePlus official source and are expected to work only on stock OnePlus ROMs. Its verified cross-brand device list does not include TECNO LH7n or POVA 5.
+
+### Why this is useful for LH7n research
+
+This is a substantially better MT6789/5.10.209 source reference than a generic Google GKI image pipeline: it is a full MediaTek/OnePlus kernel source tree with a working KSUN build path. It can help identify the KSUN integration method and compare common MT6789 driver families.
+
+### Why it is not a POVA 5 kernel
+
+- OnePlus Pad Go and TECNO POVA 5 are different devices, despite sharing MT6789/Helio G99 and kernel sublevel.
+- The OnePlus tree includes OnePlus/Oplus-specific device drivers, configuration, interfaces, modules and hardware assumptions.
+- Its companion module repository is for OnePlus Pad Go, not TECNO LH7n.
+- No evidence was found that its DTB/DTBO, vendor modules, boot/vendor_boot ramdisk, or KMI match the user's HiOS V782 firmware.
+- The WildKernels compatibility page explicitly limits expected compatibility to stock OnePlus ROMs and does not list LH7n as a verified cross-brand device.
+
+### Current assessment
+
+Keep this source as a **MT6789 + Linux 5.10.209 KSUN integration reference**, not as a candidate image to install. It gives us a practical way to study how KSUN is integrated into a MediaTek vendor kernel, but does not establish a safe route to replace or patch the user's stock kernel. The next static comparison should focus on the OnePlus and LH7n source/config boundaries and vendor module/KMI evidence; do not transplant the OnePlus device modules or boot artifacts.
+
+No build was triggered, no binary was downloaded, and no device image was changed or flashed.
