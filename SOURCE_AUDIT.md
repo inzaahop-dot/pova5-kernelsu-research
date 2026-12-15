@@ -466,3 +466,49 @@ This is a substantially better MT6789/5.10.209 source reference than a generic G
 Keep this source as a **MT6789 + Linux 5.10.209 KSUN integration reference**, not as a candidate image to install. It gives us a practical way to study how KSUN is integrated into a MediaTek vendor kernel, but does not establish a safe route to replace or patch the user's stock kernel. The next static comparison should focus on the OnePlus and LH7n source/config boundaries and vendor module/KMI evidence; do not transplant the OnePlus device modules or boot artifacts.
 
 No build was triggered, no binary was downloaded, and no device image was changed or flashed.
+
+
+## 18. Static comparison: OnePlus Pad Go MT6789 source vs Millennium LH7n device layout (2026-12-15)
+
+### OnePlus source configuration findings
+
+Reviewed the official OnePlus branch:
+`OnePlusOSS/android_kernel_oneplus_mt6789`, ref `oneplus/mt6789_u_14.0.0_onepluspad_go`.
+
+- Its Makefile explicitly reports Linux 5.10.209.
+- The fetched `arch/arm64/configs/gki_defconfig` contains `CONFIG_KPROBES=y`, `CONFIG_MODULES=y`, `CONFIG_MODULE_UNLOAD=y`, and `CONFIG_MODVERSIONS=y`.
+- That generic GKI defconfig does not contain a `CONFIG_KSU` entry in the fetched file. WildKernels' build action separately selects KSUN and performs its KSUN integration; therefore the source defconfig alone is not the whole build configuration.
+- The source tree includes MediaTek MTK GPU configuration and driver infrastructure, including `CONFIG_MTK_GPU_SUPPORT` and `CONFIG_MTK_GPU_MT6789_SUPPORT` symbols in its GPU Kconfig.
+- The WildKernels Pad Go profile is not KSUN-only: it enables SUSFS, optimization, DS/BBG/BBR/BBRv3, TTL, IP set, NTSync and other optional features. It must not be treated as a minimal transplant recipe.
+- The Pad Go manifest fetches both `android_kernel_oneplus_mt6789` and a separate `android_kernel_modules_oneplus_mt6789` repository at the Pad Go branch. This is another sign that its source/module package is device-specific.
+
+### Millennium LH7n layout findings
+
+Reviewed Millennium's LH7n `BoardConfig.mk` and kernel-assets branch `sixteen-mck`.
+
+- LH7n build configuration selects a common GKI `Image.gz` from `device/millennium/common-kernel/chihiro`.
+- LH7n DTB and DTBO are supplied separately from `android_device_tecno_LH7n-kernel`.
+- LH7n vendor ramdisk modules and vendor_dlkm modules are loaded from separate device-specific lists.
+- The LH7n module set contains tightly connected MediaTek/Transsion components, including `mali_kbase_mt6789.ko`, `ged.ko`, `gpueb.ko`, `mtk_gpu_hal.ko`, `mtk_gpufreq_wrapper.ko`, `mtk_gpu_qos.ko`, `fpsgo.ko`, `mtk_fpsgo.ko`, `cpufreq_sugov_ext.ko`, `scheduler.ko`, `cpuqos_v3.ko`, `mtk_core_ctl.ko`, camera, audio, modem, thermal, display and Transsion-specific modules.
+- `modules.dep` confirms cross-dependencies among GPU, FPSGO, CPU/power and thermal modules. These dependencies make compatibility with the kernel's exported symbols and KMI essential.
+
+### What can and cannot be carried across
+
+**Potentially reusable research knowledge:**
+- KSUN's kernel-side integration method and configuration requirements.
+- The generic KPROBES/MODULES/MODVERSIONS capability checklist.
+- The MT6789 driver family names and subsystem boundaries for comparison.
+
+**Not established as reusable:**
+- OnePlus Pad Go defconfig values as a complete LH7n config.
+- OnePlus DTB/DTBO, vendor modules, module load order, module dependencies, boot image or vendor_boot contents.
+- OnePlus kernel's exported symbol CRCs/KMI matching HiOS V782.
+- A working cross-brand boot configuration.
+
+### Updated assessment
+
+The strongest architecture lead remains Millennium's LH7n device tree plus its common GKI kernel base, while the OnePlus Pad Go tree is a useful MT6789/5.10.209 reference for understanding MediaTek code and KSUN integration. They are different kernel packaging/source layouts: OnePlus supplies a device-specific MTK kernel and matching module repository, whereas Millennium's LH7n build uses a shared GKI Image with separate LH7n DTB/DTBO and vendor modules.
+
+The safest research direction is therefore to keep LH7n's own DTB/DTBO and vendor-module/KMI boundary intact and investigate KSUN integration against the correct common-kernel source lineage. No evidence currently proves that the OnePlus kernel can replace the Millennium common GKI image or the user's V782 stock kernel.
+
+No build was triggered, no binary was downloaded, and no device image was changed or flashed.
