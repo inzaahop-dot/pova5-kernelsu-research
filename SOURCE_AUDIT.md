@@ -721,3 +721,27 @@ This is another useful MTK source reference, but neither branch matches stock 5.
 5. Exact TECNO LH7n V782 local source delta and stock KMI data: still missing.
 
 No kernel was built, downloaded, repacked, or flashed.
+
+
+## 24. Chihiro lineage: direct LH7n targeting and KSUN status (2026-12-15)
+
+The README of `MillenniumOSS/android_device_millennium_common-kernel` on branch `seventeen` explicitly documents:
+
+- `chihiro/Image.gz` is built from `MillenniumOSS/android_kernel_common_android12-5.10`, branch `chihiro-rebase`.
+- Chihiro is intended for devices that cannot handle MGLRU and explicitly lists LH7n, LG7n, X678B and CK7n.
+- Yuuka is described as device-picky and confirmed stable only on LG8n.
+- README tells builders to use the LH7n device-tree commit `fb2acc585b56ff5c25ebe8ba5400755b8fa63629` as a reference and set `LOCAL_KERNEL` to the Chihiro prebuilt path.
+
+Source: https://github.com/MillenniumOSS/android_device_millennium_common-kernel/blob/seventeen/README.md
+
+The referenced LH7n BoardConfig at that commit confirms the architecture: GKI kernel image is supplied through `COMMON_GKI_PATH`, while LH7n DTB/DTBO and ramdisk/vendor_dlkm modules are supplied from the separate LH7n kernel-assets tree. This is strong evidence for the community-ROM build layout, not proof of compatibility with stock HiOS V782.
+
+### Chihiro branch/version and KSUN checks
+
+- `MillenniumOSS/android_kernel_common_android12-5.10` branch `chihiro-rebase` Makefile reports Linux 5.10.257.
+- Its `gki_defconfig` uses local version `-KagamiChihiro-MillenniumTeam`.
+- GitHub code search for `CONFIG_KSU` and `KernelSU` in that repository returned no indexed matches; commit search for `KernelSU` returned none.
+- These negative search results do not prove absence of an external build-time patch, but no built-in KSUN integration was verified.
+- Do not conflate this older repository's `chihiro-rebase` (5.10.257) / `chihiro-main` (5.10.260) with branches in the separate newer `android_kernel_common_millennium_android12-5.10` repository.
+
+Assessment: Chihiro is the best directly documented Millennium GKI lineage for LH7n found so far, but its inspected source is newer than stock 5.10.209 and does not establish stock V782 KMI compatibility. No image was built, downloaded, modified, repacked, booted or flashed.
