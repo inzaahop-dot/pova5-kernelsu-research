@@ -152,3 +152,14 @@ This confirms a GKI-based community ROM layout exists for LH7n. It does **not** 
 Public LH7n kernel-assets metadata exposes module load/dependency lists but not the symbol CRC/export data or module vermagic required for a real KMI comparison. The Millennium `android12-5.10` common branch is 5.10.260 and is distinct from the `chihiro` image selected by the LH7n BoardConfig. The known `chihiro-rebase` source line is 5.10.257, so it is relevant platform research but not a proven replacement for stock 5.10.209 V782.
 
 Research priority: inspect the LH7n-specific `chihiro` kernel source and its KSUN integration history; retain stock V782 as the compatibility reference. Do not treat generic 5.10.209 KSUN build artifacts as compatible with LH7n.
+
+
+## Millennium Chihiro source pin — corrected status (2026-12-15)
+
+A fresh check of the latest Millennium common-prebuilt update commit `992ccd685dcec356a3348e22b679750dcef2751e` shows that its Chihiro image is pinned to source branch `chihiro-main`, commit `64f3fa590c50062bfba48099084a218be27ce7db` in `MillenniumOSS/android_kernel_common_millennium_android12-5.10`.
+
+The pinned branch Makefile reports Linux **5.10.275**, not 5.10.209. Its fetched GKI defconfig enables KPROBES, MODULES, MODVERSIONS, CFI and full LTO. No CONFIG_KSU entry or direct KSUN integration was verified in the inspected branch/config.
+
+The common-prebuilt README still points to the older `chihiro-rebase` branch (5.10.257), so its prose is stale relative to the later prebuilt update commit message. Treat `chihiro-main` at the pinned commit as the current verified prebuilt source lineage.
+
+This strengthens the evidence that Millennium has an LH7n-targeted common GKI architecture, but it does not make the 5.10.275 kernel a replacement for stock V782 5.10.209. KSUN integration and exact stock KMI/module compatibility remain unverified. Research-only; do not flash.
