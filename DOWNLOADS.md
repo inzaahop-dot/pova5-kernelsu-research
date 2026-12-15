@@ -30,3 +30,26 @@
 - Не заявлена готовая KSUN-сборка для POVA 5.
 
 SHA-256 подтверждает целостность файла относительно опубликованного хеша, но не безопасность и не совместимость.
+
+
+## 5. Mahiru Rose 5.0.2 KSUN — community-reported LH7n candidate
+
+Community posts identify the Mahiru GKI Kernel v5.0.2 Rose Main/KSUN variant as containing KernelSU Next 1.1.1 and SUSFS 1.5.11, with LH7n explicitly listed among tested devices. This is the most relevant candidate found so far for the POVA 5 model.
+
+- Community post: https://t.me/s/pova5series?q=%23Kernel
+- Archive discussion: https://4pda.to/forum/index.php?showtopic=1081529&st=5500
+- Exact file name previously reported by the user: `Mahiru-v5.0.2-Rose-KSUN.zip`
+- Reported size in the forum index: approximately 18.99 MB.
+- Status: **not yet verified against the user's local archive or firmware build 250416V782**.
+
+No direct release asset URL or verified SHA-256 for this exact Rose ZIP has been established here. Do not substitute the unrelated Mahiru Snowdrop KWS/VNL releases. Before considering any installation, inspect the exact local ZIP, its installer script, kernel release, target partitions, and checksum.
+
+## 6. MillenniumOSS source trees
+
+- LH7n device tree: https://github.com/MillenniumOSS/android_device_tecno_LH7n
+- LH7n prebuilt device kernel files: https://github.com/MillenniumOSS/android_device_tecno_LH7n-kernel
+- Common prebuilt kernel tree: https://github.com/MillenniumOSS/android_device_millennium_common-kernel
+- Common kernel source: https://github.com/MillenniumOSS/android_kernel_common_android12-5.10
+- Detailed audit: [SOURCE_AUDIT.md](SOURCE_AUDIT.md)
+
+Note: Chihiro is identified as a 5.10.257 kernel for LH7n-family custom ROM builds; the user's stock kernel is 5.10.209. These are not interchangeable.
