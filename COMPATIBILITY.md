@@ -113,3 +113,28 @@ https://github.com/MillenniumOSS/mahiru_releases/releases/tag/v6.0-Snowdrop
 A community report lists LH7n among tested devices. This makes Mahiru a more relevant candidate than a OnePlus-specific ZIP. However, the user's stock kernel is `5.10.209-android12-9`, and the target firmware is `LH7n-H894LM-U-RU-250416V782`. Community testing on the same model does not prove compatibility with this exact firmware build.
 
 **Current decision:** do not flash yet. The exact ZIP must be inspected for its installer logic, expected partitions, kernel release assumptions, and whether it replaces boot/vendor_boot or other components. Then compare its kernel and vendor module expectations with the user's own images. The user's previously downloaded v5.0.2 Rose archive has not been available for byte-level inspection in this session.
+
+
+## Rama982 kernel history — LH7n evidence vs exact 5.10.209 (2026-12-15)
+
+A separate audit found useful historical evidence:
+
+- Rama982 Custom Kernel + GPU OC v1.3b is explicitly listed for POVA 5 (LH7n) and Transsion MT6789; its base is Linux 5.10.201.
+- Rama982 GKI v1.9 (5.10.208) is listed with LH7n in the supported-device list.
+- Rama982 GKI v1.14 (5.10.214) appears in the POVA 5 community channel with the LH7n tag.
+- Rama982 GKI v1.11 is indeed listed as Linux 5.10.209 and KernelSU v0.8.1, but the post describing that exact release is in the Infinix Note 30 thread and does not itself confirm LH7n support.
+
+Sources:
+- https://4pda.to/forum/index.php?showtopic=1073974&st=380
+- https://4pda.to/forum/index.php?showtopic=1073974&st=880
+- https://4pda.to/forum/index.php?showtopic=1073974&st=1560
+- https://t.me/s/pova5series?q=%23Kernel
+- https://sourceforge.net/projects/rama982/files/KERNEL/
+
+### Compatibility conclusion
+
+Rama982 has a documented history of kernels for LH7n/MT6789. However, the exact 5.10.209 v1.11 release is only a Linux-version match in the evidence currently available; do not label it as LH7n-compatible without direct release or device-test evidence.
+
+The user's stock release is `LH7n-H894LM-U-RU-250416V782`, kernel `5.10.209-android12-9-00016-g7c6bbcca33e1-ab12029497`. None of the community reports above validates that exact firmware build.
+
+**Status remains research-only.** No ZIP should be treated as a safe drop-in replacement based only on Linux version, device-family history, or a generic GKI label.
