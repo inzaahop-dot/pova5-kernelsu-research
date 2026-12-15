@@ -297,3 +297,31 @@ This is the strongest exact-version GKI source/build lead found so far for furth
 It is **not** a ready-to-use POVA 5 kernel and does not justify using its boot image on LH7n. Device-specific integration and compatibility remain unverified.
 
 No workflow was triggered, no artifact was built or downloaded, and no device image was changed or flashed.
+
+
+## 12. LH7n device-tree confirms split GKI + MediaTek module dependency (2026-12-15)
+
+Inspected MillenniumOSS device tree at commit `996797e841abdbb73c1cc2b5579b384ad8be1efc`:
+
+- Source: https://github.com/MillenniumOSS/android_device_tecno_LH7n/blob/996797e841abdbb73c1cc2b5579b384ad8be1efc/BoardConfig.mk
+- Declares `BOARD_BOOT_HEADER_VERSION := 4`, `BOARD_USES_GENERIC_KERNEL_IMAGE := true`, `BOARD_KERNEL_SEPARATED_DTBO := true`, and `BOARD_INCLUDE_DTB_IN_BOOTIMG := true`.
+- Selects `LOCAL_KERNEL := $(COMMON_GKI_PATH)/chihiro/Image.gz`.
+- Separately supplies vendor-ramdisk modules and vendor_dlkm modules from the LH7n kernel-assets repository.
+- Uses prebuilt DTBO and DTB assets from the LH7n kernel-assets repository.
+- Sets platform `mt6789` and partition sizes of 64 MiB for boot and vendor_boot, 8 MiB for DTBO.
+
+The matching kernel-assets metadata:
+- https://github.com/MillenniumOSS/android_device_tecno_LH7n-kernel/blob/6c49453ea43dca1e514ca22230b3a42e88a6234c/vendor_dlkm/modules.load
+- https://github.com/MillenniumOSS/android_device_tecno_LH7n-kernel/blob/6c49453ea43dca1e514ca22230b3a42e88a6234c/vendor_dlkm/modules.dep
+- The vendor_dlkm list includes MTK-specific modules for Mali/GPU, GED, FPSGO, cpufreq_sugov_ext, thermal, audio, modem/CCCI, camera and other MT6789 subsystems.
+- The ramdisk module list includes MT6789 clocks, IOMMU, display, storage, PMIC, USB and other platform drivers.
+
+### Interpretation
+
+This is concrete evidence that the community LH7n ROM build uses a generic/common GKI kernel image together with a device-specific module/DTB/DTBO set. It makes the GKI route technically relevant to LH7n.
+
+However, this does not prove that Google's 5.10.209 (2024-05) build pipeline is interchangeable with the Millennium `chihiro` kernel, nor that the exact stock V782 module binaries will load against an arbitrary 5.10.209 GKI build. The device-tree is a community ROM configuration, not a validation report for stock HiOS V782.
+
+No exact KMI comparison was possible from public text metadata alone. A defensible comparison requires the stock kernel's `Module.symvers`/exported symbol CRCs and the corresponding vendor module `vermagic`/symbol-version requirements, or equivalent build outputs. Kernel release text alone is insufficient.
+
+No build, download, boot image change, or flash was performed.
