@@ -103,3 +103,13 @@ https://github.com/WildKernels/OnePlus_KernelSU_SUSFS/releases/download/v2.4.0-r
 Mahiru Rose 5.0.2 KSUN — главный найденный кандидат, поскольку опубликован как протестированный на LH7n. MillenniumOSS Chihiro — полезный источник для понимания device tree, DTB/DTBO и модулей, но его ветка 5.10.257 не совпадает с текущим стоковым 5.10.209.
 
 **Ни один из этих фактов сам по себе не даёт разрешения прошивать пакет на текущую систему.** Сначала нужно проверить точный ZIP (его содержимое, install script, целевые разделы, kernel release и контрольную сумму) и сопоставить его с сохранёнными стоковыми образами.
+
+
+## Mahiru GKI — better LH7n lead, still unverified for HiOS V782
+
+The Mahiru v6.0 Snowdrop release publishes a distinct `Mahiru-v6.0-Snowdrop-KSUN.zip` built for Android 12 / 5.10 GKI devices. Its release notes identify KernelSU Next 1.1.1, SusFS 1.5.2+ R23, Linux 5.10.246, and AOSP Clang 19.0.1:
+https://github.com/MillenniumOSS/mahiru_releases/releases/tag/v6.0-Snowdrop
+
+A community report lists LH7n among tested devices. This makes Mahiru a more relevant candidate than a OnePlus-specific ZIP. However, the user's stock kernel is `5.10.209-android12-9`, and the target firmware is `LH7n-H894LM-U-RU-250416V782`. Community testing on the same model does not prove compatibility with this exact firmware build.
+
+**Current decision:** do not flash yet. The exact ZIP must be inspected for its installer logic, expected partitions, kernel release assumptions, and whether it replaces boot/vendor_boot or other components. Then compare its kernel and vendor module expectations with the user's own images. The user's previously downloaded v5.0.2 Rose archive has not been available for byte-level inspection in this session.
