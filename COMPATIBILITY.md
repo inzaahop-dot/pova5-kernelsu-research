@@ -477,3 +477,29 @@ A read-only search of the public Millennium common-kernel repository for `KSU`, 
 - The later Snowdrop source branches must not be retroactively treated as the source for Rose 5.0.2.
 
 Conclusion: Mahiru Rose 5.0.2 remains the strongest public evidence of LH7n model testing, but it is not a verified compatibility match for stock HiOS V782. Keep the project at static research only; do not alter boot, vendor_boot, DTB, DTBO, or installed modules.
+
+
+
+## Mahiru Rose 5.0.2 vs later Snowdrop source: provenance check (2026-12-15)
+
+The Mahiru v5.0.2 Rose announcement is strong model-level evidence: it explicitly lists LH7n among tested devices and says the Main variant contains KernelSU Next 1.1.1 + SusFS 1.5.11. It also specifies Clang 19. This is a community test claim for the model family, not a confirmed test on stock HiOS V782.
+
+### Release archive and source-history findings
+
+- The public `MillenniumOSS/mahiru_releases` repository is archived/read-only and describes itself as release-only; it points to the common kernel source repository for source code.
+- The archived release repository no longer exposes a `v5.0.2-Rose` GitHub release through the Releases API. The historical Telegram announcement remains evidence that the build existed, but its actual asset and installer contents have not been independently inspected in this audit.
+- The currently visible common-kernel source branches include `mahiru-snowdrop-release`, `mahiru-6-snowdrop-release`, and related Snowdrop branches. The old Rose branch name is not present in the current branch list.
+- The currently visible `mahiru-snowdrop-release` branch is a different later code line: its Makefile is Linux **5.10.251**, and its GKI defconfig localversion identifies `Mahiru-v26.0.2-Snowdrop-MillenniumTeam`. It must not be conflated with Rose 5.0.2.
+- The current v26.0.2 Snowdrop GitHub release exposes Main (Vanilla/no-root) and KWS (KowSU) assets. Its release notes say it was rebased from android12-5.10-lts and compiled with AOSP Clang 12.0.5. This is not the old Rose KSUN package and is not a replacement candidate for the user's stock kernel.
+- The inspected v26.0.2 GKI defconfig includes KPROBES, MODULES, MODULE_UNLOAD and MODVERSIONS, but those generic config capabilities do not prove compatibility with LH7n vendor modules or HiOS V782. The config itself is for a later 5.10.251-based Snowdrop line.
+
+### What can and cannot be concluded
+
+1. **Confirmed from announcement:** Mahiru Rose 5.0.2 Main was advertised with KSUN 1.1.1 and SusFS 1.5.11, with LH7n listed among tested devices.
+2. **Not confirmed:** whether that testing used stock HiOS, which exact LH7n firmware build was used, and whether the tested environment matches `LH7n-H894LM-U-RU-250416V782`.
+3. **Not independently inspected:** the user's previously downloaded `Mahiru-v5.0.2-Rose-KSUN.zip` bytes, installer logic, target partitions, embedded kernel release, DTB/DTBO, and hash.
+4. **Do not substitute:** later Snowdrop Main/KWS assets are distinct versions and root implementations; the current KWS asset uses KowSU, while Main is described as vanilla/no-root.
+
+### Research status
+
+Mahiru Rose 5.0.2 remains the strongest public community-test lead for LH7n, but cannot be certified for stock HiOS V782. The next useful evidence would be the original Rose release metadata/source commit and a byte-level read-only inspection of the exact archive already held by the user. No install or device modification is part of this audit.
