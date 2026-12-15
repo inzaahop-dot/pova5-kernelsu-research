@@ -358,3 +358,37 @@ The release string `5.10.209-android12-9-00016-g7c6bbcca33e1-ab12029497` is not 
 The DuoQin project's statement that its stock suffix is an OEM-local tree 16 commits ahead of the AOSP tag is a project-author interpretation for that device; it is not proof of TECNO's exact source delta. No public commit matching `g7c6bbcca33e1` was identified in this search, and no TECNO LH7n V782 local patch set was found.
 
 Therefore the shared release string narrows the common GKI lineage, but it does not identify the exact vendor source snapshot or establish identical KMI across devices. Keep the TECNO-specific KMI and vendor integration unresolved until matching build outputs or source are found.
+
+
+## Дополнительная проверка TWRP device tree для LH7n (2026-12-15)
+
+Проверен файл:
+https://github.com/twrpdtgen/android_device_tecno_TECNO-LH7n/blob/c494b98ee2e655622af8e36a45d016e075d4980b/BoardConfig.mk
+
+В нём одновременно указаны:
+- `TARGET_KERNEL_CONFIG := TECNO-LH7n_defconfig`
+- `TARGET_KERNEL_SOURCE := kernel/tecno/TECNO-LH7n`
+- ниже включён `TARGET_FORCE_PREBUILT_KERNEL := true`
+- при этом `TARGET_PREBUILT_KERNEL` указывает на `device/tecno/TECNO-LH7n/prebuilt/kernel`, а DTB берётся из отдельного prebuilt-файла.
+
+Это важно трактовать аккуратно: наличие переменной `TARGET_KERNEL_SOURCE` в BoardConfig **не доказывает**, что репозиторий содержит исходники ядра или что сборка действительно компилирует их. В данном файле явно включён режим prebuilt kernel, поэтому указанные source/config переменные сами по себе не подтверждают доступность `kernel/tecno/TECNO-LH7n`.
+
+Повторный GitHub code search по:
+- `TECNO-LH7n_defconfig`
+- `kernel/tecno/TECNO-LH7n`
+- `TECNO-LH7n Image.gz`
+
+не обнаружил отдельного публичного исходного дерева LH7n с этими файлами. Поиск ограничен доступной индексацией GitHub и не доказывает, что такого дерева нигде не существует.
+
+Также проверена организация `Transsion-MT6789-Resources`: она архивирована; среди найденных репозиториев есть prebuilt kernel assets и device trees для ряда Infinix MT6789, но отдельного LH7n полного kernel source в её списке не видно:
+https://github.com/Transsion-MT6789-Resources
+
+### Обновлённый вывод
+
+Публично подтверждённая картина пока такая:
+1. Для LH7n есть device tree, отдельные DTB/DTBO и vendor module assets.
+2. Для community ROM используется общий GKI kernel image Chihiro, а не доказанная локальная сборка из отдельного LH7n kernel source.
+3. TWRP BoardConfig содержит source-путь как настройку, но принудительно выбирает prebuilt kernel.
+4. Точный TECNO/Transsion source delta для stock V782 и полная таблица KMI/CRC по-прежнему не найдены.
+
+**Статус: research-only.** Эти находки не подтверждают совместимость стороннего ядра с HiOS V782 и не меняют запрет на использование чужих boot/kernel образов как готовой замены.
