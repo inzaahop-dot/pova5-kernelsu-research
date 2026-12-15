@@ -189,3 +189,18 @@ The OnePlus tree is a useful MT6789/5.10.209 source reference, but it is for One
 The Volla and Realme trees provide additional MT6789 driver references but are older than stock LH7n 5.10.209. Their README files are generic Android Common Kernel contribution guidance, not device-specific compatibility documentation.
 
 **Compatibility decision unchanged:** none of these trees is proven to match TECNO LH7n stock V782. Exact Linux version and SoC family are not sufficient to validate the vendor-module KMI or device boot layout. Keep this work research-only; do not use OnePlus/Volla/Realme boot artifacts on the TECNO.
+
+
+## Exact AOSP GKI 5.10.209 source tag found (2026-12-15)
+
+The exact public common-kernel tag is now identified:
+
+- Tag: android12-5.10.209_r00
+- Commit: f5f23fd864fcc7ed2ba6176e044902afa7131e6b
+- Google source: https://android.googlesource.com/kernel/common/%2B/refs/tags/android12-5.10.209_r00
+
+A separate DuoQin Qin F25 project pins its AOSP common submodule to this exact commit and documents a GKI-based kernel build. That device is MT8786, not MT6789; its author's reported ABI comparison is not transferable as proof for POVA 5.
+
+The same stock kernel release suffix is reported on multiple Android devices, including some MT6789 devices. This supports a shared GKI 5.10.209 / KMI generation 9 lineage, but vendor modules and board integration remain device-specific.
+
+**Updated assessment:** the common GKI source base is no longer an unknown. The unresolved part is the TECNO LH7n-specific delta: exact local patches, stock vendor-module KMI requirements, and confirmation that the source/configuration reproduces this phone's V782 kernel ABI. KSUN research can proceed against the identified common source, but a build from it must not be treated as a validated POVA 5 kernel.
