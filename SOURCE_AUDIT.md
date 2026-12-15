@@ -353,3 +353,19 @@ For LH7n, the device-specific Millennium `chihiro` GKI line is a more relevant r
 The generic Google 5.10.209 KSUN workflow remains useful as a reference for the KSUN integration mechanism, but its output must not be treated as an LH7n image.
 
 No binary artifacts were downloaded, no build was started, and no device image was changed or flashed.
+
+
+## 14. KSUN integration evidence in Millennium chihiro branch (2026-12-15)
+
+Checked the currently visible `chihiro-main` branch in `MillenniumOSS/android_kernel_common_millennium_android12-5.10`:
+
+- Makefile reports Linux 5.10.275.
+- GitHub code search for `KernelSU` and `KSU` in the repository returned no relevant integration files.
+- GitHub commit search for `KernelSU` did not find an integration commit in this repository.
+- This is not proof that no downstream KSUN patch exists elsewhere or in another branch; it only means no public evidence was found through the inspected branch/index.
+
+### Updated direction
+
+The Millennium chihiro line is the best LH7n-specific GKI layout reference found, but current public evidence does not establish that it already includes KernelSU Next. The exact stock V782 5.10.209 remains the reference target. A safe KSUN integration would require a source-level patch/rebase assessment and symbol compatibility validation; neither is established yet.
+
+Do not use the 5.10.275 chihiro image as a replacement for the stock 5.10.209 kernel. No build or flashing was performed.
