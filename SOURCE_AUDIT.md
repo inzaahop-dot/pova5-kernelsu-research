@@ -601,3 +601,43 @@ The LH7n device-tree README identifies the POVA 5 and basic Helio G99 specificat
 No public complete TECNO/Transsion LH7n 5.10.209 kernel source or V782 `Module.symvers` has been found in this pass. The 5.10.198 header snapshot is too old and incomplete to serve as a KMI match. Chihiro is an LH7n-targeted GKI reference, but its currently pinned 5.10.275 source is not interchangeable with stock V782.
 
 No image was built, modified, downloaded, or flashed.
+
+## 21. Additional MT6789 kernel source repositories and OnePlus branch verification (2026-12-15)
+
+A further GitHub repository search found additional MT6789 kernel trees:
+
+| Repository | Inspected Makefile | Finding |
+|---|---|---|
+| https://github.com/HelloVolla/android_kernel_volla_mt6789 | volla-12.1 | Linux 5.10.160; full kernel source repository, but older than stock LH7n 5.10.209 |
+| https://github.com/realme-kernel-opensource/realme_10_mt6789-AndroidS-kernel-source | master | Linux 5.10.101; older MT6789 source reference |
+| https://github.com/OnePlusOSS/android_kernel_oneplus_mt6789 | oneplus/mt6789_u_14.0.0_onepluspad_go | Linux 5.10.209; exact version/sublevel match, but OnePlus Pad Go platform source |
+
+### README review
+
+The README files fetched from the Volla, Realme and OnePlus repositories contain the standard Android Common Kernel patch-submission guide. They do not provide device-specific build instructions or establish compatibility with TECNO LH7n. Repository classification is therefore based on the actual source tree and Makefile, not the generic README text.
+
+### OnePlus branch distinction
+
+The OnePlus repository has multiple Android-generation branches. Its default branch at the time of inspection is oneplus/mt6789_t_13.2.0_onepluspad_go, whose Makefile reports 5.10.168. The separate branch oneplus/mt6789_u_14.0.0_onepluspad_go was fetched explicitly and reports:
+
+    VERSION = 5
+    PATCHLEVEL = 10
+    SUBLEVEL = 209
+
+This confirms that the Android 14 OnePlus Pad Go branch is a real 5.10.209 source tree. It does not mean the default branch is 5.10.209, and it does not make the OnePlus kernel a TECNO kernel.
+
+### KSUN and KMI evidence
+
+The OnePlus kernel source search did not return an indexed CONFIG_KSU entry in the source tree. The previously inspected WildKernels build action adds CONFIG_KSU=y during its build workflow, so KSUN integration is supplied by the external build process rather than proven by the generic defconfig alone.
+
+A repository search for Module.symvers found kernel build-system references and documentation, not a checked-in generated symbol-version file for the OnePlus Pad Go branch. The kernel build documentation explains that modules_prepare alone does not generate Module.symvers when CONFIG_MODVERSIONS is enabled; a full kernel build is required. No corresponding generated file was found for stock LH7n V782 either.
+
+### Assessment
+
+- OnePlus Pad Go U branch is a valuable exact Linux 5.10.209 / MT6789 source reference for static comparison.
+- Volla and Realme trees provide additional MT6789 driver/source references, but their inspected kernel sublevels (5.10.160 and 5.10.101) are older.
+- None of these repositories is an identified TECNO LH7n V782 source tree.
+- The OnePlus branch's version match does not establish matching vendor module ABI, DTB/DTBO, boot configuration, or Transsion-specific integration.
+- The exact stock V782 KMI remains unresolved because stock symbol CRC/build outputs are not publicly available in the inspected sources.
+
+No kernel was built, downloaded, repacked, or flashed.
