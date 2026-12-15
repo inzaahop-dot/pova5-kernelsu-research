@@ -745,3 +745,24 @@ The referenced LH7n BoardConfig at that commit confirms the architecture: GKI ke
 - Do not conflate this older repository's `chihiro-rebase` (5.10.257) / `chihiro-main` (5.10.260) with branches in the separate newer `android_kernel_common_millennium_android12-5.10` repository.
 
 Assessment: Chihiro is the best directly documented Millennium GKI lineage for LH7n found so far, but its inspected source is newer than stock 5.10.209 and does not establish stock V782 KMI compatibility. No image was built, downloaded, modified, repacked, booted or flashed.
+
+
+## 25. Practical KMI evidence available from a running device (2026-12-15)
+
+Android's official loadable-module documentation explains that with `CONFIG_MODVERSIONS`, CRCs for exported symbol prototypes are stored in the kernel and in modules that consume those symbols. A mismatch causes module loading to fail. The kernel build's `Module.symvers` is generated during compilation and lists exported symbols plus CRCs; it is not normally a standard runtime file installed on a phone.
+
+References:
+- https://source.android.com/docs/core/architecture/kernel/loadable-kernel-modules
+- https://android.googlesource.com/kernel/common/%2B/b18aa09ef8e78438227d33ab5e938145332e0e03/Documentation/kbuild/modules.rst
+
+For LH7n V782, a safer evidence ladder is:
+
+1. Read-only inventory of existing vendor `.ko` files and their `vermagic` / dependency metadata.
+2. If available, inspect module ELF metadata for a `__versions` section. This can expose CRCs for symbols consumed by that module; it is not a complete replacement for the kernel's `Module.symvers`.
+3. Compare those module CRCs and symbol names against a matching 5.10.209 candidate build's exported-symbol data, while accounting for the exact config and vendor-specific exports.
+4. Treat runtime module-load success/failure as supporting evidence only, not as a substitute for a complete ABI audit.
+
+Android's ABI documentation also clarifies that KMI is branch-specific and limited to explicitly maintained symbol lists; matching the broad Linux version or Android release alone is insufficient:
+https://source.android.com/docs/core/architecture/kernel/abi-monitor
+
+Current limitation: no stock V782 `.ko` files, `Module.symvers`, `vmlinux`, or ABI symbol list have yet been collected into this research session. The prior config fragment confirms `CONFIG_MODVERSIONS=y`, but does not by itself reveal the actual stock symbol CRC table. No commands that modify the phone, no build, and no flashing were performed.
