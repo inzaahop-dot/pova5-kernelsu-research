@@ -791,3 +791,66 @@ Do not infer from this alone that all module CRCs match or that an arbitrary ext
 Read `include/generated/utsrelease.h` from the live kheaders archive and inspect module taint/version metadata under `/sys/module`. This may clarify the build-release discrepancy. A full KMI comparison still requires a trustworthy matching export-CRC table (for example, the corresponding build's `Module.symvers`) and symbol-by-symbol comparison.
 
 No kernel was built, modified, repacked, booted or flashed. Research-only.
+
+
+## 27. User-supplied runtime evidence and Mahiru v6.0 ZIP inspection (2026-12-15)
+
+### Exact stock LH7n V782 identity
+
+The user provided live read-only output confirming:
+
+- `uname -a`: `Linux localhost 5.10.209-android12-9-00016-g7c6bbcca33e1-ab12029497 #1 SMP PREEMPT Fri Jun 28 13:58:53 UTC 2024 aarch64 Android`
+- `ro.product.device`: `TECNO-LH7n`
+- `ro.board.platform`: `mt6789`
+- Build fingerprint: `TECNO/LH7n-RU/TECNO-LH7n:14/UP1A.231005.007/250416V782:user/release-keys`
+- `/proc/version` was not readable from the user's shell context (Permission denied); `uname -a` provided the release/build identity.
+
+### Live config flags
+
+The user ran a read-only query against `/proc/config.gz`, confirming:
+
+- `CONFIG_KALLSYMS=y`
+- `CONFIG_KPROBES=y`
+- `CONFIG_MODULES=y`
+- `CONFIG_MODVERSIONS=y`
+
+### Loaded vendor modules
+
+The supplied `/proc/modules` output shows a broad active MediaTek/Transsion vendor stack. Notable modules include:
+
+- GPU/performance: `mali_kbase_mt6789`, `ged`, `fpsgo`, `mtk_fpsgo`, `mtk_cm_mgr_mt6789`, `mtk_gpufreq_mt6789`, `cpufreq_sugov_ext`.
+- Wi-Fi/Bluetooth/GPS: `wlan_drv_gen4m_6789`, `wmt_drv`, `wmt_chrdev_wifi`, `bt_drv_connac1x`, `gps_pwr`, `gps_drv_stp`.
+- Camera: `camera_isp`, `camera_dip_isp6s`, `camera_fdvt_isp51`, `camera_rsc_isp60`, `imgsensor_isp6s`, `camera_mem`, plus sensor/AF drivers.
+- Display/touch: `mediatek_drm`, `ft8726_fhdp_dsi_vdo_dsc_tm_tm_120hz_lh7n`, `ili7807s_fhdp_dsi_vdo_dsc_txd_boe_120hz_lh7n`, `transsion_touch`, `mtk_panel_ext`.
+- Also extensive MT6789 audio, modem/CCCI, charging, thermal, memory/IOMMU, secure-world and platform modules.
+
+This is evidence that the stock system relies on a substantial vendor-specific module stack. It does not by itself reveal the modules' complete imported symbol CRC list.
+
+### Mahiru v6.0 Snowdrop ZIP: user-performed static inspection
+
+Archive: `Mahiru-v6.0-Snowdrop-KSUN.zip` (about 20 MB).
+
+- SHA-256: `5c135dbbae3281b9ad15b94bd6f8c6eab6e5a88ceb8f5e3eb38590b7eafe1468`
+- Contains a raw `Image` of 38,816,676 bytes and an AnyKernel3 installer.
+- Embedded kernel release: `5.10.246-Mahiru-v6.0-Snowdrop-MillenniumTeam+`.
+- Build compiler: Android Clang 19.0.1 / LLD 19.0.1.
+- Build date: 2025-11-20 13:34:10 UTC.
+- Embedded strings contain KernelSU messages; this supports the presence of KernelSU code in the kernel image, but does not alone identify its exact revision.
+- An additional embedded base string is `5.10.198-android12-9-00019-g6efebf1322d6-ab11471183`. This differs from the user's stock `5.10.209-android12-9-00016-g7c6bbcca33e1-ab12029497` and is not proof of shared vendor KMI.
+
+Installer facts from the user's extracted `anykernel.sh`:
+
+- `BLOCK=boot`
+- `IS_SLOT_DEVICE=1`
+- `do.devicecheck=0` (device check disabled)
+- `do.modules=0` (no replacement module payload)
+- `do.systemless=1`
+- Runs `split_boot` then `flash_boot`.
+
+The ZIP's README is the generic AnyKernel3 template documentation, not a device support list. The local archive inspection did not establish the LH7n device assertion, DTB selection, or stock V782 KMI compatibility. Community reports of LH7n testing remain relevant but do not validate this exact V782 firmware.
+
+### Updated conclusion
+
+Mahiru v6.0 is a real ARM64 5.10.246 image with KernelSU-related code and a community-reported LH7n test history. Its installer, however, disables device checking, targets the boot partition on an A/B device, and does not replace the proprietary vendor modules. Stock LH7n V782 has `CONFIG_MODVERSIONS=y` and a large loaded MT6789/Transsion module stack. Compatibility of those modules with Mahiru's exported symbols/CRCs remains unknown.
+
+**Status: research-only; do not flash on stock V782.** Next useful evidence is a read-only extraction of stock vendor `.ko` ELF `__versions` metadata and a trustworthy candidate `Module.symvers`/export CRC table. No kernel was built, repacked, booted or flashed during this audit.
