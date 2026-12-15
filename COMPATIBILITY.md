@@ -145,3 +145,10 @@ The user's stock release is `LH7n-H894LM-U-RU-250416V782`, kernel `5.10.209-andr
 The MillenniumOSS LH7n BoardConfig explicitly selects a common GKI `Image.gz`, while keeping LH7n-specific DTB/DTBO and vendor module lists as separate assets. It uses boot header v4, separate DTBO, and includes DTB in boot image. Its module metadata enumerates extensive MT6789 vendor modules, including GPU/Mali, FPSGO, cpufreq, thermal, camera, audio, modem and platform drivers.
 
 This confirms a GKI-based community ROM layout exists for LH7n. It does **not** certify the generic 5.10.209 KSUN workflow output for stock V782. Exact KMI compatibility remains unverified until stock and candidate symbol CRCs/module requirements can be compared. Keep any generic prebuilt kernel image classified as research-only.
+
+
+## KMI audit result (2026-12-15)
+
+Public LH7n kernel-assets metadata exposes module load/dependency lists but not the symbol CRC/export data or module vermagic required for a real KMI comparison. The Millennium `android12-5.10` common branch is 5.10.260 and is distinct from the `chihiro` image selected by the LH7n BoardConfig. The known `chihiro-rebase` source line is 5.10.257, so it is relevant platform research but not a proven replacement for stock 5.10.209 V782.
+
+Research priority: inspect the LH7n-specific `chihiro` kernel source and its KSUN integration history; retain stock V782 as the compatibility reference. Do not treat generic 5.10.209 KSUN build artifacts as compatible with LH7n.
