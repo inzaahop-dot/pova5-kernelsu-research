@@ -125,3 +125,25 @@ CONFIG_LTO_CLANG_FULL=y
 - Его исходники доступны, но версия 5.10.257 отличается от стокового 5.10.209.
 - Наличие KPROBES/MODULES/MODVERSIONS в Chihiro делает его интересным для дальнейшей KSUN-интеграции, но не подтверждает совместимость с текущей HiOS.
 - Для дальнейшей работы нужно либо найти точные исходники/базу 5.10.209 от TECNO, либо отдельно рассматривать Chihiro как кастомное ядро для совместимой кастомной ROM. Эти два направления нельзя смешивать.
+
+
+## 7. Mahiru official release archive — variant verification
+
+Official release repository:
+https://github.com/MillenniumOSS/mahiru_releases
+
+The v6.0 Snowdrop release page confirms a separate KSUN asset:
+
+- `Mahiru-v6.0-Snowdrop-KSUN.zip`
+- Size: 19,929,643 bytes
+- SHA-256: `5c135dbbae3281b9ad15b94bd6f8c6eab6e5a88ceb8f5e3eb38590b7eafe1468`
+- Kernel base stated in release notes: Android 12 / 5.10 GKI, merged Linux 5.10.246.
+- KSUN manager: 1.1.1.
+- SusFS module version noted: 1.5.2+ R23.
+- Compiler: AOSP Clang 19.0.1.
+
+The v6.0.1 release changelog says it switches from KernelSU Next to KowSU. Therefore, later Mahiru filenames must not be assumed to contain KSUN based on the project name alone. Check each release's exact variant notes.
+
+The 4PDA POVA 5 kernel thread and the POVA 5 Telegram updates list LH7n among devices tested with Mahiru. This is model-level community evidence only; it does not prove the archive is safe for the exact HiOS build V782.
+
+The binary ZIP could not be inspected in this session. Its install script, target partition, and embedded kernel image remain unverified. No flash recommendation is made.
