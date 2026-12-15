@@ -392,3 +392,35 @@ Inspected the public workflow files directly.
 
 ### Conclusion
 This is a confirmed reference implementation for integrating KernelSU-Next into Google's Android 12 / 5.10.209 GKI source. It is not a confirmed POVA 5 kernel or a safe drop-in boot image. Keep it as a source/patch audit reference only; do not treat its packaged artifact as compatible with LH7n.
+
+
+## 16. Super-Builders device-profile and artifact audit correction (2026-12-15)
+
+A second-pass inspection of the exact workflow and profile files refines section 15.
+
+### Exact workflow paths and profile resolution
+
+- The manually selectable workflow is `.github/workflows/kernel-custom.yml` (not `.github/workflows/kernel-a12-5.10.yml`).
+- It parses the selected target and resolves a device profile using Android version and kernel major/minor version.
+- `device-profiles.json` currently contains only:
+  - `lake`: Xiaomi Redmi 14C, Android 12, kernel 5.10, sublevel 209, SPL 2024-05.
+  - `lake_a15`: Redmi 14C, Android 15, kernel 6.6.58.
+- The `lake` profile's stock release suffix is exactly:
+  `-android12-9-00016-g7c6bbcca33e1-ab12029497`
+  and its compiler/version metadata also resembles the stock release string observed on the user's POVA 5.
+- Therefore, when this pipeline resolves Android 12 / 5.10.209, it can associate the build with the `lake` (Redmi 14C) identity profile. This is a profile match based on kernel version, not detection or support for TECNO LH7n.
+- The KSUN workflow's “Set Stock Build Identity” step rewrites `scripts/setlocalversion` and compile identity strings. This changes reported kernel identity; it does not add Redmi/TECNO device drivers, DTB/DTBO, vendor modules, or device-specific boot configuration.
+
+### Build output scope
+
+- The KSUN workflow initializes Google's common kernel manifest branch `common-android12-5.10-2024-05`.
+- It sets up KernelSU-Next, applies its configured patch set and merges the generic `defconfig.fragment`.
+- It then takes the built generic arm64 `Image` and copies it into a pre-downloaded AnyKernel3 template.
+- The inspected workflow does not fetch the LH7n device tree, LH7n DTB/DTBO assets, or the user's V782 vendor module set as part of this build path.
+- The default fragment enables more than KSUN, including SUSFS-related toggles, networking options, ZRAM/LZ4K and overlayfs settings. It is not a minimal KSUN-only configuration.
+
+### Corrected assessment
+
+The pipeline has a useful exact GKI branch target and a KSUN integration recipe, and the stock release suffix overlap is a useful clue that both devices may share a common GKI release lineage. However, the `lake` profile mapping is not evidence that the generated image supports LH7n. The pipeline is still generic GKI output, and its AnyKernel3 artifact must not be treated as a POVA 5-compatible package.
+
+The decisive unresolved items remain LH7n-specific KMI/module compatibility, DTB/DTBO and boot/vendor_boot integration, and exact stock V782 source/build provenance. No workflow was triggered, no artifact was downloaded, and no device image was changed or flashed.
