@@ -233,3 +233,58 @@ A useful assessment therefore needs actual stock V782 vendor `.ko` files plus th
 - https://source.android.com/docs/core/architecture/kernel/abi-monitor
 
 Until those artifacts are available, stock-module compatibility remains unverified. Keep Chihiro and other external images classified as research-only.
+
+
+## Runtime module identity and vermagic discrepancy — additional LH7n V782 evidence (2026-12-15)
+
+The user supplied further read-only output from the stock TECNO LH7n V782 device.
+
+### Exact file-to-loaded-module identity
+
+GNU Build ID values extracted from each on-disk vendor module's `.note.gnu.build-id` section exactly match the bytes exposed by the corresponding loaded module at `/sys/module/<name>/notes/.note.gnu.build-id`:
+
+| Module | GNU Build ID |
+|---|---|
+| `mali_kbase_mt6789` | `c875c0153ea19dcf28ce8da0486c7f837db411fd` |
+| `ged` | `478b549d8ef4e96c739b69ed43ffb27fe45119e8` |
+| `fpsgo` | `abeed4663c224659cee2fad05b9161d8ce07c8f5` |
+| `mtk_fpsgo` | `e882540f39bda581a5f29bbc7805ac00ff9ebb65` |
+| `cpufreq_sugov_ext` | `88a5cf3fe2e9e9e7b9f5922cc4ffbc56a40ba6d1` |
+
+For `mali_kbase_mt6789`, the on-disk `srcversion` also exactly matches `/sys/module/mali_kbase_mt6789/srcversion`:
+`533BB7E5866E52F63B9ACCB`.
+
+This strongly confirms that the five currently loaded modules are the same binaries as the five files inspected under `/vendor_dlkm/lib/modules`; the alternate-module-copy explanation is not supported for these modules.
+
+### Loader path and dependency handling
+
+The stock init configuration establishes this path:
+
+1. `/vendor/etc/init/hw/init.mtkgki.rc` starts `/vendor/bin/init.insmod.sh`.
+2. `ro.hardware=mt6789` selects `/vendor/etc/init.insmod.mt6789.cfg`.
+3. That config contains `modprobe|*` followed by `setprop|vendor.all.modules.ready`.
+4. The script runs Android `modprobe -a -d /vendor/lib/modules` using `modules.load`.
+5. `/vendor/lib/modules` is a symlink to `/vendor_dlkm/lib/modules`.
+6. The Android `toolbox` modprobe dry-run resolves hard dependencies for Mali, FPSGO and cpufreq modules, although it warns that some `modules.alias` and `modules.softdep` lines do not match its parser's expected format.
+
+### What remains unexplained
+
+- Running kernel release: `5.10.209-android12-9-00016-g7c6bbcca33e1-ab12029497`.
+- On-disk and confirmed-loaded modules report vermagic release prefix: `5.10.209-android12-9-03722-g174995868616-dirty`.
+- `CONFIG_MODVERSIONS=y` and `CONFIG_TRIM_UNUSED_KSYMS=y`.
+- `CONFIG_MODULE_FORCE_LOAD` is not set.
+- The five modules contain `__versions` sections.
+- Their loaded sysfs section listings expose names such as `__kcrctab` and `__ksymtab`, but the collected output does not provide a usable kernel-wide export CRC table.
+- No `Module.symvers` was found in the live kernel-header archive.
+- `/proc/kallsyms` shows `module_layout` and related symbol-table entries, but the attempted search did not expose `__crc_*` entries.
+- The module-load log query returned no relevant messages.
+
+### Assessment
+
+The runtime observation is now stronger than a name-only module check: exact GNU Build IDs match between the inspected disk files and the loaded modules. Therefore the stock MTK module loader is demonstrably accepting these exact vendor binaries despite their differing vermagic release suffix.
+
+The reason is still unknown. The available evidence does not establish whether the discrepancy is handled by a vendor-modified kernel module loader, a special compatibility behavior, or another implementation detail. The toolbox modprobe script itself only resolves and loads modules; the displayed script does not explain the kernel's vermagic decision.
+
+This observation must not be generalized to arbitrary third-party kernels. It does not prove that the module CRCs match a candidate kernel, that all vendor modules are compatible, or that a KSUN-integrated kernel can preserve the stock vendor ABI.
+
+**Compatibility status remains research-only.** No module was loaded/unloaded manually, no kernel was modified or built, and no partition was written or flashed.
