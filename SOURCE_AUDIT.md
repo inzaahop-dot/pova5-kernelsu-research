@@ -562,3 +562,42 @@ Therefore:
 The preferred Millennium research reference is now the exact pinned `chihiro-main` source commit above, not the older `chihiro-rebase` branch. Its generic GKI config has the relevant KPROBES/module/versioning features, but KSUN integration and stock V782 KMI compatibility remain unverified.
 
 No kernel was built, downloaded, repacked, or flashed.
+
+
+## 20. Additional LH7n kernel-asset repository and README audit (2026-12-15)
+
+A separate repository was found:
+https://github.com/kaii-lb/device_tecno_LH7n_kernel
+
+This is **not a complete kernel source tree**. Its root README is absent, and the inspected content includes a `kernel-headers/` subtree plus LH7n ramdisk/vendor_dlkm module metadata and device kernel assets.
+
+### Header snapshot identity
+
+The repository's `kernel-headers/Makefile` reports:
+```make
+VERSION = 5
+PATCHLEVEL = 10
+SUBLEVEL = 198
+```
+The generated release header reports:
+```c
+#define UTS_RELEASE "5.10.198-android12-9-00081-g409fe6c1ec1a-ab11052937"
+```
+
+This is a **5.10.198 Android common-kernel header snapshot**, not the user's stock 5.10.209 kernel and not a full source checkout. It is useful as historical LH7n build metadata only. GitHub searches in this repository did not find `Module.symvers` or `modules.symbols`; the presence of generic `vermagic.h` source does not establish actual module vermagic values.
+
+The repository does contain LH7n-related module lists and dependency metadata, including MT6789 modules, but these do not supply the missing stock V782 KMI symbol CRC data.
+
+### README checks and source lineage
+
+The Millennium common-kernel README still describes Chihiro as built from `android_kernel_common_android12-5.10/tree/chihiro-rebase`. Its later prebuilt update commits, however, explicitly pin newer Chihiro prebuilts to `android_kernel_common_millennium_android12-5.10/tree/chihiro-main`. The most recent inspected pin identifies source commit `9add9ee08effbffdefb1fbffa3295b4b9c84eb17` (prebuilt update commit `14d2dedef807e71a7f219b5c4475ec3a2aec951e)); the branch Makefile reports 5.10.275. The README therefore documents the original/historical source lineage, while commit messages document later prebuilt provenance.
+
+### Device-tree README caveat
+
+The LH7n device-tree README identifies the POVA 5 and basic Helio G99 specifications, but the same README content and SHA are present in several forks. It is descriptive device documentation, not evidence of kernel source provenance or stock V782 compatibility.
+
+### Current conclusion
+
+No public complete TECNO/Transsion LH7n 5.10.209 kernel source or V782 `Module.symvers` has been found in this pass. The 5.10.198 header snapshot is too old and incomplete to serve as a KMI match. Chihiro is an LH7n-targeted GKI reference, but its currently pinned 5.10.275 source is not interchangeable with stock V782.
+
+No image was built, modified, downloaded, or flashed.
