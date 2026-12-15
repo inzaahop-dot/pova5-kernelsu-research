@@ -53,3 +53,21 @@ No direct release asset URL or verified SHA-256 for this exact Rose ZIP has been
 - Detailed audit: [SOURCE_AUDIT.md](SOURCE_AUDIT.md)
 
 Note: Chihiro is identified as a 5.10.257 kernel for LH7n-family custom ROM builds; the user's stock kernel is 5.10.209. These are not interchangeable.
+
+
+## 5. Mahiru v6.0 Snowdrop — KSUN reference
+
+- Official release: https://github.com/MillenniumOSS/mahiru_releases/releases/tag/v6.0-Snowdrop
+- Asset: [Mahiru-v6.0-Snowdrop-KSUN.zip](https://github.com/MillenniumOSS/mahiru_releases/releases/download/v6.0-Snowdrop/Mahiru-v6.0-Snowdrop-KSUN.zip)
+- Size: 19,929,643 bytes
+- SHA-256: `5c135dbbae3281b9ad15b94bd6f8c6eab6e5a88ceb8f5e3eb38590b7eafe1468`
+- Release notes: Android 12 / 5.10 GKI base, merged Linux 5.10.246, KernelSU Next 1.1.1, SusFS 1.5.2+ R23, AOSP Clang 19.0.1.
+- Community compatibility reports list LH7n among tested devices, but this is not confirmation for every stock firmware build.
+
+**Status:** stronger LH7n candidate for source/archive analysis, but not verified on the user's HiOS build `LH7n-H894LM-U-RU-250416V782`. Do not flash before inspecting the exact archive and matching its kernel/boot requirements.
+
+## 6. Mahiru release variant warning
+
+- Mahiru v6.0-Snowdrop explicitly has a `KSUN` ZIP.
+- Later v6.0.1 notes describe a switch from KernelSU Next to KowSU.
+- Later release naming and notes are not fully consistent across variants; do not assume a `Main`, `KWS`, or `VNL` filename means KSUN. Verify the release description and actual archive contents.
