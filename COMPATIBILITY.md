@@ -341,3 +341,20 @@ The evidence therefore supports:
 4. It is not a full KMI export-table dump, a complete ABI proof, or evidence that a different candidate kernel will accept them.
 
 This qualification supersedes any broader wording elsewhere in this audit that could be read as saying every imported symbol CRC was necessarily checked.
+
+
+## Shared stock release string across unrelated OEM devices (2026-12-15)
+
+A GitHub code search for the exact stock release suffix `g7c6bbcca33e1` found the same complete release string reported for several unrelated products, including:
+- TECNO CK8n (reported in an LSPosed support discussion; different platform/device from LH7n): https://github.com/LSPosed/LSPrivilege/discussions/504
+- Lenovo Tab M10 4th Gen / Tab Plus 2024 (listed in an OEM kernel-version inventory): https://github.com/luigimak/oem-kernel-build-version/blob/146567f30e66b22258dee2dab01dc049269cb934/data/lenovo.md
+- Motorola PAROS / XT2437-4 (same inventory): https://github.com/luigimak/oem-kernel-build-version/blob/146567f30e66b22258dee2dab01dc049269cb934/data/motorola.md
+- A separate DuoQin MT8786 project also records this stock release string and explicitly distinguishes it from the exact AOSP tag commit suffix: https://github.com/xerootg/linux-duoqin-f25pro
+
+### Interpretation
+
+The release string `5.10.209-android12-9-00016-g7c6bbcca33e1-ab12029497` is not unique to TECNO LH7n. It appears to be a reused Android 12 GKI 5.10.209 release/build lineage across multiple OEM products. This supports using the AOSP `android12-5.10.209_r00` tag as a common-kernel research baseline.
+
+The DuoQin project's statement that its stock suffix is an OEM-local tree 16 commits ahead of the AOSP tag is a project-author interpretation for that device; it is not proof of TECNO's exact source delta. No public commit matching `g7c6bbcca33e1` was identified in this search, and no TECNO LH7n V782 local patch set was found.
+
+Therefore the shared release string narrows the common GKI lineage, but it does not identify the exact vendor source snapshot or establish identical KMI across devices. Keep the TECNO-specific KMI and vendor integration unresolved until matching build outputs or source are found.
