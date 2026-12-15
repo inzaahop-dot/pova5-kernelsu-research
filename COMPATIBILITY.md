@@ -138,3 +138,10 @@ Rama982 has a documented history of kernels for LH7n/MT6789. However, the exact 
 The user's stock release is `LH7n-H894LM-U-RU-250416V782`, kernel `5.10.209-android12-9-00016-g7c6bbcca33e1-ab12029497`. None of the community reports above validates that exact firmware build.
 
 **Status remains research-only.** No ZIP should be treated as a safe drop-in replacement based only on Linux version, device-family history, or a generic GKI label.
+
+
+## Millennium LH7n GKI layout — additional evidence (2026-12-15)
+
+The MillenniumOSS LH7n BoardConfig explicitly selects a common GKI `Image.gz`, while keeping LH7n-specific DTB/DTBO and vendor module lists as separate assets. It uses boot header v4, separate DTBO, and includes DTB in boot image. Its module metadata enumerates extensive MT6789 vendor modules, including GPU/Mali, FPSGO, cpufreq, thermal, camera, audio, modem and platform drivers.
+
+This confirms a GKI-based community ROM layout exists for LH7n. It does **not** certify the generic 5.10.209 KSUN workflow output for stock V782. Exact KMI compatibility remains unverified until stock and candidate symbol CRCs/module requirements can be compared. Keep any generic prebuilt kernel image classified as research-only.
