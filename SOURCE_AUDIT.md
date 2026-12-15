@@ -237,3 +237,28 @@ The strongest verified public leads remain:
 3. User's own stock boot/vendor_boot images and kernel config as reference artifacts for read-only comparison.
 
 Do not infer that a newer common kernel can be substituted into the current HiOS installation.
+
+
+## 10. Millennium common kernel: direct KSUN / MT6789 config check (2026-12-15)
+
+Inspected the following files from branch `android12-5.10` in
+`MillenniumOSS/android_kernel_common_millennium_android12-5.10`:
+
+- `Makefile` — reports Linux 5.10.260.
+- `README.md` — describes Android Common Kernel contribution rules.
+- `arch/arm64/configs/gki_defconfig` — generic Android GKI configuration.
+- `drivers/Kconfig` — top-level driver menu.
+
+### Findings
+
+1. This branch is 5.10.260, not the phone's stock 5.10.209.
+2. The fetched `gki_defconfig` enables `CONFIG_KPROBES=y`, `CONFIG_MODULES=y`, `CONFIG_MODULE_UNLOAD=y`, `CONFIG_MODVERSIONS=y`, `CONFIG_CFI_CLANG=y`, and `CONFIG_LTO_CLANG_FULL=y`.
+3. The fetched GKI defconfig does not contain a `CONFIG_KSU` entry. This does not rule out a separate KernelSU/KernelSU Next patch or integration branch; it means this file alone does not demonstrate KSUN integration.
+4. The repository-level code search did not return indexed matches for `CONFIG_KSU`, `mt6789`, or `gki_defconfig`. Search-index absence is not proof that the source tree lacks those strings.
+5. The README and top-level Kconfig are consistent with a common-kernel source tree, not proof of a complete TECNO MT6789 vendor kernel source.
+
+### Assessment
+
+This branch is useful as a modern Android 12 GKI reference, but it is not an exact stock-kernel source match and the inspected config does not prove that KSUN is already integrated. It should not be treated as a ready-to-use kernel for the current HiOS V782 installation.
+
+No image was modified, repacked, or flashed.
