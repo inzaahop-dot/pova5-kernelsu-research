@@ -222,3 +222,14 @@ Millennium's common prebuilt-kernel README explicitly identifies KagamiChihiro (
 The inspected Chihiro source branch `chihiro-rebase` reports Linux 5.10.257 and its GKI defconfig sets a Chihiro local version. Public indexed code/commit searches did not verify `CONFIG_KSU` or KernelSU integration in that repository. This is not proof that no external patch exists.
 
 **Compatibility decision unchanged:** Chihiro is a strong LH7n community-ROM source reference, not a verified replacement for stock V782. Its kernel version is newer than stock 5.10.209, and the stock V782 vendor-module KMI/CRC evidence is still missing. Do not treat a Chihiro image as flashable on stock HiOS.
+
+
+## KMI evidence collection clarification (2026-12-15)
+
+`Module.symvers` is normally a build output, not a standard file shipped in the running Android filesystem. With `CONFIG_MODVERSIONS=y`, module files may carry CRC metadata for the exported symbols they consume (in ELF module version metadata such as `__versions`). That provides a possible read-only route to partial KMI evidence from stock vendor modules, but it does not recreate the complete kernel export table.
+
+A useful assessment therefore needs actual stock V782 vendor `.ko` files plus their symbol-version metadata, and a candidate kernel's corresponding export CRCs. A matching `vermagic`, kernel release string, or Linux sublevel alone is not proof of ABI compatibility. Android's documented module CRC checks and branch-specific KMI rules support this distinction:
+- https://source.android.com/docs/core/architecture/kernel/loadable-kernel-modules
+- https://source.android.com/docs/core/architecture/kernel/abi-monitor
+
+Until those artifacts are available, stock-module compatibility remains unverified. Keep Chihiro and other external images classified as research-only.
