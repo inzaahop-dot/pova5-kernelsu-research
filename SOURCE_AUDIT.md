@@ -147,3 +147,57 @@ The v6.0.1 release changelog says it switches from KernelSU Next to KowSU. There
 The 4PDA POVA 5 kernel thread and the POVA 5 Telegram updates list LH7n among devices tested with Mahiru. This is model-level community evidence only; it does not prove the archive is safe for the exact HiOS build V782.
 
 The binary ZIP could not be inspected in this session. Its install script, target partition, and embedded kernel image remain unverified. No flash recommendation is made.
+
+
+## 8. Rama982 — POVA 5 compatibility history and 5.10.209 clarification (2026-12-15)
+
+### Direct LH7n evidence
+
+The 4PDA Infinix Note 30 kernel thread lists Rama982's **Custom Kernel + GPU OC v1.3b** as supporting:
+- Infinix Note 30 (X6833B)
+- Infinix Note 30 Pro (X678B)
+- POVA 4 Pro (LG8n)
+- **POVA 5 (LH7n)**
+
+The same post identifies it as a Transsion MT6789 kernel based on Linux 5.10.201. This is direct model/platform evidence for an earlier Rama982 build, not evidence that every later GKI release is compatible.
+
+Source:
+https://4pda.to/forum/index.php?showtopic=1073974&st=380
+
+The POVA 5 kernel thread later lists Rama982 GKI v1.9 (Linux 5.10.208) with LH7n in its supported-device list:
+https://4pda.to/forum/index.php?showtopic=1073974&st=880
+
+The POVA 5 community Telegram archive also lists Rama982 GKI v1.14 (Linux 5.10.214) under the POVA 5 channel and tags it #LH7n:
+https://t.me/s/pova5series?q=%23Kernel
+
+### What is and is not established about v1.11 / 5.10.209
+
+SourceForge lists the file `rama982-gki-kernel-v1.11-5.10.209.zip` (22.7 MB) and publishes SHA-256:
+`1d53368140308775fbb6c12c1dd889943728e8eaf9e72166ba6c631f945937cc`
+
+File listing:
+https://sourceforge.net/projects/rama982/files/KERNEL/
+
+A 4PDA post dated 2024-03-04 describes v1.11 as Linux 5.10.209, upstreamed against AOSP android12-5.10 and android12-5.10-lts, with KernelSU v0.8.1:
+https://4pda.to/forum/index.php?showtopic=1073974&st=1560
+
+**Important distinction:** that v1.11 post is in the Infinix Note 30 discussion and does not itself establish LH7n support. The earlier 5.10.201 MT6789 build and later 5.10.208/5.10.214 GKI reports establish a history of Rama982 kernels being used/listed for LH7n, but do not prove that the exact v1.11 ZIP matches this phone's stock firmware V782.
+
+### Rama982 source repository check
+
+Repository:
+https://github.com/ramabondanp/android_kernel_common-5.10
+
+Its default branch is an Android Common Kernel `android12-5.10` tree. A repository search did not locate an exact `5.10.209` source tag or an MT6789 device-specific driver tree in the indexed files. This is an Android common kernel source, not a complete TECNO MTK vendor kernel tree.
+
+### Current assessment
+
+| Candidate | Evidence | Assessment |
+|---|---|---|
+| Rama982 GpuOC v1.3b, 5.10.201 | Explicitly lists LH7n and MT6789 | Historical direct-device candidate |
+| Rama982 GKI v1.9, 5.10.208 | Explicitly lists LH7n | Historical direct-device GKI candidate |
+| Rama982 GKI v1.11, 5.10.209 | Exact kernel version, but LH7n not established in its own release post | Version match only |
+| Rama982 GKI v1.14, 5.10.214 | Listed in POVA 5 channel with LH7n tag | Model-relevant later GKI candidate |
+| Rama982 RE KSUN releases, 5.10.235+ | Newer common GKI builds; no exact V782 validation found | Research only |
+
+No archive from these releases has been installed or recommended for installation. No compatibility claim is made for stock firmware `LH7n-H894LM-U-RU-250416V782`.
