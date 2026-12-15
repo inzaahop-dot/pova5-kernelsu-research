@@ -163,3 +163,12 @@ The pinned branch Makefile reports Linux **5.10.275**, not 5.10.209. Its fetched
 The common-prebuilt README still points to the older `chihiro-rebase` branch (5.10.257), so its prose is stale relative to the later prebuilt update commit message. Treat `chihiro-main` at the pinned commit as the current verified prebuilt source lineage.
 
 This strengthens the evidence that Millennium has an LH7n-targeted common GKI architecture, but it does not make the 5.10.275 kernel a replacement for stock V782 5.10.209. KSUN integration and exact stock KMI/module compatibility remain unverified. Research-only; do not flash.
+
+
+## Additional LH7n repository check — 2026-12-15
+
+Found `kaii-lb/device_tecno_LH7n_kernel`, but it is a device kernel-assets/header repository, not a complete kernel source tree. Its `kernel-headers/Makefile` reports 5.10.198 and `include/generated/utsrelease.h` reports `5.10.198-android12-9-00081-g409fe6c1ec1a-ab11052937`. This does not match stock V782 (5.10.209). No `Module.symvers` or `modules.symbols` was found in the repository search.
+
+The Millennium README still describes historical Chihiro from `chihiro-rebase`; newer prebuilt update commit messages pin Chihiro to `chihiro-main` at 5.10.275. The README is stale for current prebuilt provenance, but remains useful for explaining Chihiro's intended device scope (LH7n and other devices unable to use Yuuka/MGLRU).
+
+No public complete LH7n 5.10.209 source or V782 KMI symbol data was found in this pass. Research only; do not flash.
