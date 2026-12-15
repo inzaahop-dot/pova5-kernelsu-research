@@ -172,3 +172,20 @@ Found `kaii-lb/device_tecno_LH7n_kernel`, but it is a device kernel-assets/heade
 The Millennium README still describes historical Chihiro from `chihiro-rebase`; newer prebuilt update commit messages pin Chihiro to `chihiro-main` at 5.10.275. The README is stale for current prebuilt provenance, but remains useful for explaining Chihiro's intended device scope (LH7n and other devices unable to use Yuuka/MGLRU).
 
 No public complete LH7n 5.10.209 source or V782 KMI symbol data was found in this pass. Research only; do not flash.
+
+
+## Additional MT6789 source-tree comparison (2026-12-15)
+
+Newly inspected source repositories:
+
+- Volla MT6789 kernel: Makefile reports 5.10.160.
+- Realme 10 MT6789 Android S kernel: Makefile reports 5.10.101.
+- OnePlus Pad Go Android 14 branch oneplus/mt6789_u_14.0.0_onepluspad_go: Makefile reports 5.10.209.
+
+The OnePlus repository's default Android 13 branch is a different branch and reports 5.10.168. The exact 5.10.209 result applies only to the explicitly inspected Android 14 U branch.
+
+The OnePlus tree is a useful MT6789/5.10.209 source reference, but it is for OnePlus Pad Go. Its KSUN build workflow adds CONFIG_KSU=y externally; the inspected generic source config did not itself establish KSUN integration. A checked-in generated Module.symvers for the relevant branch was not found.
+
+The Volla and Realme trees provide additional MT6789 driver references but are older than stock LH7n 5.10.209. Their README files are generic Android Common Kernel contribution guidance, not device-specific compatibility documentation.
+
+**Compatibility decision unchanged:** none of these trees is proven to match TECNO LH7n stock V782. Exact Linux version and SoC family are not sufficient to validate the vendor-module KMI or device boot layout. Keep this work research-only; do not use OnePlus/Volla/Realme boot artifacts on the TECNO.
