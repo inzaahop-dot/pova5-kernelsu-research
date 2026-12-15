@@ -59,3 +59,47 @@ https://github.com/WildKernels/OnePlus_KernelSU_SUSFS/releases/download/v2.4.0-r
 - Только затем обсуждать тестирование с резервной копией и планом восстановления.
 
 Текущий статус проекта: **research-only**.
+
+
+## Дополнительная проверка MillenniumOSS / Mahiru (2026-12-15)
+
+### Наиболее релевантная находка: Mahiru Rose 5.0.2 KSUN
+
+В опубликованных сообщениях по POVA 5 указано:
+
+- Mahiru GKI Kernel v5.0.2 Rose.
+- Вариант Main/KSUN содержит KernelSU Next 1.1.1.
+- Указан SUSFS 1.5.11.
+- Авторы: sekai_de_ichiban_de_ouji_sama и Miyako226.
+- В списке протестированных устройств прямо указан TECNO POVA 5 (LH7n), наряду с LG8n/LG7n/X678B и другими.
+- Указано требование Clang 19 для сборки.
+
+Источники с описанием сборки и списка тестовых устройств:
+- https://t.me/s/pova5series?q=%23Kernel
+- https://t.me/s/gkikernel/173
+- https://4pda.to/forum/index.php?showtopic=1081529&st=5500
+
+Это существенно более релевантно, чем OnePlus Pad Go ZIP: здесь прямо заявлено тестирование на LH7n. Однако запись не подтверждает тестирование именно на прошивке `LH7n-H894LM-U-RU-250416V782`, и не заменяет проверку самого архива.
+
+### Исходники MillenniumOSS для LH7n
+
+- Device tree: https://github.com/MillenniumOSS/android_device_tecno_LH7n
+- Device-specific kernel files (DTB/DTBO и модули): https://github.com/MillenniumOSS/android_device_tecno_LH7n-kernel
+- Common prebuilt kernel tree: https://github.com/MillenniumOSS/android_device_millennium_common-kernel
+- Common kernel source: https://github.com/MillenniumOSS/android_kernel_common_android12-5.10
+
+Проверенные детали:
+
+- В `BoardConfig.mk` для LH7n указаны boot header v4, generic kernel image, LZ4 ramdisk, отдельный DTBO и platform `mt6789`.
+- Там же задано использование `device/millennium/common-kernel/chihiro/Image.gz`.
+- README common prebuilt kernel tree говорит, что Chihiro предназначен для LH7n/LG7n/X678B/CK7n.
+- В README указано, что Chihiro собран из ветки `chihiro-rebase` общего kernel source.
+- Makefile этой ветки показывает Linux **5.10.257**, тогда как стоковый kernel данного телефона ранее зафиксирован как **5.10.209**.
+- Device-specific kernel repository содержит DTB/DTBO и каталоги модулей, но не является самостоятельным исходным кодом ядра.
+- В просмотренном дереве `chihiro-rebase` не обнаружен отдельный каталог KernelSU; это не доказывает отсутствие внешней интеграции в конкретном release ZIP.
+
+### Вывод
+
+Mahiru Rose 5.0.2 KSUN — главный найденный кандидат, поскольку опубликован как протестированный на LH7n. MillenniumOSS Chihiro — полезный источник для понимания device tree, DTB/DTBO и модулей, но его ветка 5.10.257 не совпадает с текущим стоковым 5.10.209.
+
+**Ни один из этих фактов сам по себе не даёт разрешения прошивать пакет на текущую систему.** Сначала нужно проверить точный ZIP (его содержимое, install script, целевые разделы, kernel release и контрольную сумму) и сопоставить его с сохранёнными стоковыми образами.
