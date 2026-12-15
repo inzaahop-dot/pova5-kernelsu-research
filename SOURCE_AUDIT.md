@@ -766,3 +766,28 @@ Android's ABI documentation also clarifies that KMI is branch-specific and limit
 https://source.android.com/docs/core/architecture/kernel/abi-monitor
 
 Current limitation: no stock V782 `.ko` files, `Module.symvers`, `vmlinux`, or ABI symbol list have yet been collected into this research session. The prior config fragment confirms `CONFIG_MODVERSIONS=y`, but does not by itself reveal the actual stock symbol CRC table. No commands that modify the phone, no build, and no flashing were performed.
+
+
+## 26. Runtime module-load observation on stock LH7n V782 (2026-12-15)
+
+The user supplied read-only output from the running TECNO POVA 5:
+
+- Running kernel: `5.10.209-android12-9-00016-g7c6bbcca33e1-ab12029497`.
+- Kernel config confirms `CONFIG_MODULES=y`, `CONFIG_MODULE_UNLOAD=y`, `CONFIG_MODVERSIONS=y`, `CONFIG_TRIM_UNUSED_KSYMS=y`, and `CONFIG_KPROBES=y`.
+- The following vendor modules were reported present under `/sys/module` (loaded): `mali_kbase_mt6789`, `ged`, `fpsgo`, `mtk_fpsgo`, and `cpufreq_sugov_ext`.
+- Their on-disk `modinfo -F vermagic` strings begin with `5.10.209-android12-9-03722-g174995868616-dirty`, which differs from the running kernel's release string.
+- Their ELF files contain `__versions` sections.
+- `CONFIG_MODULE_FORCE_LOAD` is not set; `CONFIG_MODULE_ALLOW_MISSING_NAMESPACE_IMPORTS` is not set.
+- The exported kernel headers archive contains `include/generated/utsrelease.h`, but the initial archive listing did not expose `Module.symvers`.
+
+### Interpretation and limits
+
+This is a valuable runtime observation: the listed modules are currently loaded even though their on-disk vermagic release prefix differs from `uname -r`. Therefore the vermagic string alone is not a reliable compatibility verdict for these vendor modules on this device.
+
+Do not infer from this alone that all module CRCs match or that an arbitrary external kernel will accept these modules. The exact mechanism by which the platform's module-loading path handles the release-string difference has not yet been established. The presence of `__versions` confirms version metadata is embedded in the modules, but the CRC values have not yet been extracted or compared with the running kernel's exported symbols.
+
+### Next read-only evidence to collect
+
+Read `include/generated/utsrelease.h` from the live kheaders archive and inspect module taint/version metadata under `/sys/module`. This may clarify the build-release discrepancy. A full KMI comparison still requires a trustworthy matching export-CRC table (for example, the corresponding build's `Module.symvers`) and symbol-by-symbol comparison.
+
+No kernel was built, modified, repacked, booted or flashed. Research-only.
