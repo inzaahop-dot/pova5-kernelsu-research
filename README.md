@@ -18,12 +18,19 @@
 - [DEVICE.md](DEVICE.md) — характеристики и диагностика.
 - [COMPATIBILITY.md](COMPATIBILITY.md) — оценка совместимости.
 - [DOWNLOADS.md](DOWNLOADS.md) — исходники и reference downloads.
-- [SOURCE_AUDIT.md](SOURCE_AUDIT.md) — проверка исходников MillenniumOSS и Mahiru.
+- [SOURCE_AUDIT.md](SOURCE_AUDIT.md) — проверка исходников MillenniumOSS, Mahiru и других кандидатов.
+- [GKI_5.10.209_KSUN_REFERENCE.md](GKI_5.10.209_KSUN_REFERENCE.md) — найденный build reference Android GKI 5.10.209 с KernelSU Next.
 - [CHANGELOG.md](CHANGELOG.md) — журнал исследования.
+
+## Самая перспективная новая зацепка
+
+Найден [Enginex0/Super-Builders](https://github.com/Enginex0/Super-Builders): его workflow собирает KernelSU Next для Android 12 / Linux 5.10.209. В его `device-profiles.json` профиль Xiaomi Redmi 14C содержит тот же stock kernel release suffix, timestamp и Clang 12.0.5, что и зафиксированные на LH7n. Это указывает на общий GKI build lineage и даёт полезную базу для дальнейшего сравнения.
+
+**Это не означает, что образ Redmi 14C подходит TECNO.** Workflow собирает generic GKI и не доказывает совместимость с MT6789 vendor modules, DTB/DTBO и boot/vendor_boot текущей HiOS V782. Подробности и ограничения — в [отдельном аудите](GKI_5.10.209_KSUN_REFERENCE.md).
 
 ## Текущий вывод
 
-Совпадение версии Linux (5.10.209), архитектуры ARM64 или SoC MT6789 **не доказывает совместимость** готового ZIP. Нужны совпадение kernel/KMI ABI, конфигурации, symbol table, ramdisk/boot layout, DTB и vendor-части. Сборка OnePlus Pad Go здесь — только исследовательский образец.
+Совпадение версии Linux (5.10.209), архитектуры ARM64, общего GKI build identity или SoC MT6789 **не доказывает совместимость** готового ZIP. Нужны совпадение kernel/KMI ABI, конфигурации, symbol CRC, ramdisk/boot layout, DTB/DTBO и vendor-части. Mahiru/Chihiro и generic GKI artifacts остаются исследовательскими образцами.
 
 ## Безопасность
 
@@ -36,4 +43,5 @@
 
 - [KernelSU Next — исходный код](https://github.com/KernelSU-Next/KernelSU-Next)
 - [KernelSU — документация](https://kernelsu.org/)
+- [Enginex0/Super-Builders — Android 12 / 5.10 KSUN build reference](https://github.com/Enginex0/Super-Builders)
 - [WildKernels — OnePlus KSUN/SUSFS releases](https://github.com/WildKernels/OnePlus_KernelSU_SUSFS/releases)
