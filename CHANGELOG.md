@@ -19,7 +19,6 @@
 - **Candidate** — найдено как возможное направление исследования.
 - **Rejected** — не подходит или недостаточно данных для безопасного применения.
 
-
 ## 2026-12-15 — Source audit update
 
 - Found MillenniumOSS device tree for TECNO POVA 5 (LH7n).
@@ -29,12 +28,21 @@
 - Added explicit warning that model-level testing does not prove compatibility with firmware build 250416V782.
 - No device partitions were modified; no ZIP was installed.
 
-
 ## 2026-12-15 — Mahiru release cross-check
 
 - Confirmed the official Mahiru v6.0 Snowdrop KSUN asset and its published SHA-256.
 - Release notes identify Linux 5.10.246, KernelSU Next 1.1.1, SusFS 1.5.2+ R23, and Clang 19.0.1.
-- Community sources list LH7n among tested devices.
+- Community sources list LH7n among devices tested with Mahiru.
 - Marked it as a stronger research candidate, not a confirmed match for stock HiOS V782.
 - Noted that later Mahiru releases changed root variants; filenames alone are insufficient.
 - Binary archive and installer script remain uninspected; no device writes performed.
+
+## 2026-12-15 — Exact 5.10.209 KSUN build reference
+
+- Inspected Enginex0/Super-Builders README, defconfig.fragment, KSUN workflow and device-profiles.json.
+- Confirmed the project has a generic Android 12 / Linux 5.10.209 KernelSU-Next build path.
+- Found the lake (Xiaomi Redmi 14C) profile with the same stock kernel release suffix, build timestamp and Clang 12.0.5 identity recorded for TECNO LH7n.
+- Added GKI_5.10.209_KSUN_REFERENCE.md with the source links, configuration notes and limitations.
+- Updated the main README to point to this reference.
+- Clarified that the matching build identity is evidence of a shared GKI lineage, not proof of board, DTB/DTBO, vendor-module KMI or stock HiOS compatibility.
+- No workflow was triggered, no artifact was downloaded or built, and no device image was changed or flashed.
