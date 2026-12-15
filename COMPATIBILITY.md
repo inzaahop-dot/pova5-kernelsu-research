@@ -438,3 +438,42 @@ The current public Millennium LH7n kernel-assets repository contains separate `d
 - No public commit or source archive matching TECNO's exact stock release hash and local patch set was identified in this pass.
 
 The user's active system remains stock HiOS 14 V782 with root only; no custom ROM is installed. All findings remain static research. Do not flash external images or alter boot/vendor_boot/DTB/DTBO.
+
+
+
+## Mahiru Rose 5.0.2 source-lineage audit (2026-12-15)
+
+### LH7n testing claim
+
+The archived Mahiru v5.0.2 Rose announcement identifies the Main variant as KernelSU Next + SusFS, names KernelSU Next 1.1.1 and SusFS 1.5.11, and lists LH7n among tested devices. This is a meaningful model-level test claim, but the post does not identify the exact HiOS build or stock firmware fingerprint used for that test.
+
+Sources:
+- https://t.me/s/gkikernel/173
+- https://t.me/s/pova5series?q=%23Kernel
+- https://4pda.to/forum/index.php?showtopic=1081529&st=5500
+
+### Public source repository status
+
+The official Mahiru releases repository README says it is release-only and points to `MillenniumOSS/android_kernel_common_android12-5.10` for source:
+https://github.com/MillenniumOSS/mahiru_releases
+
+The source repository's public branch list includes:
+- `mahiru-snowdrop-release` at `092b8001a3665b309a91fb0dd712492634167d1c`
+- `mahiru-6-snowdrop-release` at `c060dcca508c4997a04c1833433b157dd221b1e6`
+- `mahiru-6-snowdrop-dev` at `4f7b98c5235eef2fb38b500223ebbc3bfdb4da71`
+
+These are Snowdrop-era branches, not demonstrated source refs for Rose 5.0.2. The release repo is archived/read-only. Its current visible release metadata is for later Snowdrop builds, so it cannot be used to establish the exact Rose 5.0.2 binary/source relationship.
+
+### KSUN source integration search
+
+A read-only search of the public Millennium common-kernel repository for `KSU`, `KernelSU`, `drivers/kernelsu`, and `susfs` returned no indexed code results or commits for those search terms. The repository tree is large and GitHub's recursive tree response is truncated, so this is not proof that no related source exists. It does mean the exact Rose 5.0.2 KSUN patch set and commit cannot currently be pinned from the inspected public metadata.
+
+### Current assessment for stock HiOS 14 V782
+
+- Confirmed: Mahiru Rose 5.0.2 Main was publicly described as KSUN + SusFS and LH7n-tested.
+- Not confirmed: the LH7n test used stock HiOS 14, and specifically firmware `LH7n-H894LM-U-RU-250416V782`.
+- Not confirmed: the Rose 5.0.2 release's exact kernel commit, build config, DTB/DTBO pairing, and vendor-module expectations.
+- Not confirmed: whether the user's existing Magisk Alpha root and the exact stock V782 vendor module set were retained in the reported test.
+- The later Snowdrop source branches must not be retroactively treated as the source for Rose 5.0.2.
+
+Conclusion: Mahiru Rose 5.0.2 remains the strongest public evidence of LH7n model testing, but it is not a verified compatibility match for stock HiOS V782. Keep the project at static research only; do not alter boot, vendor_boot, DTB, DTBO, or installed modules.
