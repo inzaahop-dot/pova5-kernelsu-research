@@ -288,3 +288,31 @@ The reason is still unknown. The available evidence does not establish whether t
 This observation must not be generalized to arbitrary third-party kernels. It does not prove that the module CRCs match a candidate kernel, that all vendor modules are compatible, or that a KSUN-integrated kernel can preserve the stock vendor ABI.
 
 **Compatibility status remains research-only.** No module was loaded/unloaded manually, no kernel was modified or built, and no partition was written or flashed.
+
+
+## Correction: why stock vendor modules load with a different vermagic release string (2026-12-15)
+
+The earlier runtime observation is explained by standard Linux/Android 5.10 module-loader behavior; a MediaTek-specific bypass is not required to explain it.
+
+In the Linux 5.10 `kernel/module.c` implementation, when `CONFIG_MODVERSIONS` is enabled, `same_magic()` receives whether the module has CRC version metadata. If the module has CRCs, it advances both vermagic strings to the first space before comparing them. The kernel release portion is therefore ignored, while the remaining flags/architecture suffix must still match. The module loader separately checks the CRC for `module_layout` and checks CRCs for imported exported symbols when available.
+
+Source inspected:
+- Android Common Kernel 5.10 module loader: https://android.googlesource.com/kernel/common/%2B/refs/heads/upstream-linux-5.10.y/kernel/module.c
+- Relevant source lines in the fetched page: `same_magic()`, `check_modinfo()`, `check_modstruct_version()`, and `check_version()`.
+- Android's module documentation describes the CRC comparison performed with `CONFIG_MODVERSIONS`: https://source.android.com/docs/core/architecture/kernel/loadable-kernel-modules
+
+### Applied to this device
+
+The stock LH7n evidence shows:
+- `CONFIG_MODVERSIONS=y`.
+- All five inspected vendor modules contain a `__versions` section.
+- Their vermagic suffix after the release string is `SMP preempt mod_unload modversions aarch64`, matching the running kernel's reported module flags.
+- The five exact files are confirmed as loaded by matching GNU Build IDs between disk and `/sys/module/<name>/notes/.note.gnu.build-id`.
+
+This explains why the different release prefixes do not prevent these modules from loading. `CONFIG_MODULE_FORCE_LOAD` is not needed merely to tolerate that release-prefix difference when the module has CRC metadata.
+
+### Remaining limits
+
+This does not mean release strings are universally irrelevant, nor does it mean an arbitrary 5.10 kernel can use these modules. The kernel still needs compatible exported symbols and CRCs, plus the required platform configuration and drivers. Successful loading on the current stock kernel is evidence for this exact kernel/module combination only.
+
+The exact stock V782 export-CRC table is still unavailable, so a complete independent KMI comparison against a candidate kernel has not been performed. No module was manually loaded or unloaded; no kernel or partition was modified.
