@@ -64,3 +64,64 @@ README репозитория common prebuilt kernel tree указывает:
 - Chihiro 5.10.257 — полезная исходная база для изучения, но отличается от стокового 5.10.209.
 - Никакие файлы не прошивались и не загружались в устройство в ходе этой проверки.
 - До анализа содержимого ZIP статус остаётся **не проверен для текущей прошивки**.
+
+
+## 6. Дополнительная проверка исходников (2026-12-15)
+
+Проверены первичные файлы GitHub API:
+
+- Device tree: https://github.com/MillenniumOSS/android_device_tecno_LH7n/tree/lineage-24.0
+- BoardConfig: https://github.com/MillenniumOSS/android_device_tecno_LH7n/blob/lineage-24.0/BoardConfig.mk
+- Common kernel sources: https://github.com/MillenniumOSS/android_kernel_common_android12-5.10/tree/chihiro-rebase
+- Common prebuilt images: https://github.com/MillenniumOSS/android_device_millennium_common-kernel/tree/seventeen
+- Device-specific kernel assets: https://github.com/MillenniumOSS/android_device_tecno_LH7n-kernel/tree/sixteen-mck
+
+### Что показал BoardConfig
+
+В ветке `lineage-24.0` указано:
+
+- `BOARD_BOOT_HEADER_VERSION := 4`
+- `BOARD_USES_GENERIC_KERNEL_IMAGE := true`
+- `BOARD_RAMDISK_USE_LZ4 := true`
+- `BOARD_KERNEL_SEPARATED_DTBO := true`
+- `BOARD_INCLUDE_DTB_IN_BOOTIMG := true`
+- `TARGET_BOARD_PLATFORM := mt6789`
+- `LOCAL_KERNEL := $(COMMON_GKI_PATH)/chihiro/Image.gz`
+- `TARGET_KERNEL_SOURCE := $(COMMON_GKI_PATH)/kernel-headers`
+
+Это подтверждает, что дерево сборки POVA 5 использует общий prebuilt Chihiro GKI kernel image, а не локально собирает ядро из каталога `kernel/tecno/TECNO-LH7n`.
+
+### Версия Chihiro
+
+Файл Makefile ветки `chihiro-rebase` указывает:
+
+```make
+VERSION = 5
+PATCHLEVEL = 10
+SUBLEVEL = 257
+```
+
+В `arch/arm64/configs/gki_defconfig` указано:
+
+```text
+CONFIG_LOCALVERSION="-KagamiChihiro-MillenniumTeam"
+CONFIG_KPROBES=y
+CONFIG_MODULES=y
+CONFIG_MODULE_UNLOAD=y
+CONFIG_MODVERSIONS=y
+CONFIG_CFI_CLANG=y
+CONFIG_LTO_CLANG_FULL=y
+```
+
+Таким образом, Chihiro — kernel 5.10.257, тогда как на текущей стоковой прошивке LH7n наблюдается 5.10.209. Chihiro не является drop-in заменой стоковому ядру.
+
+### Device-specific kernel assets
+
+Репозиторий `android_device_tecno_LH7n-kernel` содержит DTB, DTBO, ramdisk и vendor_dlkm assets. Это полезные данные для сборки кастомной ROM, но это не полноценное исходное дерево ядра.
+
+### Итог
+
+- Найдено реальное ядро, заявленное разработчиками как предназначенное в том числе для LH7n: Chihiro.
+- Его исходники доступны, но версия 5.10.257 отличается от стокового 5.10.209.
+- Наличие KPROBES/MODULES/MODVERSIONS в Chihiro делает его интересным для дальнейшей KSUN-интеграции, но не подтверждает совместимость с текущей HiOS.
+- Для дальнейшей работы нужно либо найти точные исходники/базу 5.10.209 от TECNO, либо отдельно рассматривать Chihiro как кастомное ядро для совместимой кастомной ROM. Эти два направления нельзя смешивать.
