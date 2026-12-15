@@ -503,3 +503,54 @@ The Mahiru v5.0.2 Rose announcement is strong model-level evidence: it explicitl
 ### Research status
 
 Mahiru Rose 5.0.2 remains the strongest public community-test lead for LH7n, but cannot be certified for stock HiOS V782. The next useful evidence would be the original Rose release metadata/source commit and a byte-level read-only inspection of the exact archive already held by the user. No install or device modification is part of this audit.
+
+
+## Runtime audit update — Mahiru v6.0 Snowdrop vs stock LH7n V782 (2026-12-15)
+
+### User-provided stock device identity
+
+- Device: `TECNO-LH7n`
+- SoC platform: `mt6789`
+- Firmware fingerprint: `TECNO/LH7n-RU/TECNO-LH7n:14/UP1A.231005.007/250416V782:user/release-keys`
+- Stock kernel: `5.10.209-android12-9-00016-g7c6bbcca33e1-ab12029497`
+- Stock kernel build timestamp: Fri Jun 28 13:58:53 UTC 2024
+- Architecture: AArch64
+
+### Mahiru v6.0 archive inspection
+
+User inspected `Mahiru-v6.0-Snowdrop-KSUN.zip` locally without installing it.
+
+- SHA-256: `5c135dbbae3281b9ad15b94bd6f8c6eab6e5a88ceb8f5e3eb38590b7eafe1468`
+- AnyKernel3 payload contains a raw `Image` (38,816,676 bytes).
+- Embedded kernel release: `5.10.246-Mahiru-v6.0-Snowdrop-MillenniumTeam+`
+- Build compiler: Android Clang 19.0.1 / LLD 19.0.1
+- Build timestamp: Thu Nov 20 13:34:10 UTC 2025
+- Embedded strings include KernelSU messages, supporting that KernelSU code is present in the image.
+- Another embedded base/build string is `5.10.198-android12-9-00019-g6efebf1322d6-ab11471183`; this is not the stock LH7n release identity and must not be interpreted as a device compatibility certificate.
+- The archive's `anykernel.sh` sets `BLOCK=boot`, `IS_SLOT_DEVICE=1`, `do.devicecheck=0`, `do.modules=0`, `do.systemless=1`, and invokes `split_boot` followed by `flash_boot`.
+- Device checking is explicitly disabled. The installer does not validate LH7n or V782 before targeting boot.
+- `do.modules=0` means this installer does not install a replacement vendor-module set from the archive. Existing vendor modules would therefore remain a key compatibility dependency.
+
+### Stock runtime module and configuration evidence
+
+User supplied `/proc/modules` output showing a large loaded MediaTek/Transsion vendor stack, including:
+
+- GPU/performance: `mali_kbase_mt6789`, `ged`, `fpsgo`, `mtk_fpsgo`, `mtk_gpufreq_mt6789`, `mtk_cm_mgr_mt6789`, `cpufreq_sugov_ext`
+- Connectivity: `wlan_drv_gen4m_6789`, `wmt_drv`, `bt_drv_connac1x`, `gps_drv_stp`
+- Camera: `camera_isp`, `camera_dip_isp6s`, `imgsensor_isp6s`, related sensor/AF modules
+- Display/touch: `mediatek_drm`, `ft8726_fhdp_dsi_vdo_dsc_tm_tm_120hz_lh7n`, `ili7807s_fhdp_dsi_vdo_dsc_txd_boe_120hz_lh7n`, `transsion_touch`
+- Audio, modem, charging, thermal, memory/IOMMU and TrustZone modules specific to the MT6789/Transsion platform.
+
+The user also confirmed:
+- `CONFIG_MODULES=y`
+- `CONFIG_MODVERSIONS=y`
+- `CONFIG_KPROBES=y`
+- `CONFIG_KALLSYMS=y`
+
+### Interpretation
+
+The Mahiru archive is a genuine ARM64 5.10.246 kernel image with KernelSU-related code, and community reports list LH7n as tested. However, the ZIP's installer disables device checking and writes the image to the boot partition on an A/B device. It does not provide an LH7n-specific module replacement set. The stock V782 runtime depends on many proprietary MediaTek/Transsion modules, while `CONFIG_MODVERSIONS=y` makes symbol-version compatibility relevant.
+
+The archive's embedded `5.10.198-android12-9-00019` string is not equivalent to the user's `5.10.209-android12-9-00016` stock build identity. The exact KMI/export CRC compatibility between Mahiru 5.10.246 and the V782 vendor modules has not been established. Same device-family testing is useful evidence but does not prove compatibility with this exact firmware.
+
+**Decision: research-only; do not flash Mahiru v6.0 on stock V782 based on current evidence.** Continue with read-only collection of stock vendor module ELF metadata/CRC requirements and candidate kernel export information. No device partitions have been modified.
