@@ -262,3 +262,38 @@ Inspected the following files from branch `android12-5.10` in
 This branch is useful as a modern Android 12 GKI reference, but it is not an exact stock-kernel source match and the inspected config does not prove that KSUN is already integrated. It should not be treated as a ready-to-use kernel for the current HiOS V782 installation.
 
 No image was modified, repacked, or flashed.
+
+
+## 11. Exact Android GKI release target 5.10.209 found (2026-12-15)
+
+A new public build-pipeline reference was found:
+
+- Repository: https://github.com/Enginex0/Super-Builders
+- Kernel directory: https://github.com/Enginex0/Super-Builders/tree/main/android12-5.10
+- Workflow: https://github.com/Enginex0/Super-Builders/blob/main/.github/workflows/kernel-custom.yml
+- KSUN workflow: https://github.com/Enginex0/Super-Builders/blob/main/.github/workflows/build-ksu-next.yml
+
+### What is confirmed
+
+1. The workflow explicitly lists `android12-5.10.209 (2024-05)` as a selectable target.
+2. The workflow's default KSU variant is `KernelSU-Next`.
+3. The KSUN build workflow initializes Google's Android kernel manifest at:
+   `https://android.googlesource.com/kernel/manifest`
+   using branch naming `common-android12-5.10-2024-05`.
+4. The repository's `android12-5.10/defconfig.fragment` sets `CONFIG_KSU=y` and KSU-related options.
+5. The directory README says these are patches/configuration applied to Google's stock GKI source and compiled by CI.
+
+### Important limitations
+
+- This is a generic Google GKI build pipeline, not a TECNO LH7n vendor kernel source tree.
+- The workflow's generated boot artifacts are not validated for the POVA 5's MediaTek vendor modules, DTB/DTBO, boot/vendor_boot arrangement, or HiOS V782.
+- The stock kernel release suffix `g7c6bbcca33e1` was not proven to be the exact source commit used by this pipeline. The match established here is the Android 12 / 5.10.209 / 2024-05 GKI release target, not a byte-for-byte source match.
+- The pipeline offers extra SUSFS/ZeroMount and performance options. Their presence does not make them necessary for KernelSU Next itself and they have not been assessed for this phone.
+
+### Assessment
+
+This is the strongest exact-version GKI source/build lead found so far for further static research: Android 12 GKI 5.10.209 (2024-05) with an explicit KernelSU-Next build path.
+
+It is **not** a ready-to-use POVA 5 kernel and does not justify using its boot image on LH7n. Device-specific integration and compatibility remain unverified.
+
+No workflow was triggered, no artifact was built or downloaded, and no device image was changed or flashed.
