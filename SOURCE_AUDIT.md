@@ -674,3 +674,50 @@ The source-search question can now be split more accurately:
 This is a better research base than guessing from an unrelated 5.10.209 kernel. It is still not a ready-made replacement for the stock V782 kernel.
 
 No kernel was built, downloaded, repacked, or flashed in this audit.
+
+## 23. Further MT6789 vendor-source tree found (2026-12-15)
+
+A large source repository was identified and inspected:
+
+- Repository: https://github.com/Anything-at-25-00/kernel_tecno_mt6789
+- Branch: vic
+- Branch head: 745d1d2ffcbfc3c9622609e9f4b5e1cb480e4f3b
+- Makefile: Linux 5.10.243
+
+Unlike the earlier header-only LH7n asset repositories, this is a full kernel source tree. Directly fetched files include:
+
+- arch/arm64/boot/dts/mediatek/mt6789.dts
+- arch/arm64/boot/dts/mediatek/k6789v1_64.dts
+- arch/arm64/configs/millennium_gki.fragment
+- arch/arm64/configs/yunluo_gki.fragment
+- drivers/misc/mediatek/Makefile
+- drivers/gpu/mediatek/Makefile and GED/Mali driver sources
+
+The Millennium GKI fragment explicitly enables MT6789 platform configuration, including ARCH_MEDIATEK, PINCTRL_MT6789, MTK_PERF_COMMON, MTK_THERMAL, MTK_GPU_SUPPORT and MTK_GPU_MT6789_SUPPORT. The DTS tree also contains Xiaomi/Yunluo-specific board/display/camera files. The latest inspected commit changes Millennium and Yunluo GKI fragments, including MT6789 audio/connectivity options.
+
+### Device relevance
+
+This is useful as a **MediaTek MT6789 vendor-driver reference**, and its Millennium GKI fragment makes it relevant to understanding the community GKI build environment. However:
+
+- Its kernel is 5.10.243, not stock 5.10.209.
+- The inspected DTS names identify generic MT6789 and Xiaomi/Yunluo board variants; no LH7n-specific board DTS was identified in the inspected paths.
+- The README is the generic Android Common Kernel contribution guide, not a POVA 5 build guide.
+- It does not establish that its drivers or config are interchangeable with the user's stock Transsion modules.
+- KSUN integration has not been verified in this branch.
+
+A second repository, https://github.com/Anything-at-25-00/android_kernel_tecno_mt6789-test, is an older MediaTek ALPS source line:
+- Branch alps-mp-s0.mp1 Makefile: 5.10.101.
+- Branch alps-mp-s0.mp1-merged Makefile: 5.10.205.
+- The merged branch's latest inspected commit message identifies an Android 12 5.10-2024-03 merge into the ALPS source line.
+
+This is another useful MTK source reference, but neither branch matches stock 5.10.209 V782.
+
+### Updated source map
+
+1. AOSP common tag android12-5.10.209_r00: exact common GKI version baseline.
+2. OnePlus Pad Go U branch: full MT6789 source at 5.10.209, but OnePlus-specific.
+3. Anything-at-25-00 kernel_tecno_mt6789: full MT6789 vendor-driver tree at 5.10.243, with Millennium/Yunluo configs, not LH7n-specific.
+4. MillenniumOSS LH7n device tree and kernel assets: direct LH7n DTB/DTBO/module metadata and GKI build layout, but newer common-kernel source.
+5. Exact TECNO LH7n V782 local source delta and stock KMI data: still missing.
+
+No kernel was built, downloaded, repacked, or flashed.
