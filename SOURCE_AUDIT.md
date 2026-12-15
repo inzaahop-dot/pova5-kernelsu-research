@@ -512,3 +512,53 @@ The strongest architecture lead remains Millennium's LH7n device tree plus its c
 The safest research direction is therefore to keep LH7n's own DTB/DTBO and vendor-module/KMI boundary intact and investigate KSUN integration against the correct common-kernel source lineage. No evidence currently proves that the OnePlus kernel can replace the Millennium common GKI image or the user's V782 stock kernel.
 
 No build was triggered, no binary was downloaded, and no device image was changed or flashed.
+
+
+## 19. Millennium Chihiro lineage correction and current prebuilt pin (2026-12-15)
+
+A fresh audit of the common-kernel README and its commit history reveals that the earlier description of Chihiro as simply built from `chihiro-rebase` is stale for the currently published prebuilt.
+
+### Confirmed current prebuilt provenance
+
+The latest common-prebuilt update commit inspected is:
+https://github.com/MillenniumOSS/android_device_millennium_common-kernel/commit/992ccd685dcec356a3348e22b679750dcef2751e
+
+Its commit message explicitly pins Chihiro to:
+- Repository: `MillenniumOSS/android_kernel_common_millennium_android12-5.10`
+- Branch: `chihiro-main`
+- Source commit: `64f3fa590c50062bfba48099084a218be27ce7db`
+
+The previous prebuilt update (commit `80c21ce7bd7d8a8148e2852155682b832ccc8fc2`) pinned Chihiro to source commit `cdf83a2ca4c94793da6fdb884ec77c4bd81dd2fe` on the same `chihiro-main` branch.
+
+The current `chihiro-main` Makefile reports:
+```make
+VERSION = 5
+PATCHLEVEL = 10
+SUBLEVEL = 275
+```
+
+The current branch's fetched `gki_defconfig` contains:
+```text
+CONFIG_KPROBES=y
+CONFIG_MODULES=y
+CONFIG_MODVERSIONS=y
+CONFIG_CFI_CLANG=y
+CONFIG_LTO_CLANG_FULL=y
+```
+No `CONFIG_KSU` entry was found in that fetched defconfig, and repository code search did not return a KSUN integration hit. This is not conclusive proof that no external build-time patch exists, but no direct KSUN integration has been verified in this source branch.
+
+### Important README/history discrepancy
+
+The common-prebuilt README at commit `992ccd685dcec356a3348e22b679750dcef2751e` still describes Chihiro as built from the older `chihiro-rebase` branch. That older branch's Makefile reports 5.10.257. However, the later prebuilt update commit message explicitly identifies `chihiro-main` and pins source commit `64f3fa590c50062bfba48099084a218be27ce7db`, whose branch Makefile is 5.10.275.
+
+Therefore:
+- `chihiro-rebase` / 5.10.257 is a historical source lead.
+- `chihiro-main` / 5.10.275 is the verified source lineage for the current prebuilt update inspected.
+- Neither is the stock V782 kernel version 5.10.209.
+- Millennium's common-kernel README explicitly describes Chihiro as intended for devices including LH7n, but this is community-ROM platform evidence, not proof of compatibility with stock HiOS V782.
+
+### Updated assessment
+
+The preferred Millennium research reference is now the exact pinned `chihiro-main` source commit above, not the older `chihiro-rebase` branch. Its generic GKI config has the relevant KPROBES/module/versioning features, but KSUN integration and stock V782 KMI compatibility remain unverified.
+
+No kernel was built, downloaded, repacked, or flashed.
