@@ -316,3 +316,28 @@ This explains why the different release prefixes do not prevent these modules fr
 This does not mean release strings are universally irrelevant, nor does it mean an arbitrary 5.10 kernel can use these modules. The kernel still needs compatible exported symbols and CRCs, plus the required platform configuration and drivers. Successful loading on the current stock kernel is evidence for this exact kernel/module combination only.
 
 The exact stock V782 export-CRC table is still unavailable, so a complete independent KMI comparison against a candidate kernel has not been performed. No module was manually loaded or unloaded; no kernel or partition was modified.
+
+
+## Module-version checks: precise scope of what successful loading proves (2026-12-15)
+
+The Android Common Kernel 5.10 `kernel/module.c` implementation was checked directly:
+https://android.googlesource.com/kernel/common/%2B/refs/heads/upstream-linux-5.10.y/kernel/module.c
+
+Relevant functions:
+- `same_magic()`: when the module has CRC metadata, skips the release-string prefix and compares the remaining vermagic flags.
+- `check_modstruct_version()`: checks the module's `module_layout` CRC against the running kernel.
+- `check_version()`: compares a module's recorded CRC against the kernel's CRC for a symbol when that kernel symbol has a CRC. If the kernel has no CRC for that symbol, this implementation accepts it; if no matching version record exists in the module, it warns and accepts.
+
+### Careful interpretation for LH7n
+
+Because the five confirmed-loaded modules contain `__versions`, and the running kernel reports `CONFIG_MODVERSIONS=y`, their successful load is evidence that the loader accepted their `module_layout` CRC and did not encounter a rejecting CRC mismatch for symbols it actually checked.
+
+Do **not** overstate this as proof that every imported symbol was independently CRC-verified: the Linux 5.10 implementation explicitly allows symbols without an exported kernel CRC, and warns/continues if a version record is absent. Nor does successful loading establish runtime behavioral correctness of every driver path.
+
+The evidence therefore supports:
+1. The release-prefix difference is expected under this standard `CONFIG_MODVERSIONS` behavior when CRC metadata is present.
+2. The five modules passed the stock kernel's module-loader checks.
+3. This is strong compatibility evidence for those exact module binaries against the currently running stock kernel.
+4. It is not a full KMI export-table dump, a complete ABI proof, or evidence that a different candidate kernel will accept them.
+
+This qualification supersedes any broader wording elsewhere in this audit that could be read as saying every imported symbol CRC was necessarily checked.
