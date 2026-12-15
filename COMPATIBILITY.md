@@ -213,3 +213,12 @@ A full MT6789 kernel source tree was found at https://github.com/Anything-at-25-
 Another MediaTek ALPS source repository, Anything-at-25-00/android_kernel_tecno_mt6789-test, has branch alps-mp-s0.mp1 at 5.10.101 and alps-mp-s0.mp1-merged at 5.10.205. Neither is the stock 5.10.209 source snapshot.
 
 These findings add source references for MT6789 platform drivers, but do not change the compatibility decision: the exact AOSP GKI 5.10.209 tag is known, while TECNO LH7n V782 local changes and vendor-module KMI remain unverified. Keep all external images classified as research-only.
+
+
+## Chihiro / LH7n evidence update (2026-12-15)
+
+Millennium's common prebuilt-kernel README explicitly identifies KagamiChihiro (`chihiro/Image.gz`) as built from `android_kernel_common_android12-5.10` branch `chihiro-rebase` and intended for devices unable to handle MGLRU, listing LH7n by name. The same README says Yuuka is only confirmed stable on LG8n. The linked LH7n BoardConfig uses a common GKI kernel path while sourcing LH7n DTB/DTBO and vendor modules separately.
+
+The inspected Chihiro source branch `chihiro-rebase` reports Linux 5.10.257 and its GKI defconfig sets a Chihiro local version. Public indexed code/commit searches did not verify `CONFIG_KSU` or KernelSU integration in that repository. This is not proof that no external patch exists.
+
+**Compatibility decision unchanged:** Chihiro is a strong LH7n community-ROM source reference, not a verified replacement for stock V782. Its kernel version is newer than stock 5.10.209, and the stock V782 vendor-module KMI/CRC evidence is still missing. Do not treat a Chihiro image as flashable on stock HiOS.
