@@ -201,3 +201,39 @@ Its default branch is an Android Common Kernel `android12-5.10` tree. A reposito
 | Rama982 RE KSUN releases, 5.10.235+ | Newer common GKI builds; no exact V782 validation found | Research only |
 
 No archive from these releases has been installed or recommended for installation. No compatibility claim is made for stock firmware `LH7n-H894LM-U-RU-250416V782`.
+
+
+## 9. Current Millennium common-kernel branches (2026-12-15)
+
+The active MillenniumOSS common-kernel repository is:
+https://github.com/MillenniumOSS/android_kernel_common_millennium_android12-5.10
+
+Its branch list includes:
+`android12-5.10`, `android12-5.10-lts`, `chihiro-main`, `millennium-dev`, `mahiru-eol`, and related device/project branches.
+
+The first lines of each branch Makefile were fetched directly:
+
+| Branch | Makefile SUBLEVEL | Reported base |
+|---|---:|---|
+| android12-5.10 | 260 | 5.10.260 |
+| android12-5.10-lts | 264 | 5.10.264 |
+| chihiro-main | 275 | 5.10.275 |
+| millennium-dev | 275 | 5.10.275 |
+| mahiru-eol | 265 | 5.10.265 |
+
+None of these current branches is the exact stock 5.10.209 source snapshot. They are useful for modern GKI/KSUN research and LH7n custom-ROM context, but they are not a source match for stock V782.
+
+The repository README describes Android Common Kernel contribution rules; it does not identify a complete TECNO MT6789 vendor kernel tree. The separate Millennium device repositories supply device tree, vendor files, DTB/DTBO and prebuilt modules.
+
+### Updated source-search conclusion
+
+No public source tree matching the exact stock release string
+`5.10.209-android12-9-00016-g7c6bbcca33e1-ab12029497`
+has been verified so far.
+
+The strongest verified public leads remain:
+1. Rama982 historical LH7n/MT6789 builds (device compatibility history, not stock source).
+2. MillenniumOSS common kernel + LH7n device tree and vendor assets (newer custom-ROM build system, not stock 5.10.209).
+3. User's own stock boot/vendor_boot images and kernel config as reference artifacts for read-only comparison.
+
+Do not infer that a newer common kernel can be substituted into the current HiOS installation.
