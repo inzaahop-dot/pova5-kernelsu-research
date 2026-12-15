@@ -18,6 +18,7 @@
 - [DEVICE.md](DEVICE.md) — характеристики и диагностика.
 - [COMPATIBILITY.md](COMPATIBILITY.md) — оценка совместимости.
 - [DOWNLOADS.md](DOWNLOADS.md) — исходники и reference downloads.
+- [SOURCE_AUDIT.md](SOURCE_AUDIT.md) — проверка исходников MillenniumOSS и Mahiru.
 - [CHANGELOG.md](CHANGELOG.md) — журнал исследования.
 
 ## Текущий вывод
