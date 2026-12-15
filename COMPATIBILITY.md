@@ -204,3 +204,12 @@ A separate DuoQin Qin F25 project pins its AOSP common submodule to this exact c
 The same stock kernel release suffix is reported on multiple Android devices, including some MT6789 devices. This supports a shared GKI 5.10.209 / KMI generation 9 lineage, but vendor modules and board integration remain device-specific.
 
 **Updated assessment:** the common GKI source base is no longer an unknown. The unresolved part is the TECNO LH7n-specific delta: exact local patches, stock vendor-module KMI requirements, and confirmation that the source/configuration reproduces this phone's V782 kernel ABI. KSUN research can proceed against the identified common source, but a build from it must not be treated as a validated POVA 5 kernel.
+
+
+## Additional MT6789 vendor-source reference (2026-12-15)
+
+A full MT6789 kernel source tree was found at https://github.com/Anything-at-25-00/kernel_tecno_mt6789, branch vic, head 745d1d2ffcbfc3c9622609e9f4b5e1cb480e4f3b. Its Makefile reports 5.10.243. It includes MT6789 DTS files, MediaTek driver sources, Mali/GED components, and a Millennium GKI config fragment with MT6789 platform options. The inspected DTS paths also include Xiaomi/Yunluo board-specific files; no LH7n-specific DTS was identified in the inspected paths. It is therefore a useful MT6789 driver reference, not a verified POVA 5 kernel.
+
+Another MediaTek ALPS source repository, Anything-at-25-00/android_kernel_tecno_mt6789-test, has branch alps-mp-s0.mp1 at 5.10.101 and alps-mp-s0.mp1-merged at 5.10.205. Neither is the stock 5.10.209 source snapshot.
+
+These findings add source references for MT6789 platform drivers, but do not change the compatibility decision: the exact AOSP GKI 5.10.209 tag is known, while TECNO LH7n V782 local changes and vendor-module KMI remain unverified. Keep all external images classified as research-only.
