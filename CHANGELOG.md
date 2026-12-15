@@ -28,3 +28,13 @@
 - Found community reports that Mahiru Rose 5.0.2 KSUN includes KernelSU Next 1.1.1 and SUSFS 1.5.11 and lists LH7n among tested devices.
 - Added explicit warning that model-level testing does not prove compatibility with firmware build 250416V782.
 - No device partitions were modified; no ZIP was installed.
+
+
+## 2026-12-15 — Mahiru release cross-check
+
+- Confirmed the official Mahiru v6.0 Snowdrop KSUN asset and its published SHA-256.
+- Release notes identify Linux 5.10.246, KernelSU Next 1.1.1, SusFS 1.5.2+ R23, and Clang 19.0.1.
+- Community sources list LH7n among tested devices.
+- Marked it as a stronger research candidate, not a confirmed match for stock HiOS V782.
+- Noted that later Mahiru releases changed root variants; filenames alone are insufficient.
+- Binary archive and installer script remain uninspected; no device writes performed.
