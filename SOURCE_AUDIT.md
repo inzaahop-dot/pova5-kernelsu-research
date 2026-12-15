@@ -369,3 +369,26 @@ Checked the currently visible `chihiro-main` branch in `MillenniumOSS/android_ke
 The Millennium chihiro line is the best LH7n-specific GKI layout reference found, but current public evidence does not establish that it already includes KernelSU Next. The exact stock V782 5.10.209 remains the reference target. A safe KSUN integration would require a source-level patch/rebase assessment and symbol compatibility validation; neither is established yet.
 
 Do not use the 5.10.275 chihiro image as a replacement for the stock 5.10.209 kernel. No build or flashing was performed.
+
+
+## 15. Enginex0/Super-Builders: exact 5.10.209 KSUN workflow confirmed (2026-12-15)
+
+Inspected the public workflow files directly.
+
+### Confirmed
+- `.github/workflows/kernel-a12-5.10.yml` contains sublevel `209` with OS patch level `2024-05` under the `build-ksu-next` matrix.
+- `KernelSU-Next` is an explicit selectable variant.
+- `android12-5.10/defconfig.fragment` sets `CONFIG_KSU=y`.
+- `.github/workflows/build-ksu-next.yml` initializes Google's Android kernel manifest at `https://android.googlesource.com/kernel/manifest` using branch `common-android12-5.10-2024-05`.
+- It then obtains KernelSU-Next from its stable setup script and applies KSUN/SUSFS/ZeroMount-related patch steps.
+- The build workflow packages an AnyKernel3 artifact.
+
+### Critical limits for TECNO LH7n
+- This is a generic Google GKI source build, not a TECNO/MediaTek LH7n vendor-kernel build.
+- The workflow's default `device_codename` is `lake`; the workflow's own description says `generic` means no identity spoofing. Neither is evidence of LH7n device support.
+- The pipeline's config fragment adds more than KSUN: SUSFS, networking options, ZRAM/LZ4K, overlayfs options and optional KPM/other patches. A resulting artifact is therefore not a minimal KSUN-only kernel.
+- The workflow does not establish that the POVA 5's stock V782 vendor modules, DTB/DTBO, boot/vendor_boot ramdisk layout, or KMI will match the generated image.
+- Matching `5.10.209` and the `2024-05` GKI branch is useful source-version alignment, but does not prove exact source commit identity with stock release `5.10.209-android12-9-00016-g7c6bbcca33e1-ab12029497`.
+
+### Conclusion
+This is a confirmed reference implementation for integrating KernelSU-Next into Google's Android 12 / 5.10.209 GKI source. It is not a confirmed POVA 5 kernel or a safe drop-in boot image. Keep it as a source/patch audit reference only; do not treat its packaged artifact as compatible with LH7n.
