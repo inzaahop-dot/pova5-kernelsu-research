@@ -641,3 +641,36 @@ A repository search for Module.symvers found kernel build-system references and 
 - The exact stock V782 KMI remains unresolved because stock symbol CRC/build outputs are not publicly available in the inspected sources.
 
 No kernel was built, downloaded, repacked, or flashed.
+
+## 22. Exact AOSP GKI 5.10.209 tag independently verified (2026-12-15)
+
+A separate public device-kernel research repository, xerootg/linux-duoqin-f25pro, pins its AOSP kernel/common submodule to commit:
+
+`f5f23fd864fcc7ed2ba6176e044902afa7131e6b`
+
+Google's kernel/common source confirms this commit is the object of tag:
+
+`android12-5.10.209_r00`
+
+Tag and commit:
+https://android.googlesource.com/kernel/common/%2B/refs/tags/android12-5.10.209_r00
+
+The GitHub repository's .gitmodules points common/ to https://android.googlesource.com/kernel/common.git, and its Git tree records the common submodule gitlink at the same commit SHA. This independently verifies that the public AOSP Android 12 GKI 5.10.209 source tag exists and is pinned by another device project.
+
+### Important separation of evidence
+
+The DuoQin Qin F25 project is for MediaTek MT8786, not TECNO POVA 5 / MT6789. Its README reports that its author built the pinned GKI source and compared its own device's stock vmlinux ABI CRCs. That is author-reported evidence for the DuoQin device only; it is not an independent verification of the build artifact and does not establish POVA 5 KMI compatibility.
+
+The exact stock kernel release suffix is also reported by other devices, including MT6789 devices such as Infinix Note 30 and TECNO POVA 6 Neo. This supports the conclusion that the release string belongs to a broadly reused Android 12 GKI 5.10.209 / KMI generation 9 lineage. It does not mean their vendor modules, DTB, or board-specific integration are interchangeable.
+
+### Consequence for the POVA 5 research
+
+The source-search question can now be split more accurately:
+
+1. **Common GKI core source:** an exact public AOSP 5.10.209 tag is identified.
+2. **TECNO/Transsion vendor integration:** exact LH7n V782 local patches, KMI symbol CRCs and the full stock vendor-module requirements remain unverified.
+3. **KSUN integration:** can be studied against the common GKI source, but this alone does not produce a validated POVA 5 image.
+
+This is a better research base than guessing from an unrelated 5.10.209 kernel. It is still not a ready-made replacement for the stock V782 kernel.
+
+No kernel was built, downloaded, repacked, or flashed in this audit.
