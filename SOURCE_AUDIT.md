@@ -325,3 +325,31 @@ However, this does not prove that Google's 5.10.209 (2024-05) build pipeline is 
 No exact KMI comparison was possible from public text metadata alone. A defensible comparison requires the stock kernel's `Module.symvers`/exported symbol CRCs and the corresponding vendor module `vermagic`/symbol-version requirements, or equivalent build outputs. Kernel release text alone is insufficient.
 
 No build, download, boot image change, or flash was performed.
+
+
+## 13. KMI evidence check and preferred LH7n research base (2026-12-15)
+
+Further checks were made against the public MillenniumOSS LH7n kernel-assets repository and common-kernel source.
+
+### Public artifacts checked
+
+- LH7n assets branch `sixteen-mck` exposes text metadata:
+  - `vendor_dlkm/modules.load`
+  - `vendor_dlkm/modules.dep`
+  - `ramdisk/modules.load`
+- These enumerate a large MT6789 vendor module set, including GPU/Mali, GED, FPSGO, cpufreq, thermal, camera, audio, modem/CCCI, clocks, IOMMU, display, PMIC and storage.
+- No `Module.symvers`, `modules.symbols`, `vermagic`, or `kernel.release` metadata was found through the repository's indexed public files.
+- Millennium common-kernel branch `android12-5.10` Makefile reports 5.10.260; its GKI defconfig enables `CONFIG_MODULES=y`, `CONFIG_MODVERSIONS=y`, `CONFIG_KPROBES=y`, CFI and LTO. This branch is not the LH7n `chihiro` branch.
+- The LH7n BoardConfig selects `device/millennium/common-kernel/chihiro/Image.gz`, not the generic `android12-5.10` branch image.
+
+### KMI conclusion
+
+A real KMI comparison cannot be completed from the currently exposed text metadata. It requires the stock V782 kernel's symbol CRC/export data and the candidate kernel's corresponding data, plus module vermagic/symbol requirements. Module filenames and Linux version strings are not enough.
+
+### Preferred research direction
+
+For LH7n, the device-specific Millennium `chihiro` GKI line is a more relevant research baseline than an unrelated generic GKI prebuilt. The known source history indicates `chihiro-rebase` was 5.10.257, which is newer than the stock 5.10.209. This makes it a platform-layout reference, not a proven drop-in replacement for stock V782.
+
+The generic Google 5.10.209 KSUN workflow remains useful as a reference for the KSUN integration mechanism, but its output must not be treated as an LH7n image.
+
+No binary artifacts were downloaded, no build was started, and no device image was changed or flashed.
