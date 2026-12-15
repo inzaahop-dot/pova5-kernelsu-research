@@ -411,3 +411,30 @@ https://github.com/Transsion-MT6789-Resources
 - Рассматривать KSUN как отдельную интеграционную задачу для точной базы V782, а не как поиск ZIP с похожим номером Linux.
 
 Статус остаётся **research-only**; никаких установочных действий не выполнялось.
+
+
+
+## Exact-release and source-repository cross-check (2026-12-15)
+
+A fresh global GitHub code search for the exact stock kernel suffix `g7c6bbcca33e1` found further references, but no matching TECNO LH7n kernel source commit.
+
+### Same release string is not a device-source identifier
+
+The full release string `5.10.209-android12-9-00016-g7c6bbcca33e1-ab12029497` also appears in public records for Lenovo Tab M10 4th Gen / Tab Plus 2024 and Motorola PAROS, as well as in a DuoQin MT8786 project. These are unrelated devices/platforms. This reinforces that the release string identifies a shared GKI build lineage, not a unique TECNO source repository or board configuration.
+
+### Correction on the public MT6789 source candidate
+
+The repository `Anything-at-25-00/kernel_tecno_mt6789` is a fork of `xiaomi-mt6789-devs/kernel_xiaomi-yunluo`; GitHub metadata describes it as kernel source for Redmi Pad. Its inspected `vic` branch reports Linux 5.10.243. It is therefore a Xiaomi/Yunluo-derived MT6789 source reference, not a confirmed TECNO LH7n source tree. Its MT6789 drivers may be useful for comparative research, but neither its kernel image nor board configuration can be treated as suitable for POVA 5.
+
+### Millennium LH7n assets: device-specific binaries, not stock V782 source
+
+The current public Millennium LH7n kernel-assets repository contains separate `dtb/`, `dtbo.img`, `ramdisk/`, and `vendor_dlkm/` assets, including a large set of MT6789 modules. The LH7n BoardConfig selects a common Chihiro `Image.gz` while sourcing device DTB/DTBO and module lists from the LH7n assets repository. This is evidence of a community-ROM build layout, not proof that those binaries match the user's stock HiOS 14 V782 firmware. File presence and similar sizes do not establish binary identity.
+
+### Updated conclusion
+
+- Exact AOSP common GKI 5.10.209 tag is known.
+- A public MT6789 5.10.243 source candidate exists, but it is Redmi Pad/Xiaomi-derived.
+- Millennium publishes LH7n-specific DTB/DTBO and vendor module assets for its community-ROM build, but not a verified stock V782 kernel source snapshot.
+- No public commit or source archive matching TECNO's exact stock release hash and local patch set was identified in this pass.
+
+The user's active system remains stock HiOS 14 V782 with root only; no custom ROM is installed. All findings remain static research. Do not flash external images or alter boot/vendor_boot/DTB/DTBO.
