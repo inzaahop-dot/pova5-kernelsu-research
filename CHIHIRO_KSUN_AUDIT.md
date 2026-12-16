@@ -269,3 +269,43 @@ The new artifact is built and named for the generic KMI family `android12-5.10`,
 The newer upstream CI KSUN module is not a drop-in proof of V782 compatibility. It has a different hash and a larger undefined-symbol set than the v3.4.2 release asset, retains most of the previously concerning ABI-outside symbols, and exposes a vermagic/target-release difference. The next decisive evidence would be the exact stock V782 module export/CRC metadata and a source-level explanation of how the official LKM loader handles KMI and vermagic for this artifact. Do not attempt to load either module on the phone as a test.
 
 The artifact was inspected offline; no module was loaded and no device image or partition was modified.
+
+
+### Critical loader discovery: KSUN has its own kallsyms-based module loader (2026-12-16)
+
+Inspection of the pinned upstream `dev` source at commit `27f6c02a92446178d48e685abb76899e4be0562d` found a mechanism that materially changes how the earlier export-table results should be interpreted.
+
+Files inspected:
+- `userspace/ksuinit/src/init.rs`
+- `userspace/ksuinit/src/lib.rs`
+- `kernel/preinit/runner/runner.c`
+- `userspace/ksud/src/debug.rs`
+- `kernel/supercall/supercall.c`
+
+Verified behavior in `userspace/ksuinit`:
+
+1. During early init, `init.rs` checks whether KernelSU is already loaded; otherwise it reads `/kernelsu.ko` and calls `ksuinit::load_module()`.
+2. `load_module()` uses `resolve_kallsyms()` as its symbol resolver.
+3. `resolve_kallsyms()` enumerates `/proc/kallsyms`, maps undefined ELF symbol names to kernel addresses, and returns those addresses.
+4. `load_module_with_resolver()` rewrites each resolved undefined symbol's ELF entry to `SHN_ABS` with the resolved address before calling the kernel `init_module` syscall. Symbols not found are left undefined for the kernel's normal exported-symbol resolution.
+5. If the first `init_module` attempt fails specifically because of a vermagic mismatch, `ksuinit` reads the kernel log, extracts the required vermagic, rewrites the module's `.modinfo` vermagic value, and retries once.
+
+This means the earlier observation that many symbols are absent from visible `__ksymtab` exports is **not by itself a blocker** for the official KSUN LKM loader. KSUN's own loader can bind non-exported symbols by their `/proc/kallsyms` addresses before module insertion. It also has an explicit vermagic-mismatch retry path, so the inspected CI artifact's `5.10.252-dirty` vermagic versus stock `5.10.209-android12-9` is not automatically fatal.
+
+Important limits:
+
+- The previous stock check proved that the 104 names in the earlier ABI-outside list appeared in `/proc/kallsyms`; it did **not** prove their addresses were non-zero or that all 243 undefined symbols in the newer CI binary are present.
+- Any undefined symbol not found by the resolver remains dependent on the kernel's normal exported-symbol path and may still fail.
+- The loader's vermagic retry does not establish compatibility of kernel data structures, function signatures, vendor ABI, or runtime behavior.
+- The empty `__versions` section remains an observation to understand in context; it should not be treated as a definitive rejection before accounting for the loader's pre-binding of symbols.
+- The separate preinit runner can also bind symbols for later modules through the KSU driver ioctl, but that path requires the KSU driver to be available; it is distinct from the initial `/kernelsu.ko` bootstrap path.
+
+### Updated assessment
+
+The LKM route is now more plausible than the earlier export-only audit suggested. The correct decisive test is a static name-and-address coverage check for **all 243 undefined symbols** in the exact CI module against the stock V782 `/proc/kallsyms`, including a count of non-zero addresses, plus confirmation of any names left unresolved. This remains a read-only compatibility investigation; do not test by loading the module on the phone.
+
+Upstream source references:
+- https://github.com/KernelSU-Next/KernelSU-Next/blob/27f6c02a92446178d48e685abb76899e4be0562d/userspace/ksuinit/src/init.rs
+- https://github.com/KernelSU-Next/KernelSU-Next/blob/27f6c02a92446178d48e685abb76899e4be0562d/userspace/ksuinit/src/lib.rs
+- https://github.com/KernelSU-Next/KernelSU-Next/blob/27f6c02a92446178d48e685abb76899e4be0562d/kernel/preinit/runner/runner.c
+- https://github.com/KernelSU-Next/KernelSU-Next/blob/27f6c02a92446178d48e685abb76899e4be0562d/userspace/ksud/src/debug.rs
