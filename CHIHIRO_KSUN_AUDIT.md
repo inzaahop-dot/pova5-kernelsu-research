@@ -191,3 +191,52 @@ The POVA 5 Telegram update feed and 4PDA thread contain Mahiru releases describe
 **Conclusion:** Keep the stock-V782 LKM route open. It may be simpler than replacing the kernel, but the next decisive research item is to identify the exact LKM binary packaged by the intended manager/version and audit its undefined symbols and CRC expectations against the stock V782 kernel's actual exports. The current evidence is insufficient to recommend patching or installing it. Separately, confirm whether the relevant ramdisk is in `boot` or `init_boot`; do not infer this from Android 14.
 
 No image was patched, no module was loaded, and no partition was written.
+
+
+## Exact KSUN LKM artifact identity and current CI build (2026-12-16)
+
+### Confirmed identity of the previously examined module
+
+The official KernelSU-Next GitHub release API for tag `v3.4.2` lists the asset:
+
+- `aarch64_android12-5.10_kernelsu.ko`
+- SHA-256: `9978f9f6b791d9cae8ccab204b4084bb5f5cda5e7641c01809429a93f046a970`
+- Size: 481,672 bytes
+- Published: 2026-10-13
+
+This SHA-256 exactly matches the module previously inspected in this project. Thus, the analyzed file is confirmed to be byte-for-byte the official KernelSU-Next v3.4.2 release asset, not an unrelated third-party repack. This confirms provenance, **not device compatibility**.
+
+Release page:
+- https://github.com/KernelSU-Next/KernelSU-Next/releases/tag/v3.4.2
+
+### Newer CI artifacts exist for the same KMI family
+
+The public Actions artifacts API for the KernelSU-Next repository lists artifacts from the `dev` branch commit `27f6c02a92446178d48e685abb76899e4be0562d`, created 2026-12-15:
+
+| Artifact | Size | SHA-256 | Meaning |
+|---|---:|---|---|
+| `aarch64-android12-5.10-ksu-lkm` | 132,936 bytes | `e523fd2795ca295d188962621ad5935bdd2d9206ad40bceb57507b3183439db4` | KSUN LKM |
+| `aarch64-android12-5.10-susfs-lkm` | 258,769 bytes | `20419d7d2743941dc94ec446c02ef19b1f7b319fe67b00160900de880b47a753` | Separate SusFS guard LKM |
+
+These are two separate modules, not one combined KSUN+SusFS module. They are transient CI artifacts with an expiry date of 2027-03-15, not tagged stable release assets.
+
+Workflow sources inspected at commit `27f6c02a92446178d48e685abb76899e4be0562d`:
+- `.github/workflows/build-lkm.yml` includes the `android12-5.10` KMI in its build matrix.
+- `.github/workflows/ddk-lkm-ksu.yml` builds with `CONFIG_KSU=m` inside a generic DDK container selected by KMI and uploads `kernelsu.ko`.
+- `.github/workflows/ddk-lkm-susfs.yml` builds `susfs_guard_lkm.ko` against the DDK `KDIR` for the same KMI and uploads it separately.
+
+This explains why the module filename is KMI-family-specific rather than device-model-specific. The pipeline builds against the generic DDK environment for `android12-5.10`; it does not compile against the exact TECNO V782 kernel build tree or its vendor symbol table.
+
+### Consequences for the V782 assessment
+
+1. The earlier undefined-symbol audit applies to the exact official v3.4.2 KSUN LKM asset.
+2. The newer 2026-12-15 CI artifact is a distinct binary and must not be assumed to have the same undefined-symbol set or hash as v3.4.2.
+3. The presence of an `android12-5.10` artifact means the upstream project targets that KMI family, but does not prove that every vendor kernel reporting `5.10.209-android12-9` exposes the exact required symbols and CRCs.
+4. SusFS is packaged as a separate `susfs_guard_lkm.ko`; its compatibility must be audited independently. Do not assume that the KSUN module's symbol result also applies to SusFS.
+5. The latest CI workflow uses `CONFIG_KSU=m` and a KMI-selected DDK container. It does not provide evidence that this binary is safe or compatible on LH7n V782 without checking its actual ELF undefined symbols, version metadata and the target kernel's exports/CRCs.
+
+### Updated conclusion
+
+The stock V782 + LKM path remains plausible in principle, and the previous module's official provenance is now confirmed. However, the exact v3.4.2 module still has unresolved symbol/export compatibility concerns. A newer KSUN LKM and a separate SusFS LKM were built by upstream CI on 2026-12-15 for the `android12-5.10` KMI family, but their existence alone does not close those concerns.
+
+The next static-analysis target is the newer KSUN CI binary and the separate SusFS binary: compare their ELF undefined-symbol sets and version sections against the already analyzed v3.4.2 asset, then determine whether any trustworthy stock V782 export/CRC table is available. No artifact was installed or loaded, and no boot image or partition was changed.
