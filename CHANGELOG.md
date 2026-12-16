@@ -8,3 +8,14 @@
 - Clarified that this is strong base-lineage evidence, not proof the installed TECNO kernel is byte-identical to Google's CI artifact; vendor patches/config differences and the actual V782 whitelist/Module.symvers remain unknown.
 - Noted that Google's later May 2024 r6 tag contains a subsequent Transsion ABI update; it must not be conflated with the r4 baseline.
 - KSUN LKM compatibility remains unverified. Research only; no modules loaded and no device settings or partitions changed.
+
+
+## 2026-12-16 — Transsion KMI r5/r6 delta checked against V782 r4 lineage
+
+- Compared Google's matched android12-5.10-2024-05_r4 commit with its later r5/r6 child ABI update.
+- Confirmed the later Transsion ABI update adds six fsnotify functions and modifies both the AArch64 ABI XML and Transsion KMI list.
+- Recorded that these six additions must not be attributed to the r4 baseline identified by the V782 kernel release.
+- Checked the public CI build reference 12029497; the available page reader did not expose a browsable artifact manifest or Module.symvers/vmlinux/abi_symbollist.raw files.
+- Updated LH7N_V782_GKI_MONTHLY_BRANCH_LINEAGE_AUDIT_2026-12-16.md with the ABI delta and artifact retrieval status.
+- Exact V782 generated whitelist, Module.symvers and vendor delta remain unavailable; KSUN LKM compatibility remains unverified.
+- Research only; no modules loaded and no device settings or partitions changed.
