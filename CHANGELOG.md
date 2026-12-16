@@ -72,3 +72,12 @@
 - Compared generic KSUN LKM imports: 142/243 occur in the older generic symvers; 114 imports also occur in LH7n vendor observations and all 114 CRCs match that generic baseline.
 - The old symvers is not the V782 r4 build; 101 KSUN imports are absent from the old table, which does not prove they are absent from V782. The exact V782 generated ABI whitelist/export/CRC artifacts remain missing.
 - Added counts, provenance, source links, and limitations to the GKI lineage audit.
+
+
+## 2026-12-16 — LH7n vendor CRCs cross-checked against generic GKI symvers
+
+- Recovered an independently published Android 12 / 5.10 GKI `Module.symvers` with provenance: source commit `5b153f189546d4dc818931f58fd5b5d16f445d41`, kernel 5.10.43, build 7618735, Clang r416183b.
+- Compared 2,734 unique LH7n vendor-module symbol/CRC pairs: 1,446 exact matches, zero CRC mismatches among matched names, and 1,288 names absent from the older generic GKI table.
+- `module_layout` matches exactly at CRC `0x7c24b32d`.
+- The baseline is an older 2021 GKI build, not LH7n V782's 2024 build 12029497. This corroborates common GKI ABI lineage but does not validate all V782 exports or KSUN imports.
+- Added exact provenance, blob identity, counts, and limitations to the GKI lineage audit. No device changes or module loading.
