@@ -184,4 +184,8 @@ task_turbo.ko	e2574eb084b3d89f54004c73ca38fbe2cd1146b2	5.10.209-android12-9-0372
 thermal_interface.ko	e04d5d79d3ca2d94fdff669faa84e1eea11cb4a7	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	55	mtk_gpufreq_wrapper
 thermal_trace.ko	673a2c12774493ca6a9cc155f847b12b6ad80482	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	62	thermal_interface
 thermal-generic-adc.ko	c5627be73dd0be1da0d05bf448c936163ab0b1b5	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	14	
-tnek.ko	9d46bb45fdaee78701ce59c7e979dd3b70b4c159	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	28	
+tnek.ko	9d46bb45fdaee78701ce59c7e979dd3b70b4c159	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	28
+trace_mmstat.ko	dbefb10e973c17aed1e8c9941a0293e49741de17	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	57	mtk_gpu_hal
+tran_fre.ko	bcb11e386992c79be94bc0433e2b2be2d708088b	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	52	mtk_fpsgo
+tran_perf_util.ko	24acb425bf713349e81c27ee1952517c6637330e	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	33	
+trancam_driver_elapsedtime.ko	d8599bd3ea63bfa4451881cf9fa67405cb5116e9	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	6	
