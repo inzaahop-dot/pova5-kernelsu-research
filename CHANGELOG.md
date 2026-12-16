@@ -124,3 +124,5 @@
 - Updated `LH7N_KSUN_LKM_AUDIT_2026-12-16.md`; no modules loaded and no device settings or partitions changed.
 
 - 2026-12-16: Added KSUN CI artifact symbol-overlap analysis: 114/243 undefined names overlap partial LH7n vendor CRC observations; the artifact's __versions section is empty, so this is not a CRC compatibility proof.
+
+- 2026-12-16: Cross-checked the 243 KSUN imports against the exact AOSP android12-5.10.209_r00 MTK/Transsion KMI lists: 124 names in MTK list, 112 also seen in LH7n vendor CRC observations; still not a stock V782 export/CRC proof.
