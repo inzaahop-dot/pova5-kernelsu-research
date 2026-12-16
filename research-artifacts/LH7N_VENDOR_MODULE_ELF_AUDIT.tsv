@@ -1,0 +1,7 @@
+# ELF module audit from MillenniumOSS LH7n prebuilt vendor_dlkm branch sixteen-mck.
+MODULE	GIT_BLOB_SHA	VERMAGIC	__VERSIONS_COUNT	DEPENDS
+adsp.ko	770ab6a49c17fec3ea7812e2fb62362e0383c687	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	118	aee_aed,mrdump,mtk_slbc,mtk-mbox,irq-dbg,emi-mpu
+fpsgo.ko	f3f155bb337020e595c98ae1b0a612d431f14ba7	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	58	mtk_fpsgo
+mtk_perf_common.ko	0c9027271a917358e4f223fdabf3242ee8861af0	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	89	mtk_gpu_hal,blocktag,mtk_qos,mtk_dramc,mtk-dvfsrc-helper
+mali_kbase_mt6789.ko	55e83df1cbf9da5a7a0385e89d50553e4504f2da	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	386	irq-dbg,ged,mtk_gpufreq_wrapper,sspm_v3,mtk_gpu_qos,mtk_gpu_hal,mrdump,tinysys-scmi
+wlan_drv_gen4m_6789.ko	05a13d3b67357af338b3637112a03443e2615f92	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	328	wmt_drv,cfg80211,mddp,ccci_md_all,wmt_chrdev_wifi,pmic_lbat_service,mtk_disp_notify,transsion_tranlog,connadp
