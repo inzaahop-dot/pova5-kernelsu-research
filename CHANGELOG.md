@@ -41,3 +41,14 @@
 - Added the artifact identities, counts, five-name overlap, and interpretation limits to `LH7N_V782_GKI_MONTHLY_BRANCH_LINEAGE_AUDIT_2026-12-16.md`.
 - V782 generated whitelist, actual exports/provider map, and import CRC comparison remain unavailable. KSUN LKM compatibility remains unverified.
 - Research only; no modules loaded and no device settings or partitions changed.
+
+
+## 2026-12-16 — Generic DDK CI validation limits documented
+
+- Traced KSUN CI job 152732651096 to `ghcr.io/ylarod/ddk-min:android12-5.10-20261202`, with generic KDIR `/opt/ddk/kdir/android12-5.10` and Clang `r416183b`.
+- DDK mapping identifies a generic `android12-5.10-lts` source branch; it does not identify the exact V782 Google r4 source snapshot or generated vendor ABI whitelist.
+- DDK README explicitly disclaims full kernel-module compatibility guarantees.
+- DDK `patch_modpost()` intentionally disables export checking and documents why the extended version-name list is empty. This explains why the generic build's empty version metadata is not evidence of V782 CRC compatibility.
+- CI's `check_symbol` uses the DDK container's generic `vmlinux`; it does not validate the module against V782's export/provider map and CRC table.
+- Recorded LFS pointer SHA-256/size metadata for the generic source and kdir-min archives; actual LFS payloads and V782 generated ABI artifacts remain unavailable through the GitHub mirror.
+- Updated `LH7N_V782_GKI_MONTHLY_BRANCH_LINEAGE_AUDIT_2026-12-16.md`. Compatibility remains unverified; no module was loaded and no device settings or partitions changed.
