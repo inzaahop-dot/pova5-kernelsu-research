@@ -30,3 +30,14 @@
 - Updated `LH7N_V782_GKI_MONTHLY_BRANCH_LINEAGE_AUDIT_2026-12-16.md` with exact blob SHAs, source links, and the count correction.
 - These are exact upstream r4 KMI allowlists, not the device-generated `abi_symbollist.raw` or a complete V782 export/CRC map. KSUN LKM compatibility remains unverified.
 - Research only; no modules loaded and no device settings or partitions changed.
+
+
+## 2026-12-16 — KSUN LKM imports checked against exact r4 KMI lists
+
+- Re-downloaded the upstream CI artifact `aarch64-android12-5.10-ksu-lkm` (artifact ID `16909075127`) and verified ZIP and extracted module SHA-256 hashes.
+- Reconfirmed 243 unique undefined imports and an empty `__versions` section.
+- Against exact r4 KMI lists: 124 imports occur in MTK, 0 in Transsion, and 119 occur in none of the base/MTK/Transsion lists.
+- The r5 Transsion update adds six fsnotify names; five are imported by this KSUN module. This is a concrete KMI-list mismatch signal, not proof of absent exports or guaranteed load failure.
+- Added the artifact identities, counts, five-name overlap, and interpretation limits to `LH7N_V782_GKI_MONTHLY_BRANCH_LINEAGE_AUDIT_2026-12-16.md`.
+- V782 generated whitelist, actual exports/provider map, and import CRC comparison remain unavailable. KSUN LKM compatibility remains unverified.
+- Research only; no modules loaded and no device settings or partitions changed.
