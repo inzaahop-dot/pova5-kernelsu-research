@@ -300,3 +300,53 @@ Source references:
 - https://github.com/JavSaia/Ethereal/blob/ccc401ccb3ffa5f7671b850df6af0970e3f653b7/kmod/prebuilt/android12-5.10/provenance.env
 - https://github.com/JavSaia/Ethereal/blob/ccc401ccb3ffa5f7671b850df6af0970e3f653b7/kmod/prebuilt/android12-5.10/manifest.xml
 - https://github.com/inzaahop-dot/pova5-kernelsu-research/blob/main/research-artifacts/LH7N_V782_VENDOR_MODULE_CRC_OBSERVATIONS.tsv
+
+
+## 13. CRC cross-check against an independently recovered generic Android 12 / 5.10 GKI Module.symvers
+
+A public Ethereal project publishes a complete generic Android 12 / 5.10 GKI `Module.symvers` and provenance for that exact file. This makes it possible to compare the CRC observations reconstructed from LH7n's 198 vendor_dlkm modules against an independently built kernel export table.
+
+### Exact provenance of the comparison table
+
+The Ethereal project's `kmod/prebuilt/android12-5.10/Module.symvers` is not from the LH7n May 2024 r4 kernel. Its recorded provenance is:
+
+- Source ref: `android12-5.10-m2107`
+- Source commit: `5b153f189546d4dc818931f58fd5b5d16f445d41`
+- Source tree: `c435b348f7cc656b8f8bec02b5a9996a82997286`
+- Official kernel release: `5.10.43-android12-9-00592-g5b153f189546-ab7618735`
+- Prebuilt build ID: `7618735`
+- Clang: `r416183b`, same compiler subtree family recorded by the V782 config.
+- Module.symvers blob: `e7373fd8dc901ccb2d8a0eda1d19da7589738c69`, 5,317 vmlinux export records.
+- Official ABI symvers: 5,313 vmlinux records.
+
+This is an older 2021-era Android 12 / 5.10 GKI baseline, not the user's 2024 5.10.209 r4 kernel. Same compiler and GKI family do not imply identical exports or CRCs.
+
+### Comparison against LH7n vendor-module observations
+
+Compared the 2,734 unique symbol/CRC pairs observed in the 198 LH7n vendor_dlkm modules with the generic GKI `Module.symvers`:
+
+- 1,446 pairs have an exact CRC match.
+- 0 pairs have a CRC mismatch among the matched names.
+- 1,288 observed names are absent from this older generic GKI symvers.
+- The generic symvers file contains 5,317 vmlinux export records; the 1,446 matches are kernel-export records, not module-provider records.
+- The `module_layout` CRC matches exactly: `0x7c24b32d`.
+
+The same comparison against the published official ABI symvers gives 1,445 exact CRC matches, zero mismatches, and 1,289 names absent from that ABI subset. The one-record difference is expected because the official ABI list is a slightly smaller filtered set than the complete generic export table.
+
+### Interpretation
+
+This is meaningful corroboration that a substantial portion of the LH7n vendor-module CRC surface is consistent with a generic Android 12 / 5.10 GKI baseline, including the `module_layout` CRC. It is not a validation of the whole V782 ABI:
+
+- the comparison baseline is 5.10.43 / build 7618735, not 5.10.209 / build 12029497;
+- 1,288 LH7n-observed symbols are not present in the generic table and may be vendor additions, hooks, tracepoints, or symbols supplied elsewhere;
+- matching CRCs on 1,446 observed imports do not prove that every symbol imported by KSUN is exported and available to a loadable module on V782;
+- this does not recover the V782-generated `abi_symbollist.raw`, `Module.symvers`, or complete export/provider map.
+
+This is a stronger cross-check than comparing only kernel version strings, but the KSUN LKM compatibility verdict remains unverified. No module was loaded and no device setting or partition was changed.
+
+Source files:
+- https://github.com/JavSaia/Ethereal/blob/ccc401ccb3ffa5f7671b850df6af0970e3f653b7/kmod/prebuilt/android12-5.10/provenance.env
+- https://github.com/JavSaia/Ethereal/blob/ccc401ccb3ffa5f7671b850df6af0970e3f653b7/kmod/prebuilt/android12-5.10/manifest.xml
+- https://github.com/JavSaia/Ethereal/blob/ccc401ccb3ffa5f7671b850df6af0970e3f653b7/kmod/prebuilt/android12-5.10/Module.symvers
+- https://github.com/JavSaia/Ethereal/blob/ccc401ccb3ffa5f7671b850df6af0970e3f653b7/kmod/prebuilt/android12-5.10/official-abi.symvers
+- https://github.com/inzaahop-dot/pova5-kernelsu-research/blob/main/research-artifacts/LH7N_V782_VENDOR_MODULE_CRC_OBSERVATIONS.tsv
