@@ -130,3 +130,20 @@ References:
 - https://github.com/KernelSU-Next/KernelSU-Next/blob/dev/kernel/Kconfig
 - https://github.com/KernelSU-Next/webpage/blob/main/docs/pages/how-to-integrate-for-non-gki.md
 
+
+
+### Chihiro build-system readiness check (2026-12-16)
+
+The target `chihiro-rebase` branch files were fetched directly:
+
+- `drivers/Makefile` — no existing `kernelsu` or `CONFIG_KSU` entry.
+- `drivers/Kconfig` — no existing `kernelsu` Kconfig source entry.
+
+This means the two insertion points used by the inspected KSUN setup script are not already occupied by an obvious KSUN integration in these files. It does not prove that the entire Chihiro tree has no out-of-tree patch or submodule; it only records the contents of these two fetched files.
+
+The inspected KSUN `kernel/Kconfig` sets `default y` for `CONFIG_KSU`, with dependencies `KPROBES && EXT4_FS`. Since both dependencies are explicitly enabled in Chihiro's fetched `gki_defconfig`, the Kconfig default suggests `CONFIG_KSU` would resolve to enabled after the KSUN Kconfig is added, unless another fragment or configuration override changes it. This remains a predicted Kconfig result, not a verified final `.config`.
+
+### Research checkpoint
+
+At source-structure level, the Chihiro branch appears to have the expected insertion points and the two explicit Kconfig prerequisites for the current KSUN source. The remaining source-integration uncertainties are revision pinning, any required hooks/config differences between the documentation and source, and a reproducible final config/build. Separately, the much larger device integration gate remains unresolved: stock V782 vendor-module ABI, DTB/DTBO, ramdisk and boot layout.
+
