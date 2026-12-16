@@ -46,3 +46,12 @@
 - Updated the main README to point to this reference.
 - Clarified that the matching build identity is evidence of a shared GKI lineage, not proof of board, DTB/DTBO, vendor-module KMI or stock HiOS compatibility.
 - No workflow was triggered, no artifact was downloaded or built, and no device image was changed or flashed.
+
+## 2026-12-16 — Chihiro built-in KernelSU Next feasibility
+
+- Added a dedicated section to `CHIHIRO_KSUN_AUDIT.md` based on current official KernelSU Next integration documentation and its Kconfig.
+- Confirmed Chihiro `chihiro-rebase` defconfig explicitly contains `CONFIG_KPROBES=y`, `CONFIG_EXT4_FS=y`, `CONFIG_MODULES=y`, and `CONFIG_MODVERSIONS=y`.
+- The fetched defconfig does not explicitly set `CONFIG_KPROBE_EVENTS`, `CONFIG_KSU_KPROBE_HOOKS`, or `CONFIG_KSU`; final generated config and source integration remain unverified.
+- Clarified that built-in KSUN avoids requiring its own internal references to be exported for an external LKM, but does not solve the separate stock Transsion/MediaTek vendor-module ABI problem.
+- Updated conclusion: Chihiro + built-in KSUN is a plausible research path, not a confirmed build or a stock V782-compatible kernel.
+- No build, module load, image modification, boot or flash performed.
