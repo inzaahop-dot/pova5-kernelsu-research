@@ -95,3 +95,11 @@
 - Attempted a preliminary comparison with the prior 104-symbol ABI-outside list, but a hand-transcribed symbol-name error was found; exact overlap count remains unverified pending comparison with the canonical saved list.
 - Recorded the difference between the artifact's embedded vermagic and stock V782's known release `5.10.209-android12-9`; marked as a warning requiring source-level loader analysis, not a definitive incompatibility verdict.
 - No module load, boot patch or partition write performed.
+
+## 2026-12-16 — KSUN kallsyms loader discovery
+
+- Inspected the pinned KSUN `dev` source and confirmed `ksuinit` loads `/kernelsu.ko` by resolving undefined ELF symbols against `/proc/kallsyms`, rewriting resolved entries to absolute addresses, then calling `init_module`.
+- Confirmed the loader retries once after a vermagic mismatch by reading the kernel log and rewriting the module's vermagic string to the kernel-required value.
+- This materially weakens the earlier concern based solely on missing `__ksymtab` entries and the embedded vermagic difference; it does not prove compatibility.
+- The earlier check covered names only for 104 symbols and did not verify non-zero addresses or all 243 symbols in the newer CI module.
+- Updated the next decisive test: compare every undefined symbol in the exact CI module with stock V782 `/proc/kallsyms`, checking non-zero addresses and unresolved names. No module was loaded.
