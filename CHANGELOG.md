@@ -103,3 +103,13 @@
 - This materially weakens the earlier concern based solely on missing `__ksymtab` entries and the embedded vermagic difference; it does not prove compatibility.
 - The earlier check covered names only for 104 symbols and did not verify non-zero addresses or all 243 symbols in the newer CI module.
 - Updated the next decisive test: compare every undefined symbol in the exact CI module with stock V782 `/proc/kallsyms`, checking non-zero addresses and unresolved names. No module was loaded.
+
+## 2026-12-16 — MillenniumOSS LH7n kernel tree audit
+
+- Inspected public repositories `MillenniumOSS/android_device_tecno_LH7n-kernel`, `android_device_tecno_LH7n`, and `android_kernel_common_millennium_android12-5.10`.
+- The device-specific kernel-assets repository's `sixteen-mck` branch contains DTB/DTBO, ramdisk and prebuilt vendor modules; it is not the stock V782 kernel source/build output.
+- The LH7n `lineage-24.0` BoardConfig selects `device/millennium/common-kernel/chihiro/Image.gz` as the kernel image. This is the custom-ROM Chihiro path, not the user's stock V782 image.
+- The common Millennium kernel source repository is archived and is not proven to match the exact stock V782 build.
+- Dropbox searches for `Module.symvers`, `System.map`, and `vmlinux` returned no matching files. The existing kheaders and full diagnostics archives could not be inspected through Dropbox text extraction because of response-size limits.
+- Added `LH7N_MILLENNIUMOSS_KERNEL_TREE_AUDIT_2026-12-16.md`.
+- Conclusion unchanged: no stock V782 ABI proof for a generic KSUN LKM; no module loaded and no device partitions or settings changed.
