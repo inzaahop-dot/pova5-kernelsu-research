@@ -253,3 +253,50 @@ Sources:
 - https://github.com/riza220201/itel-rs4-kernel/blob/5.10/sources.lock
 - https://github.com/riza220201/itel-rs4-kernel/blob/5.10/lib/kmi_check.py
 - https://github.com/riza220201/itel-rs4-kernel/releases
+
+
+## 13. Older official Google GKI 5.10.43 Module.symvers cross-check
+
+A public Ethereal repository contains a complete 5.10.43 GKI `Module.symvers` with a machine-readable provenance record. It is an older generic Android 12 / 5.10 baseline, not the V782 r4 build.
+
+Provenance from `kmod/prebuilt/android12-5.10/provenance.env`:
+
+- KMI: `android12-5.10`.
+- Google common source ref: `refs/heads/android12-5.10-m2107`.
+- Source commit: `5b153f189546d4dc818931f58fd5b5d16f445d41`.
+- Official GKI release: `5.10.43-android12-9-00592-g5b153f189546-ab7618735`.
+- Official prebuilt build ID: `7618735`.
+- Compiler: Android Clang `r416183b`, same compiler family recorded in the LH7n V782 stock config.
+- The committed `Module.symvers` file has 5,317 unique symbol entries (Git blob `e7373fd8dc901ccb2d8a0eda1d19da7589738c69`).
+
+### Comparison against LH7n stock vendor-module CRC observations
+
+Compared this older generic GKI `Module.symvers` against the partial CRC observations reconstructed from 198 LH7n vendor_dlkm modules:
+
+- 2,734 unique LH7n symbol/CRC observations.
+- 1,446 symbol names also occur in the generic GKI `Module.symvers`.
+- **All 1,446 overlapping CRCs match exactly; zero mismatches.**
+- 1,288 observed symbol names are not in this generic kernel export table. Those names may be supplied by other vendor modules; the observation dataset does not identify their providers.
+
+This is strong evidence that a large part of the LH7n vendor-module ABI uses the same generic Android 12 / 5.10 GKI CRC baseline. It is still an older 5.10.43 reference, not a complete V782 export table.
+
+### Comparison against the generic KSUN v3.4.2 CI LKM imports
+
+The same generic 5.10.43 `Module.symvers` was compared with the 243 unique undefined imports previously extracted from the generic KSUN CI LKM:
+
+- 142/243 imports appear in this older generic `Module.symvers`.
+- 101/243 do not appear in that older export table. Absence from this 5.10.43 file is not proof they are absent from the newer V782 kernel; some names may have been added later or be provided by modules.
+- 114/243 imports also occur in the LH7n vendor-module CRC observation dataset. All 114 of those names are present in the generic `Module.symvers`, and all 114 CRCs match the observed LH7n CRC exactly.
+- The generic KSUN LKM still has an empty `__versions` section, so there is no per-import CRC payload in that artifact to compare directly.
+
+For context, the exact May 2024 r4 MTK KMI list has 2,802 names, of which 2,654 occur in this older generic `Module.symvers`; 148 r4 MTK names are absent from the older 5.10.43 table. The r4 Transsion list has 135 names, none of which occur in this older table. This confirms why the 5.10.43 table cannot be substituted for the newer r4 snapshot.
+
+### Interpretation
+
+The new cross-check improves confidence in the common GKI portion of the LH7n ABI: 1,446 observed LH7n vendor-module CRCs, including 114 symbols imported by the generic KSUN LKM, match the older official generic GKI table. It does **not** prove that the 129 other KSUN imports are exported by V782, that their provider/export types are acceptable, or that all CRCs match the exact V782 build. The exact generated V782 `abi_symbollist.raw`, `Module.symvers`, and `vmlinux` remain unavailable.
+
+Source references:
+- https://github.com/JavSaia/Ethereal/blob/ccc401ccb3ffa5f7671b850df6af0970e3f653b7/kmod/prebuilt/android12-5.10/Module.symvers
+- https://github.com/JavSaia/Ethereal/blob/ccc401ccb3ffa5f7671b850df6af0970e3f653b7/kmod/prebuilt/android12-5.10/provenance.env
+- https://github.com/JavSaia/Ethereal/blob/ccc401ccb3ffa5f7671b850df6af0970e3f653b7/kmod/prebuilt/android12-5.10/manifest.xml
+- https://github.com/inzaahop-dot/pova5-kernelsu-research/blob/main/research-artifacts/LH7N_V782_VENDOR_MODULE_CRC_OBSERVATIONS.tsv
