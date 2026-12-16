@@ -188,4 +188,14 @@ tnek.ko	9d46bb45fdaee78701ce59c7e979dd3b70b4c159	5.10.209-android12-9-03722-g174
 trace_mmstat.ko	dbefb10e973c17aed1e8c9941a0293e49741de17	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	57	mtk_gpu_hal
 tran_fre.ko	bcb11e386992c79be94bc0433e2b2be2d708088b	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	52	mtk_fpsgo
 tran_perf_util.ko	24acb425bf713349e81c27ee1952517c6637330e	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	33	
-trancam_driver_elapsedtime.ko	d8599bd3ea63bfa4451881cf9fa67405cb5116e9	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	6	
+trancam_driver_elapsedtime.ko	d8599bd3ea63bfa4451881cf9fa67405cb5116e9	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	6
+transsion_resmonitor.ko	98cf3c6dedc10d635a1bd9e9806cd9be9e3e0979	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	54	
+transsion_touch.ko	02a62804c9a4b1ef2cc6090efc0fa1d63643d3e8	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	143	mtk_disp_notify
+transsion_tranlog.ko	90206a9f4a14ae58ea610c625791c7b69071f715	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	57	
+trusted_mem.ko	e02aaff4f0a4eb1ec7add8370ddf07fee788d42b	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	79	gz_tz_system,mcDrvModule,iommu_gz,emi-mpu
+uload_ind.ko	470ad224755be3ab63d2f14231f1616ad468b471	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	50	load_track
+vcp.ko	25859ba16f403b75320c4e88762a635af3ac227d	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	118	aee_aed,vcp_status,mtk_tinysys_ipi,mtk-mbox,clk-common,mtk-smi-dbg
+vdec-fmt.ko	73376c5374a8ee33f959b986cb963d8a417b74ca	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	125	mtk-icc-core,mtk-smi,mtk-cmdq-drv-ext,iommu_debug,mtk-smi-dbg
+widevine_driver.ko	0b0888a19d4d6d3d88cc091ae7825b5cc5837abf	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	28	mtk_sec_heap
+wmt_chrdev_wifi.ko	8f3904c36c49a2950ca0d92e758b121656df58a6	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	52	wmt_drv
+wmt_drv.ko	9cdf3bc4d39b1d6c1629cf16e8102ddd7b03eb74	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	257	btif_drv,aee_aed,mtk_disp_notify,connadp,emi-mpu,device-apc-common,ccci_md_all
