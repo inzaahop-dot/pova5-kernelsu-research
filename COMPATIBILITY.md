@@ -554,3 +554,23 @@ The Mahiru archive is a genuine ARM64 5.10.246 kernel image with KernelSU-relate
 The archive's embedded `5.10.198-android12-9-00019` string is not equivalent to the user's `5.10.209-android12-9-00016` stock build identity. The exact KMI/export CRC compatibility between Mahiru 5.10.246 and the V782 vendor modules has not been established. Same device-family testing is useful evidence but does not prove compatibility with this exact firmware.
 
 **Decision: research-only; do not flash Mahiru v6.0 on stock V782 based on current evidence.** Continue with read-only collection of stock vendor module ELF metadata/CRC requirements and candidate kernel export information. No device partitions have been modified.
+
+
+## Cross-OEM kernel release lineage re-check (2026-12-16)
+
+A fresh global GitHub code search for the full release suffix `5.10.209-android12-9-00016-g7c6bbcca33e1-ab12029497` found it reported on multiple unrelated products, including:
+
+- TECNO LH7n (this project’s stock identity).
+- Infinix devices using MT6789, including NOTE 30 / HOT 40 Pro / NOTE 40 records: https://specdeviceinfo.com/devices/infinix/infinix-x6833b-105949/ ; https://specdeviceinfo.com/devices/infinix/infinix-x6837-105707/ ; https://specdeviceinfo.com/devices/infinix/infinix-x6853-104336/
+- Lenovo Tab M10 4th Gen / Tab Plus 2024 and Motorola PAROS / XT2437-4 in an OEM kernel-version inventory: https://github.com/luigimak/oem-kernel-build-version/blob/acb05ebe3b9dafb94e199c29d3a87c48e8ab090f/data/lenovo.md ; https://github.com/luigimak/oem-kernel-build-version/blob/acb05ebe3b9dafb94e199c29d3a87c48e8ab090f/data/motorola.md
+- DuoQin F25 Pro / MT8786 project: https://github.com/xerootg/linux-duoqin-f25pro
+
+ApexSU documentation also uses the `5.10.209-android12-9-00016-g7c6bbcca33e1` pattern as a generic GKI/LKM eligibility example: https://github.com/qrjhamron/ApexSU/blob/516e340c527fcc0cd01b86a1303097d5c0dcd02f/website/docs/guide/installation.md. This is a product's coarse eligibility heuristic, not evidence that a specific LKM has matching imports, exports, CRCs, or vendor ABI on this TECNO build.
+
+### Updated interpretation
+
+The suffix is strong evidence of a shared Android 12 GKI 5.10.209 generation/build lineage. It is not a unique identifier for TECNO's complete kernel source tree. Even where MT6789 is shared (TECNO/Infinix), device-specific vendor patches, exported symbol sets, configuration, and module CRC requirements can differ. The exact AOSP common tag remains a useful baseline, but the TECNO-specific delta and V782 export/CRC set remain unknown.
+
+No public commit matching `g7c6bbcca33e1` or a complete stock LH7n V782 `Module.symvers` was identified in this pass. Dropbox search for `Module.symvers`, `System.map`, `vmlinux`, and related phrases also returned no matching file. This is a search result, not proof that no copy exists in a nested archive or elsewhere in the account.
+
+**Decision unchanged:** do not infer KSUN LKM compatibility from the shared release string, GKI label, or generic manager eligibility. Continue to treat the stock V782 LKM route as unverified. No module was loaded and no device settings or partitions were changed.
