@@ -145,3 +145,13 @@ mtk-scp-vow.ko	099df888273c171a7f4c899502410ef02f302446	5.10.209-android12-9-037
 mtk-sp-spk-amp.ko	cc64bbe1957177d5dfe08f96e2679fecc03878e2	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	13	audio_ipi,mtk-scp-audio,snd-soc-audiodsp-common
 mtk-ssc-dbg-v2.ko	00da03960151a1e5db1e3a683873e844208f8fdb	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	14	mtk-ssc
 mtk-ssc.ko	9169d691589919a25520619e3e66c9f6c65f1d2a	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	26	aee_aed,tinysys-scmi
+mtk-swpm-dbg-common-v1.ko	54d9ef7adc1f12b9e8526fc88dcc98614728b1dc	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	16	mtk-swpm-perf-arm-pmu,mtk_gpu_hal,ged,mtk-swpm
+mtk-swpm-dbg-v6789.ko	890635f52849d33fc0e88017863a22f90aba90c3	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	62	mtk-swpm,mtk-swpm-dbg-common-v1,thermal_interface,sspm_v3,mtk_qos
+mtk-swpm.ko	82168895deb3d34fc9178f51f83159192eca9925	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	33	sspm_v3
+mtk-vcodec-common.ko	6fbcaf25722bf0adc2b5467b0de58319023dfaf3	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	63	aee_aed
+mtk-vcodec-dec-v1.ko	0e01476ac3bc8b19828220f36f1464eac236944c	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	210	iommu_debug,mtk-smi,mtk_sec_heap,mtk-vcodec-common,iommu_gz,vcp,mtk-smi-dbg,mtk_tinysys_ipi,mtk-icc-core
+mtk-vcodec-enc-v1.ko	ae5053394178fe9349584e363918f56e6c806ec4	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	202	mtk-vcodec-common,iommu_debug,mtk-smi,mtk_slbc,vcp,emi,mtk-smi-dbg,mtk_tinysys_ipi,mtk_sec_heap,iommu_gz,mtk-icc-core
+mtk-vcu.ko	294d1e813482b98a60908b088bde2eea80a912c1	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	131	mtk-cmdq-drv-ext,mtk_sec_heap,mtk-vcodec-common,cmdq-sec-drv,iommu_gz,vcp,aee_aed
+mtk-vow.ko	652426e1399169becccb0e5cfec2a0135efb0ed5	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	58	scp,mtk_tinysys_ipi
+nfc_i2c.ko	c0fe2da9e747ec61d302acb171989116a61232c1	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	65	
+nvmem-mt635x-efuse.ko	e4c2b74963d9f048d2d2babe0dd96a0d722edc73	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	21	
