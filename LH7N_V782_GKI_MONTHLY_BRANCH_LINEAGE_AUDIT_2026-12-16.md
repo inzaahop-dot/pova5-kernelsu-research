@@ -142,3 +142,32 @@ Source snapshots:
 - https://github.com/aosp-mirror/kernel_common/blob/android12-5.10-2024-05_r5/android/abi_gki_aarch64_transsion
 
 Compatibility conclusion is unchanged: KSUN LKM compatibility with stock HiOS V782 RU remains unverified.
+
+
+## 10. KSUN CI LKM imports compared with the exact r4 KMI lists
+
+The upstream GitHub Actions artifact `aarch64-android12-5.10-ksu-lkm` (artifact ID `16909075127`, workflow commit `27f6c02a92446178d48e685abb76899e4be0562d`) was re-downloaded for a read-only ELF check.
+
+Artifact and module identities:
+
+- Artifact ZIP SHA-256: `e523fd2795ca295d188962621ad5935bdd2d9206ad40bceb57507b3183439db4`
+- Extracted `android12-5.10_kernelsu.ko` SHA-256: `ddf044697c700ab94b245c7a9a3d51094d4465ad84aa4dae4a080824fc886e11`
+- ELF64 AArch64 relocatable module.
+- 243 unique undefined/imported symbol names.
+- Vermagic: `5.10.252-dirty SMP preempt mod_unload modversions aarch64`.
+- `__versions` section is present but empty (zero bytes).
+
+Compared those 243 imports with the exact r4 KMI files recovered above:
+
+- 124/243 names occur in the r4 MTK KMI list.
+- 0/243 occur in the r4 Transsion KMI list.
+- 1/243 occurs in the base AArch64 list; that same name is also in the MTK list.
+- 119/243 names occur in none of those three lists.
+
+The r5 Transsion list adds six fsnotify names. Five of those six are imported by this KSUN LKM: `fsnotify_add_mark`, `fsnotify_alloc_group`, `fsnotify_destroy_mark`, `fsnotify_init_mark`, and `fsnotify_put_mark`. The sixth added name, `fsnotify_put_group`, is not among the module's undefined imports. Therefore the module's Transsion-list overlap changes from 0 at r4 to 5 at r5.
+
+### Interpretation boundary
+
+This is a concrete KMI-list mismatch signal for the generic KSUN CI LKM relative to the matched r4 baseline. It is not, by itself, proof that those symbols are absent from the installed V782 kernel or that loading must fail: the KMI lists are not a substitute for the device's generated `abi_symbollist.raw`, actual export table, provider mapping, and CRCs. The module's empty `__versions` section also prevents a direct per-import CRC comparison.
+
+The result strengthens the reason not to treat the generic Android12/5.10 LKM as verified for V782. No module was loaded; this was archive/ELF metadata inspection only.
