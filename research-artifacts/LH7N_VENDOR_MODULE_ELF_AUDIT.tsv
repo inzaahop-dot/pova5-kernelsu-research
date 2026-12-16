@@ -105,3 +105,13 @@ mtk_cm_ipi.ko	8659bfba3e1b8e3027d332b9f239df05d6260a6b	5.10.209-android12-9-0372
 mtk_cm_mgr_mt6789.ko	73debf24ace2ecbf9ea83140d964e9704d07c2c3	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	52	mtk_cm_mgr,mtk_cm_ipi,mtk_dramc,mtk-dvfsrc
 mtk_cm_mgr.ko	a76573081dfd4cc8d5b58272a734e2f7c5199f39	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	44	mtk_cm_ipi,mtk_disp_notify
 mtk_core_ctl.ko	8344769c98c7e1c01ad250c53ddf16845d02ab9c	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	89	cpufreq_sugov_ext,scheduler,thermal_interface
+mtk_cpu_power_throttling.ko	74754248ed20be5036c8f5b3dba2c3bdadcb529e	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	22	mtk_battery_oc_throttling,mtk_low_battery_throttling
+mtk_disp_sec.ko	3620b67d443d9f9c40f991ecee8a0ddb04ae8218	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	34	mediatek-drm,mtk-cmdq-drv-ext,mtk_sec_heap,cmdq-sec-drv
+mtk_dynamic_loading_throttling.ko	e7a6165bdb4f1775ee084e0444fefe814c660202	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	43	mtk_low_battery_throttling
+mtk_fpsgo.ko	9697a78529b49642c3c60832f84e14b6d3975f2f	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	156	mtk_perf_ioctl,ged,mtk-dvfsrc,mtk_cm_mgr,cpufreq_sugov_ext,mtk_gpu_hal,mediatek-drm
+mtk_gpu_hal.ko	755a8cd5551f97052f006fae6268802aa86eb31c	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	11	
+mtk_gpu_qos.ko	5066a6e7c2fcf54917007c530713f26684db3b67	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	32	mtk_qos,mtk_gpu_hal,mtk_gpufreq_wrapper
+mtk_gpufreq_mt6789.ko	7296bb946d9a4f397925fdb8ffbca1b8a2d07882	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	58	mtk_gpufreq_wrapper,clk-common,mtk_gpu_hal,mrdump,aee_aed
+mtk_gpufreq_wrapper.ko	bf6e85dadadf63dcd6f18c6d9615b002061b2df8	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	63	mtk_gpu_hal,gpueb,mtk_tinysys_ipi,mtk_battery_oc_throttling,mtk_bp_thl,mtk_low_battery_throttling,mtk_pbm
+mtk_heap_debug.ko	d12af92461bfccc1eeb206c6fc883adb5e386a77	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	80	system_heap,monitor_hang,mrdump,mtk_sec_heap
+mtk_irtx_pwm.ko	36942ab0eeace4a476f7b9cbfe6b3b31dc9877ec	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	30	mtk-pwm
