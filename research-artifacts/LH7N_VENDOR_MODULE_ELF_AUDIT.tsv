@@ -15,3 +15,13 @@ ax88179_178a.ko	9ac0ae122cb43143aa47ff89cc48679dfc27df4e	5.10.209-android12-9-03
 backlight_cooling.ko	783055cdffc7672defd5a0eae8a38f7104d7b67f	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	14	leds-mtk
 board_temp.ko	74b26a8d71549c2d86535623df06d902651f6363	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	21	
 bt_drv_connac1x.ko	b88725f0d0e8b87b3590fe10b1afb3310f02b01f	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	111	wmt_drv,transsion_tranlog
+btif_drv.ko	d0f51362506922f0003da857728676c666a89987	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	86	
+c2k_usb_f_via_atc.ko	3b2c3dc5dd7afbe0dc1e3c7b7888573a3cff2409	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	5	c2k_usb
+c2k_usb_f_via_ets.ko	e8be7f4ef446180d73effff1dcbf4dc49a9a6525	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	5	c2k_usb
+c2k_usb_f_via_gps.ko	14e61f6abffaf4782e31ac955a52a8fed18ea8ea	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	5	c2k_usb
+c2k_usb_f_via_modem.ko	03c4b53a7fc62bab673363ee58a522d6e4b4b183	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	5	c2k_usb
+c2k_usb_f_via_pcv.ko	075fc3f2e7833acb3ba9a3af6653cec00489f8c7	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	5	c2k_usb
+c2k_usb.ko	eb0aca7f4a11d336dcea6386f26f293912ef4bdc	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	63	ccci_md_all
+cam_qos.ko	0741e133c093950e2d132c072fa0970ea557e5bf	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	26	mtk-icc-core
+camera_dip_isp6s.ko	757180ecf90d0c614d2768fe377dd0aab21c8ab6	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	105	cmdq_helper_inf,mtk-smi,mtk-cmdq-drv-ext
+camera_eeprom.ko	6988f5df9f8b0f9bab1fa4788d1839d00d7aefca	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	45	
