@@ -86,3 +86,12 @@
 - Inspected build workflows: KSUN uses `CONFIG_KSU=m` in a KMI-selected DDK container; SusFS is built separately against the DDK KDIR. These are generic KMI builds, not builds against the exact LH7n V782 kernel tree.
 - Clarified that the newer CI binaries differ from v3.4.2 and SusFS needs its own independent ABI audit.
 - Next: static ELF comparison of the newer CI modules against the already examined v3.4.2 module; no loading, patching or flashing performed.
+
+## 2026-12-16 — Static inspection of current KSUN CI module
+
+- Downloaded and inspected Actions artifact `aarch64-android12-5.10-ksu-lkm` (artifact ID `16909075127`), without loading it.
+- Extracted module SHA-256: `ddf044697c700ab94b245c7a9a3d51094d4465ad84aa4dae4a080824fc886e11`.
+- ELF64 AArch64; 243 unique GLOBAL undefined symbols; `vermagic=5.10.252-dirty SMP preempt mod_unload modversions aarch64`; `__versions` section size 0.
+- Compared its undefined-symbol set with the prior 104-symbol ABI-outside list: 103 names overlap; this is a set comparison, not proof of missing runtime exports.
+- Recorded the difference between the artifact's embedded vermagic and stock V782's known release `5.10.209-android12-9`; marked as a warning requiring source-level loader analysis, not a definitive incompatibility verdict.
+- No module load, boot patch or partition write performed.
