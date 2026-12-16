@@ -85,3 +85,13 @@ mali_prot_alloc_mt6789.ko	2908ac1209012f5d4a6490441024882324d6d897	5.10.209-andr
 mcupm.ko	fb1fde73b85333b24f526bd5d880d35b7ce09943	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	66	emi-mpu,mtk_tinysys_ipi,mtk-mbox
 md_cooling_all.ko	efb7047b823d35dc622de610a43975fb1cfb076b	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	48	thermal_trace,ccci_md_all
 mddp.ko	56c18f8a4dfd75bcad3fb4fd30c14920e6eda958	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	102	ccci_md_all
+mdp_drv_mt6789.ko	61b9880ca0e2758e42d9dccd36c4c4347cd81aca	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	231	mtk-icc-core,mmprofile,cmdq_helper_inf,mtk-cmdq-drv-ext,cmdq-sec-drv,mtk-smi,mtk-smi-dbg,aee_aed,mtk_sec_heap
+met_backlight_api.ko	99b67031b94f649fc56d6dc4da7b5390ba3b7975	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	6	met,leds-mtk
+met_emi_api.ko	d2b05dd6e7e32a0f379eb7bcadad271dd6065ab4	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	11	met,mtk-dvfsrc-helper,mtk_dramc
+met_gpu_adv_api.ko	ed5b62f74f14a52d6dbf90a4cc7d3a2351a8e99e	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	10	met,mtk_gpu_hal
+met_gpu_api.ko	a3618dc78fa262e709f787b1a34933d331f61575	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	20	met,mtk_gpu_hal
+met_ipi_api.ko	a471afc65ebc3ac17da7570fb653a4e20d7a2c0d	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	16	met,mtk_tinysys_ipi
+met_mcupm_api.ko	525820ade0ad2a27650df45e5e241f667ec6e22a	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	14	met,mcupm
+met_scmi_api.ko	819fb50503dfac46e06dee1d021427f7ff68d061	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	17	met,tinysys-scmi
+met_sspm_api.ko	9a5bbb8ecdb57d6aa0a488753a51c11995aaa1d7	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	15	met,sspm_v3
+met_vcore_api.ko	7ae6f8e85854bf5401a6758933132294ade63b19	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	16	met,mtk-dvfsrc-helper
