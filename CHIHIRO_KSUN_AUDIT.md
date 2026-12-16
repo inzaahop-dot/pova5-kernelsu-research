@@ -240,3 +240,32 @@ This explains why the module filename is KMI-family-specific rather than device-
 The stock V782 + LKM path remains plausible in principle, and the previous module's official provenance is now confirmed. However, the exact v3.4.2 module still has unresolved symbol/export compatibility concerns. A newer KSUN LKM and a separate SusFS LKM were built by upstream CI on 2026-12-15 for the `android12-5.10` KMI family, but their existence alone does not close those concerns.
 
 The next static-analysis target is the newer KSUN CI binary and the separate SusFS binary: compare their ELF undefined-symbol sets and version sections against the already analyzed v3.4.2 asset, then determine whether any trustworthy stock V782 export/CRC table is available. No artifact was installed or loaded, and no boot image or partition was changed.
+
+
+### Static inspection of the 2026-12-15 KSUN CI binary (2026-12-16)
+
+The Actions artifact `aarch64-android12-5.10-ksu-lkm` (artifact ID `16909075127`) was downloaded for static inspection only. Its ZIP contains one file, `android12-5.10_kernelsu.ko` (566,248 bytes).
+
+Observed ELF metadata:
+
+- ELF64, relocatable object, AArch64.
+- SHA-256 of extracted `.ko`: `ddf044697c700ab94b245c7a9a3d51094d4465ad84aa4dae4a080824fc886e11`.
+- `vermagic=5.10.252-dirty SMP preempt mod_unload modversions aarch64`.
+- `__versions` section exists but has size 0 in the inspected ELF.
+- 243 unique GLOBAL undefined symbols were found by `readelf -Ws`.
+
+Comparison with the previous v3.4.2 audit:
+
+- v3.4.2 official release asset: 231 unique undefined symbols (from the earlier audit); its SHA-256 is confirmed separately above.
+- 2026-12-15 dev CI binary: 243 unique GLOBAL undefined symbols.
+- Of the 104 symbols previously outside the inspected Chihiro ABI lists, 103 are also present in the new CI binary's undefined-symbol set. Two names from the earlier list (`ksys_unshare` and `security_secid_to_context`) were not found in the new binary during this comparison; note that the earlier remaining list had one duplicate spelling in the local comparison input, so this is a name-set comparison rather than a count of unresolved exports.
+
+### Important vermagic/KMI distinction
+
+The new artifact is built and named for the generic KMI family `android12-5.10`, but its embedded vermagic string is `5.10.252-dirty`. The known stock V782 kernel release is `5.10.209-android12-9` (KMI label `5.10-android12-9`). The KMI-family label and the embedded vermagic are different kinds of identifiers. This discrepancy must be checked against the actual KernelSU LKM loader path and the target kernel's module-loading behavior; it is a compatibility warning, not by itself a final verdict. The empty `__versions` section is another item requiring explanation given the stock config's `CONFIG_MODVERSIONS=y`.
+
+### Updated result
+
+The newer upstream CI KSUN module is not a drop-in proof of V782 compatibility. It has a different hash and a larger undefined-symbol set than the v3.4.2 release asset, retains most of the previously concerning ABI-outside symbols, and exposes a vermagic/target-release difference. The next decisive evidence would be the exact stock V782 module export/CRC metadata and a source-level explanation of how the official LKM loader handles KMI and vermagic for this artifact. Do not attempt to load either module on the phone as a test.
+
+The artifact was inspected offline; no module was loaded and no device image or partition was modified.
