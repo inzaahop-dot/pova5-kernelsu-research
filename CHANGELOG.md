@@ -62,3 +62,13 @@
 - Reviewed its KMI gate methodology: per-import CRC comparison against generated `vmlinux.symvers`, module-provider accounting, and optional reference-set provenance / unresolved-export baseline.
 - The RS4 repo does not publish its generated symvers in the tracked tree or reviewed release assets. It is a useful cross-device clue, not V782's missing ABI map.
 - Added the result and limitations to the GKI lineage audit.
+
+
+## 2026-12-16 — Older official GKI symvers cross-check
+
+- Found a public, provenance-recorded Android 12 / 5.10.43 GKI `Module.symvers` from Ethereal.
+- Its source is Google `android12-5.10-m2107`, commit `5b153f189546d4dc818931f58fd5b5d16f445d41`, official build ID `7618735`; compiler is Clang `r416183b`.
+- Compared 5,317 generic vmlinux exports with the 2,734 LH7n vendor-module CRC observations: 1,446 overlapping CRCs, all 1,446 exact matches, zero mismatches.
+- Compared generic KSUN LKM imports: 142/243 occur in the older generic symvers; 114 imports also occur in LH7n vendor observations and all 114 CRCs match that generic baseline.
+- The old symvers is not the V782 r4 build; 101 KSUN imports are absent from the old table, which does not prove they are absent from V782. The exact V782 generated ABI whitelist/export/CRC artifacts remain missing.
+- Added counts, provenance, source links, and limitations to the GKI lineage audit.
