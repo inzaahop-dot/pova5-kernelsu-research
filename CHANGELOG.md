@@ -55,3 +55,10 @@
 - Clarified that built-in KSUN avoids requiring its own internal references to be exported for an external LKM, but does not solve the separate stock Transsion/MediaTek vendor-module ABI problem.
 - Updated conclusion: Chihiro + built-in KSUN is a plausible research path, not a confirmed build or a stock V782-compatible kernel.
 - No build, module load, image modification, boot or flash performed.
+
+## 2026-12-16 — KSUN source integration script cross-check
+
+- Inspected the current KernelSU-Next `dev` branch setup script and confirmed its source-tree integration mechanism: symlink `drivers/kernelsu`, add the KSU object to `drivers/Makefile`, and source the KSU Kconfig from `drivers/Kconfig`.
+- Identified a documentation/source discrepancy around `CONFIG_KSU_KPROBE_HOOKS` and `CONFIG_KPROBE_EVENTS`: these are listed in current non-GKI documentation but were not found in the inspected `dev` source index/Kconfig.
+- Added a warning to pin a specific KSUN revision and verify its own Kconfig before treating config options as requirements.
+- The setup script was inspected only; it was not executed against Chihiro and no source tree was modified.
