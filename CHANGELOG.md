@@ -158,3 +158,12 @@
 - Recorded why name presence is not ABI proof with CONFIG_MODVERSIONS=y: normal unresolved imports can undergo export/CRC checks, whereas userspace-prebound absolute symbols do not follow that same undefined-import path.
 - Confirmed the inspected v3.4.2 and CI LKM artifacts have empty __versions sections, so they provide no usable per-import CRC list for exact V782 comparison.
 - No module was loaded and no security settings or device partitions were changed.
+
+
+## 2026-12-16 — Cross-OEM GKI release lineage re-check
+
+- Repeated global GitHub searches for the exact stock kernel release suffix and found it reported across multiple unrelated OEM devices, including Infinix MT6789, Lenovo tablets, Motorola PAROS and DuoQin MT8786.
+- Confirmed the suffix is useful evidence of shared Android 12 GKI 5.10.209 lineage, but is not a unique identifier for TECNO's complete vendor kernel source or ABI.
+- Reviewed ApexSU's generic GKI/LKM eligibility wording and classified it as a coarse manager heuristic, not device-specific import/export/CRC validation.
+- Repeated Dropbox searches for Module.symvers, System.map, vmlinux and related kernel-build terms; no matching files returned. This does not exclude nested archives or other account locations.
+- Compatibility decision unchanged: no stock V782 KSUN LKM compatibility proof; no module loaded and no device settings or partitions changed.
