@@ -104,3 +104,35 @@ AOSP/Chihiro/OnePlus источники полезны как ориентиры
 - Android ABI monitoring: https://source.android.com/docs/core/architecture/kernel/abi-monitor
 - Linux external modules / Module.symvers: https://docs.kernel.org/kbuild/modules.html
 - KernelSU installation/LKM description: https://github.com/tiann/KernelSU/blob/main/website/docs/guide/installation.md
+
+
+## 7. MillenniumOSS vendor_dlkm binary spot-check (2026-12-16)
+
+Four actual ELF modules were fetched from the public `android_device_tecno_LH7n-kernel` repository, branch `sixteen-mck`, and parsed locally without loading them:
+
+| Module | Size | `__versions` entries | `vermagic` |
+|---|---:|---:|---|
+| `zram.ko` | 239,944 B | 181 | Exact reported stock-module string |
+| `zsmalloc.ko` | 82,264 B | 60 | Exact reported stock-module string |
+| `archcounter_timesync.ko` | 20,640 B | 10 | Exact reported stock-module string |
+| `transsion_resmonitor.ko` | 53,408 B | 54 | Exact reported stock-module string |
+
+All four contain a non-empty `__versions` section. Example observed CRCs include:
+- `module_layout`: `0x7c24b32d`
+- `memcpy`: `0x4829a47e`
+- `__stack_chk_guard`: `0x8f678b07`
+- `__stack_chk_fail`: `0x98a9d10c`
+
+The exact vermagic string is:
+`5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64`.
+
+This independently confirms that the public MillenniumOSS module payload has the same vermagic identity as the vendor modules listed in the user's V782 diagnostics. It strengthens the conclusion that this payload is built for the same LH7n 5.10.209 vendor-module ABI family. It does **not** prove the modules are byte-for-byte identical to the user's installed modules, nor that the MillenniumOSS kernel image or KSUN LKM is compatible with stock V782.
+
+The repository's precomputed partial CRC dataset covers 198 modules, 12,140 observed records and 2,734 unique symbol/CRC pairs. These are CRCs of symbols imported by those modules, not a complete export table or a substitute for the exact stock `Module.symvers`.
+
+## Updated assessment
+
+- **Confirmed:** four actual MillenniumOSS vendor modules have the exact vermagic string reported for the user's stock vendor modules and contain CRC records.
+- **Strong ABI-family evidence:** the public payload belongs to the same 5.10.209 / Android 12-9 vendor-module ABI family as the stock LH7n module inventory.
+- **Still unproven:** exact binary identity with installed stock modules; kernel export-provider mapping; all 243 KSUN undefined imports; KSUN CRC compatibility; runtime compatibility.
+- **No change to the safety verdict:** research only. No modules loaded, no security settings changed, and no boot or partition writes performed.
