@@ -103,3 +103,30 @@ This does **not** solve the separate compatibility problem for the existing Tran
 **Conclusion:** Chihiro + built-in KernelSU Next is a technically plausible source-integration research path and is more appropriate to investigate than trying to force the generic external KSUN LKM through the incomplete export/KMI evidence. It is not a ready kernel or a validated stock-firmware replacement. Next research should inspect the exact KSUN setup/integration changes and determine whether the Chihiro source branch can be built reproducibly with them, while keeping stock vendor-module ABI and device boot integration as separate unresolved gates.
 
 No kernel build, image modification, module loading, booting or flashing was performed.
+
+
+### Integration-script inspection (2026-12-16)
+
+The current `KernelSU-Next/KernelSU-Next` `dev` branch `kernel/setup.sh` was inspected directly. It performs source-tree integration by:
+
+1. locating the kernel's `drivers/` directory;
+2. cloning/updating the KernelSU-Next source tree;
+3. creating `drivers/kernelsu` as a symlink to the KSUN `kernel/` directory;
+4. adding `obj-$(CONFIG_KSU) += kernelsu/` to `drivers/Makefile`;
+5. adding `source "drivers/kernelsu/Kconfig"` to `drivers/Kconfig`.
+
+This confirms the intended integration is a source/build-system change. It is not equivalent to loading the external KSUN LKM that was analyzed earlier. The setup script also changes the kernel source tree, so this audit records its behavior only; it was not run against Chihiro.
+
+A documentation/source discrepancy was also identified:
+
+- The current non-GKI KSUN documentation lists `CONFIG_KPROBES=y`, `CONFIG_KPROBE_EVENTS=y`, `CONFIG_KSU_KPROBE_HOOKS=y`, and `CONFIG_KSU=y`.
+- The inspected `dev` branch `kernel/Kconfig` defines `CONFIG_KSU` with `depends on KPROBES && EXT4_FS`, but does not define `KSU_KPROBE_HOOKS` in that file.
+- Repository code search did not locate `KSU_KPROBE_HOOKS` or `KPROBE_EVENTS` in the inspected source index.
+
+Therefore, do not blindly copy the documentation's full config list into Chihiro. The docs and source branch may refer to different revisions/integration modes. Before treating any config fragment as authoritative, pin one KSUN commit/tag and check its actual Kconfig definitions and setup script together. The minimum facts verified for the inspected `dev` source are the `KPROBES` and `EXT4_FS` Kconfig dependencies for `CONFIG_KSU`.
+
+References:
+- https://github.com/KernelSU-Next/KernelSU-Next/blob/dev/kernel/setup.sh
+- https://github.com/KernelSU-Next/KernelSU-Next/blob/dev/kernel/Kconfig
+- https://github.com/KernelSU-Next/webpage/blob/main/docs/pages/how-to-integrate-for-non-gki.md
+
