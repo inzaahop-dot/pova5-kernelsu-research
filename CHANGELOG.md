@@ -113,3 +113,12 @@
 - Dropbox searches for `Module.symvers`, `System.map`, and `vmlinux` returned no matching files. The existing kheaders and full diagnostics archives could not be inspected through Dropbox text extraction because of response-size limits.
 - Added `LH7N_MILLENNIUMOSS_KERNEL_TREE_AUDIT_2026-12-16.md`.
 - Conclusion unchanged: no stock V782 ABI proof for a generic KSUN LKM; no module loaded and no device partitions or settings changed.
+
+
+## 2026-12-16 — MillenniumOSS vendor module ELF spot-check
+
+- Fetched and parsed four actual vendor_dlkm ELF modules from the public LH7n kernel-assets repository: `zram.ko`, `zsmalloc.ko`, `archcounter_timesync.ko`, and `transsion_resmonitor.ko`.
+- All four have the exact vermagic string reported for the user's stock V782 vendor modules: `5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64`.
+- All four contain non-empty `__versions` sections (181, 60, 10, and 54 records respectively); sample CRCs agree with the precomputed partial MillenniumOSS vendor CRC observations.
+- Recorded this as strong evidence of the same LH7n 5.10.209 vendor-module ABI family, not proof of byte-for-byte identity or KSUN compatibility.
+- Updated `LH7N_KSUN_LKM_AUDIT_2026-12-16.md`; no modules loaded and no device settings or partitions changed.
