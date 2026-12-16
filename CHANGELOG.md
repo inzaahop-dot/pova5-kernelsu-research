@@ -92,6 +92,6 @@
 - Downloaded and inspected Actions artifact `aarch64-android12-5.10-ksu-lkm` (artifact ID `16909075127`), without loading it.
 - Extracted module SHA-256: `ddf044697c700ab94b245c7a9a3d51094d4465ad84aa4dae4a080824fc886e11`.
 - ELF64 AArch64; 243 unique GLOBAL undefined symbols; `vermagic=5.10.252-dirty SMP preempt mod_unload modversions aarch64`; `__versions` section size 0.
-- Compared its undefined-symbol set with the prior 104-symbol ABI-outside list: 103 names overlap; this is a set comparison, not proof of missing runtime exports.
+- Attempted a preliminary comparison with the prior 104-symbol ABI-outside list, but a hand-transcribed symbol-name error was found; exact overlap count remains unverified pending comparison with the canonical saved list.
 - Recorded the difference between the artifact's embedded vermagic and stock V782's known release `5.10.209-android12-9`; marked as a warning requiring source-level loader analysis, not a definitive incompatibility verdict.
 - No module load, boot patch or partition write performed.
