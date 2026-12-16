@@ -35,3 +35,13 @@ ccci_dpmaif.ko	a2435fa63dd409d30ef204f9aca2aee46118bd48	5.10.209-android12-9-037
 ccci_fsm_scp.ko	5d1c12527c2c62057037a2a4a4d8a76417eb0e6c	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	41	scp,ccci_md_all,mtk_tinysys_ipi,ccci_util_lib
 ccci_md_all.ko	950cde0bf0de22ff2598fc4f794c685444eda032	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	200	mtk_pbm,emi,transsion_tranlog,emi-mpu,ccci_util_lib,mediatek-drm,ccci_auxadc,ccmni,irq-dbg,mtk_mdpm,mrdump,aee_aed
 ccci_md_clk.ko	9aecbf5f7822db94516d25a773814313028f7e2d	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	8	ccci_util_lib
+ccci_rtc.ko	3783b4db89db8b7a03d4c58cd23afacdbf9e64a6	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	10	ccci_util_lib
+ccci_util_lib.ko	03e07519a0c1dd4c7401340146341f78429f957f	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	80	mrdump,aee_aed
+ccmni.ko	21cbc231421af954f46264424423bd89111ebd8b	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	71	rps_perf
+charger_cooling.ko	9b7fc92a3790411a3dd41c8b67d36760d2bcb263	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	22	
+clk-dbg-mt6789.ko	5a56427df34d9e1fbd9cf1840afd48aea032a679	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	7	clk-common
+clk-disable-unused.ko	ca1221907efb8c822c8dffb84837d3258fdf77c2	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	18	
+cmdq-sec-drv.ko	dabb6dbce4d2b94af8a6eb04d8364ef493b4f85a	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	106	mtk-cmdq-drv-ext,mmprofile,aee_aed,gz_tz_system
+cmdq-test.ko	3c8e5e94faa2df99589f8c6fcea15bc7781bec90	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	120	mtk-cmdq-drv-ext,cmdq-sec-drv
+connadp.ko	86ef61b1e4a2ff82cbce8f15964fdcaf4b525bf0	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	29	
+connfem.ko	c0dae543b8b1b9f7b6d14c08afab6414c829fa4b	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	55	
