@@ -75,3 +75,13 @@ imgsensor_isp6s.ko	10ac6b438a088e37175677c0dec739998337c322	5.10.209-android12-9
 iommu_gz.ko	5e10d38892a4c898f5bdd87ee9ca7b89f14f8884	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	28	gz_tz_system,mtk-smi
 load_track.ko	612ed476e06d9dadff589c201871202943b22a6e	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	24	
 look_around.ko	e4328503a6436593daeadecbb341675d8f2005bb	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	24	transsion_tranlog
+lzo-rle.ko	f1e89537818af3b0f7dab80a163c3c7a6f053f75	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	11	
+lzo.ko	bc62dc4517577e6ee1a2c79d5547c85e240aa3df	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	11	
+main2af.ko	043ce68f479a68fac38aed3a9219baf2b531fdbb	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	52	trancam_driver_elapsedtime
+main3af.ko	1f4079ebc25a5c33e802f4082c2899a1917b5e52	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	46	trancam_driver_elapsedtime
+mainaf.ko	437ac85f6ad3af4cdf6ba71e1c8217bccfb52a79	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	54	trancam_driver_elapsedtime
+mali_mgm_mt6789.ko	abedcb96e7bcd41f8594eac3a819cd8434dc5b22	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	24	
+mali_prot_alloc_mt6789.ko	2908ac1209012f5d4a6490441024882324d6d897	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	19	
+mcupm.ko	fb1fde73b85333b24f526bd5d880d35b7ce09943	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	66	emi-mpu,mtk_tinysys_ipi,mtk-mbox
+md_cooling_all.ko	efb7047b823d35dc622de610a43975fb1cfb076b	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	48	thermal_trace,ccci_md_all
+mddp.ko	56c18f8a4dfd75bcad3fb4fd30c14920e6eda958	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	102	ccci_md_all
