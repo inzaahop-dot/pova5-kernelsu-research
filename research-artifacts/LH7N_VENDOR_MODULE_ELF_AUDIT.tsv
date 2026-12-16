@@ -55,3 +55,13 @@ fair.ko	b88c9e4e853defd624d63a2f8bbcc4f34d7eab26	5.10.209-android12-9-03722-g174
 fhctl.ko	d998d12caa1a32304da039906b82acb2d1f04cb6	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	56	gpueb,mtk_tinysys_ipi,mcupm,aee_aed,clk-common
 flashlight.ko	e68bc29af87dd6502a4b2029a889d49404bc6528	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	53	mtk_pbm
 flashlights-aw36515.ko	12eda57fdf34d85887d0a5f67f622d775c82fd44	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	36	flashlight
+fmradio_drv_mt6631_6635.ko	e4d7cd2825571cd6626a27aa05b22571ab8c6e20	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	98	wmt_drv
+fs3xxx_haptic.ko	6b6b6b5226f89ef9345972cf39f6b8409f129b3a	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	108	
+ged.ko	7839edbc5842d0e3b6b0e298effeee24eeae7a32	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	205	sspm_v3,mtk_gpu_qos,mtk_gpu_hal,mediatek-drm,system_heap,gpueb,mtk_tinysys_ipi,mtk_gpufreq_wrapper
+gps_drv_stp.ko	339c06bf741b8351dd2f2a72e9eacef36972d3e7	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	78	wmt_drv
+gps_pwr.ko	b8da6e3189a7c783ba67804ef407abd01a4ebe11	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	26	connadp
+gpueb.ko	a825ae965f0039436d021b861c92d38ea933a351	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	74	mtk-mbox,mtk_tinysys_ipi,mtk-ssc
+gt9886.ko	fd2b48261c5a88115b3b8f2c41cdbfba7731ad5d	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	110	mtk_disp_notify,mtk_panel_ext
+gt9896s.ko	fdaf5791b20fb5b530eca9a7a32a4013ee6ce7f8	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	110	mtk_panel_ext,mtk_disp_notify
+gz_ipc_mod.ko	edccd0f606d2b052b266b77fde709d9182848d88	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	86	gz_trusty_mod
+gz_irq_mod.ko	a7097c3e1a3abed554b476b0b00d04029f6867ff	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	45	gz_trusty_mod
