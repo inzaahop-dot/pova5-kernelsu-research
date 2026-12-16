@@ -115,3 +115,13 @@ mtk_gpufreq_mt6789.ko	7296bb946d9a4f397925fdb8ffbca1b8a2d07882	5.10.209-android1
 mtk_gpufreq_wrapper.ko	bf6e85dadadf63dcd6f18c6d9615b002061b2df8	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	63	mtk_gpu_hal,gpueb,mtk_tinysys_ipi,mtk_battery_oc_throttling,mtk_bp_thl,mtk_low_battery_throttling,mtk_pbm
 mtk_heap_debug.ko	d12af92461bfccc1eeb206c6fc883adb5e386a77	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	80	system_heap,monitor_hang,mrdump,mtk_sec_heap
 mtk_irtx_pwm.ko	36942ab0eeace4a476f7b9cbfe6b3b31dc9877ec	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	30	mtk-pwm
+mtk_jpeg.ko	cd11aa8f60d1928eb93b84096b341dccfe21e372	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	115	mtk-smi,mtk-icc-core
+mtk_low_battery_throttling.ko	ca4bf14944609bceea1eb7ca0cb819a40e6cb1d1	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	15	pmic_lbat_service
+mtk_md_power_throttling.ko	b64c6cf5f12558dc2965efefb069c7a4806faa3f	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	10	ccci_md_all,mtk_battery_oc_throttling,mtk_low_battery_throttling
+mtk_mdpm.ko	96c362242ac883dcd54c8c00ece6034ca13cf9b7	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	30	
+mtk_pbm.ko	48a6382d6164bb4cb4db6f6ab45f35a47041536b	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	63	mtk_mdpm,mtk_dynamic_loading_throttling
+mtk_perf_ioctl.ko	f5508fdb5a58af9882e582061fbcb57f17a8c707	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	38	cpuqos_v3,mtk_core_ctl,scheduler
+mtk_qos.ko	639e856785cecd2435fd6a1822f058d1312d3712	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	40	tinysys-scmi,sspm_v3,mmqos-common,emi,mtk_dramc
+mtk_rpmsg_mbox.ko	fdad571d9b5c5b609db2618e8b9262178dd5582c	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	15	mtk-mbox
+mtk_sec_heap.ko	6ff6253384a35a9429c6a95785950c65ef79530b	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	42	system_heap,trusted_mem,mtk_iommu,iommu_gz
+mtk_tinysys_ipi.ko	1a7d976a827c323e6e2c749be875f96adb4993f4	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	31	mtk-mbox,mtk_rpmsg_mbox
