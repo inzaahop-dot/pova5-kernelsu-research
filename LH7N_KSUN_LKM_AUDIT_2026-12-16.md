@@ -158,3 +158,28 @@ Interpretation and limitations:
 - This remains a static compatibility investigation only. No module was loaded and no device settings were changed.
 
 Conclusion: the overlap is useful partial evidence, but **KernelSU-Next LKM compatibility with stock LH7n V782 remains unproven**. A complete stock V782 export/CRC map (or exact stock build outputs) is still required for a conclusive static ABI assessment.
+
+
+## 9. AOSP GKI 5.10.209 KMI-list cross-check (2026-12-16)
+
+A public cross-device reference repository, `xerootg/linux-duoqin-f25pro`, reports the same full kernel release string as the LH7n inventory:
+`5.10.209-android12-9-00016-g7c6bbcca33e1-ab12029497`.
+That repository concerns a different device and SoC (DuoQin / MT8786), so it is only a cross-device clue, not direct proof of the LH7n build provenance. It pins its AOSP common-kernel submodule to tag `android12-5.10.209_r00`, commit `f5f23fd864fcc7ed2ba6176e044902afa7131e6b`.
+
+The exact AOSP tag's `build.config.gki.aarch64` includes the generic AArch64 ABI list plus the MTK and Transsion KMI symbol lists, and sets `TRIM_NONLISTED_KMI=1` and `KMI_ENFORCED=1`. Its `android/abi_gki_aarch64_mtk` list contains 2,802 symbols; `android/abi_gki_aarch64_transsion` contains 84. The base generic `abi_gki_aarch64` list contains only `module_layout` and `__put_task_struct`.
+
+Static name-only intersection for the 243 undefined imports in the downloaded KSUN CI artifact:
+- 124 / 243 names occur in the AOSP tag's MTK KMI list.
+- 1 / 243 occurs in the base generic AArch64 list (`__put_task_struct`).
+- 0 / 243 occur in the Transsion-specific list.
+- 112 names occur in both the AOSP MTK list and the LH7n vendor-module CRC observation dataset.
+- 12 occur in the MTK KMI list but not in the vendor-module observation sample.
+- 2 occur in the vendor-module observation sample but not in the MTK KMI list.
+
+Interpretation:
+- This makes the AOSP `android12-5.10.209_r00` tree a useful reference for the likely GKI-era ABI family, and the 112-name three-way overlap is stronger evidence of shared symbol naming than either earlier comparison alone.
+- It still does **not** prove that the installed LH7n V782 kernel was built from this exact tag, that all listed symbols are exported in its final binary, or that its vendor config and local patches preserve identical CRCs.
+- KMI lists are not a complete `Module.symvers`; names outside the lists are not automatically unavailable, and names inside them are not proof of identical device-specific CRCs.
+- The other device's kernel config has the same values for the key options checked here (`KPROBES`, `MODULES`, `MODVERSIONS`, `TRIM_UNUSED_KSYMS`, `IKHEADERS`, Clang CFI/LTO, and `MODULES_USE_ELF_RELA`), but it is not the LH7n config and is not substituted for it.
+
+Conclusion remains unchanged: this narrows the likely source/ABI family but does not establish KSUN LKM compatibility with stock LH7n V782. Exact stock build outputs or a verified stock export/CRC map are still missing.
