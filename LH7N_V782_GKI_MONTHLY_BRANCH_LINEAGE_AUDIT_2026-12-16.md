@@ -171,3 +171,57 @@ The r5 Transsion list adds six fsnotify names. Five of those six are imported by
 This is a concrete KMI-list mismatch signal for the generic KSUN CI LKM relative to the matched r4 baseline. It is not, by itself, proof that those symbols are absent from the installed V782 kernel or that loading must fail: the KMI lists are not a substitute for the device's generated `abi_symbollist.raw`, actual export table, provider mapping, and CRCs. The module's empty `__versions` section also prevents a direct per-import CRC comparison.
 
 The result strengthens the reason not to treat the generic Android12/5.10 LKM as verified for V782. No module was loaded; this was archive/ELF metadata inspection only.
+
+
+## 11. Generic DDK image and CI symbol-validation limitations
+
+The exact KernelSU-Next CI job was traced to the DDK image definition and its upstream build toolkit.
+
+### What the CI actually used
+
+- Workflow job: `152732651096`, run `49597859292`, source commit `27f6c02a92446178d48e685abb76899e4be0562d`.
+- Container: `ghcr.io/ylarod/ddk-min:android12-5.10-20261202`.
+- DDK environment: `KDIR=/opt/ddk/kdir/android12-5.10`, `ARCH=arm64`, `LLVM=1`, `LLVM_IAS=1`.
+- Clang path/version: `clang-r416183b`, matching the compiler version recorded in the user's stock config, but not proving matching source, config, generated ABI list, or CRC set.
+- The DDK mapping labels the generic source branch `android12-5.10-lts`; it does not identify the user's exact Google r4 commit or the generated V782 vendor ABI whitelist.
+- The `ddk-min` Dockerfile explicitly extracts a generic Android source archive plus `kdir-min`; its own image description says the kdir is prepared with `modules_prepare` only.
+
+### Critical DDK warning and modpost patch
+
+The DDK project's README explicitly says it does not guarantee full compatibility and recommends using the complete kernel source when full compatibility is required.
+
+More importantly, the DDK source's `build/build-ddk.py::patch_modpost()` intentionally:
+- comments out `check_exports(mod);`
+- comments out assignment of the resolved export provider module;
+- documents that this leaves the extended version-name list empty.
+
+The same source comments explain that this patch relaxes modpost symbol validation so external modules can reference symbols not present in `Module.symvers`. The generic CI's empty `__versions` section is consistent with this DDK build design; it is not evidence that the stock V782 CRC requirements have been met.
+
+The CI log then runs:
+`./check_symbol <kernelsu.ko> /opt/ddk/kdir/android12-5.10/vmlinux`
+
+That checker was previously inspected: it checks whether undefined names appear in the supplied `vmlinux` symbol table, but it does not compare the module's imported CRCs against V782's `Module.symvers`, nor does it establish the target kernel's export/provider rules. The log shows this generic DDK `vmlinux`, not a V782 artifact.
+
+### DDK archive provenance
+
+The public DDK-prebuilts mirror exposes Git LFS pointer metadata for the exact generic Android 12/5.10 inputs:
+
+- Source archive: SHA-256 `57407f8a162630ca687e197656209dff08a3bb1aba9b96b7ff9a94ce7af991f0`, 144,992,542 bytes.
+- Minimal kdir archive used by `ddk-min`: SHA-256 `bdc3fa7cee8b5f17ef56a20a8ad2203eea7c13c5100ed69a2b92bd02188570ae`, 100,093,555 bytes.
+- Full kdir archive (not the one selected by the `ddk-min` Dockerfile): SHA-256 `d685c97dd58f8eeda71530946dc639d801554663c5d169ccca62d813d20b4e30`, 685,331,664 bytes.
+
+The actual LFS payloads are not included in the GitHub mirror; only pointer metadata is available through this route. The source archive's LFS pointer does not itself expose a source commit hash or the generated `abi_symbollist.raw`.
+
+### Conclusion
+
+This closes an important ambiguity: the generic KSUN CI artifact is built in a deliberately minimal DDK environment whose own maintainer warns that it is not a full-compatibility environment, and whose modpost patch deliberately relaxes export validation. The generic CI success and its `check_symbol` pass must not be interpreted as validation for TECNO V782.
+
+No exact V782 `Module.symvers`, `vmlinux`, or generated `abi_symbollist.raw` has been recovered. KSUN LKM compatibility remains unverified. This was static repository/archive/log analysis only; no module was loaded and no device setting or partition was changed.
+
+Source references:
+- https://github.com/Ylarod/ddk/blob/8f7ccf83755992689a9da696f84c9c26710dec59/README_en.md
+- https://github.com/Ylarod/ddk/blob/8f7ccf83755992689a9da696f84c9c26710dec59/mapping.json
+- https://github.com/Ylarod/ddk/blob/8f7ccf83755992689a9da696f84c9c26710dec59/docker/ddk-min/Dockerfile
+- https://github.com/Ylarod/ddk/blob/8f7ccf83755992689a9da696f84c9c26710dec59/build/build-ddk.py
+- https://github.com/longuirom/ddk-prebuilts/blob/main/src/src.android12-5.10.tar.zst
+- https://github.com/longuirom/ddk-prebuilts/blob/main/kdir-min/kdir.android12-5.10.tar.zst
