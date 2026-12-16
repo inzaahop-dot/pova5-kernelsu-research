@@ -154,4 +154,14 @@ mtk-vcodec-enc-v1.ko	ae5053394178fe9349584e363918f56e6c806ec4	5.10.209-android12
 mtk-vcu.ko	294d1e813482b98a60908b088bde2eea80a912c1	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	131	mtk-cmdq-drv-ext,mtk_sec_heap,mtk-vcodec-common,cmdq-sec-drv,iommu_gz,vcp,aee_aed
 mtk-vow.ko	652426e1399169becccb0e5cfec2a0135efb0ed5	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	58	scp,mtk_tinysys_ipi
 nfc_i2c.ko	c0fe2da9e747ec61d302acb171989116a61232c1	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	65	
-nvmem-mt635x-efuse.ko	e4c2b74963d9f048d2d2babe0dd96a0d722edc73	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	21	
+nvmem-mt635x-efuse.ko	e4c2b74963d9f048d2d2babe0dd96a0d722edc73	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	21
+pmic_temp.ko	1e6eb18e3f195bf591c905a583f3e86cd908fb0c	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	23	
+pmsr.ko	999e86d606ee9fe1e7e8941170f6c3b04bbc72c3	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	19	tinysys-scmi
+pnpmgr.ko	fe1620ad32ff9775ea4d369f61c5c054020cf2bb	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	128	mtk_fpsgo
+read_ahead.ko	1ebb39f281fe9ed2becf51928aaa3c72523b574f	4.19.191+ SMP preempt mod_unload modversions aarch64	4	
+reboot-mode.ko	450f58027a8a242ded7eea0a70b88f7c302cca78	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	17	
+richtek_spm_cls.ko	e31f0fb601ddfe6080352192c87aca2190931fd0	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	26	mtk-sp-spk-amp
+rps_perf.ko	8998dfe5e7d3e26790b45eb92fae0f253760b10a	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	15	
+scheduler.ko	a3b7130b9db40b3155506039a8ba775efc9dd572	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	141	thermal_interface,cpufreq_sugov_ext
+scp.ko	e36b658903802ee33490001c456f185fd8ffd144	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	143	clk-common,mtk_tinysys_ipi,mtk-mbox,aee_aed,mtk-afe-external,emi-mpu
+sensorhub.ko	29f4c1b63f86439e7344318a6aaaf451ab8a56b4	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	92	scp,hf_manager,mtk_tinysys_ipi
