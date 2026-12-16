@@ -122,3 +122,5 @@
 - All four contain non-empty `__versions` sections (181, 60, 10, and 54 records respectively); sample CRCs agree with the precomputed partial MillenniumOSS vendor CRC observations.
 - Recorded this as strong evidence of the same LH7n 5.10.209 vendor-module ABI family, not proof of byte-for-byte identity or KSUN compatibility.
 - Updated `LH7N_KSUN_LKM_AUDIT_2026-12-16.md`; no modules loaded and no device settings or partitions changed.
+
+- 2026-12-16: Added KSUN CI artifact symbol-overlap analysis: 114/243 undefined names overlap partial LH7n vendor CRC observations; the artifact's __versions section is empty, so this is not a CRC compatibility proof.
