@@ -137,3 +137,14 @@
 - Clarified that the prior 243-name all-zero kallsyms dump is neither proof of missing symbols nor usable compatibility evidence, but exposes a source-level risk if those zero values reach the resolver.
 - Added LH7N_KSUN_KALLSYMS_ZERO_ADDRESS_AUDIT_2026-12-16.md.
 - No module was loaded, no security settings were changed, and no boot image or partition was modified.
+
+
+## 2026-12-16 — KSUN v3.4.2 vs CI loader comparison
+
+- Fetched the official v3.4.2 source at commit 4c706b5938665866ebe16944a481a7b91e3396af and compared it with CI source commit 27f6c02a92446178d48e685abb76899e4be0562d.
+- Confirmed both revisions use the same kptr_restrict read/write/restore approach.
+- Confirmed the v3.4.2 inline kallsyms resolver has no zero-address guard: matching symbols are unconditionally rebound as SHN_ABS with the parsed address.
+- The newer CI refactor has equivalent behavior: a matching address 0 becomes Some(0) and is bound as SHN_ABS at address 0.
+- Both versions leave unmatched names undefined for the kernel's normal exported-symbol resolver and retain a separate vermagic retry path.
+- Updated LH7N_KSUN_KALLSYMS_ZERO_ADDRESS_AUDIT_2026-12-16.md. This remains a source-level finding; whether kptr_restrict can be changed by the loader on stock LH7n V782 is unknown and was not tested.
+- No module was loaded, no security settings were changed, and no boot image or partition was modified.
