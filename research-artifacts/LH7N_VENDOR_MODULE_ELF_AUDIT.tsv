@@ -134,4 +134,14 @@ mtk-dvfsrc-start.ko	5cbb2958679a4560080569b40aecf5bd8f2feec5	5.10.209-android12-
 mtk-lpm-dbg-common-v1.ko	7dfad8f3d691e50602f74ea83e29cb8f6dc9a6eb	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	116	mediatek-drm,mtk-cmdq-drv-ext,mtk-lpm
 mtk-lpm-dbg-mt6789.ko	3b8721c1b8ad4ff808b63fcf382819dd8b4854fb	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	56	mtk-lpm-dbg-common-v1,mtk-lpm
 mtk-lpm-plat-v1.ko	fb8f8a09f5641900bcf48b17daa55feafe5fd7d5	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	61	mtk-lpm-dbg-common-v1,mtk-lpm
-mtk-lpm.ko	10713720ed5a8971f326be62b2036275a73948aa	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	87	
+mtk-lpm.ko	10713720ed5a8971f326be62b2036275a73948aa	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	87
+mtk-mbox.ko	8033212369c00724e60f4c666f0d2687d806448f	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	19	
+mtk-pm-domain-disable-unused.ko	d1a3809dd479418fe90b35f4d3acc729f3c3773f	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	4	
+mtk-pwm.ko	84241abd1cefebba5c785fa68b1008d2e4e187e2	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	34	
+mtk-scp-audio.ko	b39f7a1bcb04679599ede5c1432ab12f3cf05534	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	53	scp,mtk-scp-audiocommon,mtk_tinysys_ipi,audio_ipi
+mtk-scp-audiocommon.ko	5862c8ce68857cd15c7a246728d65d9678981eb2	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	24	mtk-mbox,scp
+mtk-scp-ultra.ko	0f8d69bb697bf677e7987bbdddcb8afaabbb2f60	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	6	mtk-afe-external
+mtk-scp-vow.ko	099df888273c171a7f4c899502410ef02f302446	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	8	mtk-afe-external,mtk-vow,scp
+mtk-sp-spk-amp.ko	cc64bbe1957177d5dfe08f96e2679fecc03878e2	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	13	audio_ipi,mtk-scp-audio,snd-soc-audiodsp-common
+mtk-ssc-dbg-v2.ko	00da03960151a1e5db1e3a683873e844208f8fdb	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	14	mtk-ssc
+mtk-ssc.ko	9169d691589919a25520619e3e66c9f6c65f1d2a	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	26	aee_aed,tinysys-scmi
