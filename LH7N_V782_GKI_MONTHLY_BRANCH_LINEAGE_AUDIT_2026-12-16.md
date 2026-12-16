@@ -350,3 +350,30 @@ Source files:
 - https://github.com/JavSaia/Ethereal/blob/ccc401ccb3ffa5f7671b850df6af0970e3f653b7/kmod/prebuilt/android12-5.10/Module.symvers
 - https://github.com/JavSaia/Ethereal/blob/ccc401ccb3ffa5f7671b850df6af0970e3f653b7/kmod/prebuilt/android12-5.10/official-abi.symvers
 - https://github.com/inzaahop-dot/pova5-kernelsu-research/blob/main/research-artifacts/LH7N_V782_VENDOR_MODULE_CRC_OBSERVATIONS.tsv
+
+
+## 14. Cross-check of LH7n vendor observations absent from the older generic GKI
+
+The 1,288 LH7n-observed symbol names absent from the older 5.10.43 generic GKI `Module.symvers` were also compared with the exact May 2024 r4 base, MTK, and Transsion KMI allowlists.
+
+Result:
+
+- 9/1,288 names absent from the older generic GKI table do appear in the matched r4 KMI lists.
+- 8 occur in the r4 MTK list:
+  - `__tracepoint_android_rvh_after_enqueue_task`
+  - `__tracepoint_android_vh_freq_qos_add_request`
+  - `__tracepoint_android_vh_freq_qos_update_request`
+  - `__tracepoint_android_vh_ipv6_gen_linklocal_addr`
+  - `cpufreq_update_util_data`
+  - `dev_set_mac_address`
+  - `task_sched_runtime`
+  - `usb_os_desc_prepare_interf_dir`
+- 1 occurs in the r4 Transsion list:
+  - `zero_pfn`
+- 0 occur in the base AArch64 KMI list.
+
+This is consistent with the older generic 5.10.43 baseline lacking some later or vendor-specific ABI entries that are explicitly allowlisted in the 2024 r4 snapshot. It also demonstrates why the older generic `Module.symvers` cannot be used as a completeness test for V782.
+
+The remaining 1,279 names absent from that older generic table are not in those three r4 KMI lists either. They may include vendor-specific symbols, tracepoints, module-provided imports, or other non-GKI interfaces; their provider/export status on V782 remains unresolved.
+
+This comparison still uses reconstructed imports from LH7n vendor modules and upstream r4 allowlists. It does not expose the device-generated `abi_symbollist.raw` or the installed kernel's complete export/CRC table.
