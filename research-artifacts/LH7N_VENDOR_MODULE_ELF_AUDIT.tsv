@@ -5,3 +5,13 @@ fpsgo.ko	f3f155bb337020e595c98ae1b0a612d431f14ba7	5.10.209-android12-9-03722-g17
 mtk_perf_common.ko	0c9027271a917358e4f223fdabf3242ee8861af0	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	89	mtk_gpu_hal,blocktag,mtk_qos,mtk_dramc,mtk-dvfsrc-helper
 mali_kbase_mt6789.ko	55e83df1cbf9da5a7a0385e89d50553e4504f2da	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	386	irq-dbg,ged,mtk_gpufreq_wrapper,sspm_v3,mtk_gpu_qos,mtk_gpu_hal,mrdump,tinysys-scmi
 wlan_drv_gen4m_6789.ko	05a13d3b67357af338b3637112a03443e2615f92	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	328	wmt_drv,cfg80211,mddp,ccci_md_all,wmt_chrdev_wifi,pmic_lbat_service,mtk_disp_notify,transsion_tranlog,connadp
+archcounter_timesync.ko	8866ba37825e6519a5f471d1d6b12eab2567a292	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	10	
+asix.ko	175d49b9e2a042d16aff6f003340c6a0be9615df	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	79	
+atf_logger.ko	93b4e34e45c3f2e82bac7b80a817f5b7cbe7820f	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	41	
+atomic_info.ko	59006cc1ff90a306572b2564b21e9d8617cd41c9	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	16	tran_rhi
+audio_ipi.ko	88eeb71afe8a0a907501f3c6b5a1d4f610e9b2bf	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	67	adsp,scp,mtk-scp-audiocommon
+aw862xx_haptic.ko	3a797e761f8b16e77ed0f4b8b0b7697a64de6fc6	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	96	
+ax88179_178a.ko	9ac0ae122cb43143aa47ff89cc48679dfc27df4e	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	53	
+backlight_cooling.ko	783055cdffc7672defd5a0eae8a38f7104d7b67f	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	14	leds-mtk
+board_temp.ko	74b26a8d71549c2d86535623df06d902651f6363	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	21	
+bt_drv_connac1x.ko	b88725f0d0e8b87b3590fe10b1afb3310f02b01f	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	111	wmt_drv,transsion_tranlog
