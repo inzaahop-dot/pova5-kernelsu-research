@@ -114,7 +114,6 @@
 - Added `LH7N_MILLENNIUMOSS_KERNEL_TREE_AUDIT_2026-12-16.md`.
 - Conclusion unchanged: no stock V782 ABI proof for a generic KSUN LKM; no module loaded and no device partitions or settings changed.
 
-
 ## 2026-12-16 — MillenniumOSS vendor module ELF spot-check
 
 - Fetched and parsed four actual vendor_dlkm ELF modules from the public LH7n kernel-assets repository: `zram.ko`, `zsmalloc.ko`, `archcounter_timesync.ko`, and `transsion_resmonitor.ko`.
@@ -123,47 +122,53 @@
 - Recorded this as strong evidence of the same LH7n 5.10.209 vendor-module ABI family, not proof of byte-for-byte identity or KSUN compatibility.
 - Updated `LH7N_KSUN_LKM_AUDIT_2026-12-16.md`; no modules loaded and no device settings or partitions changed.
 
-- 2026-12-16: Added KSUN CI artifact symbol-overlap analysis: 114/243 undefined names overlap partial LH7n vendor CRC observations; the artifact's __versions section is empty, so this is not a CRC compatibility proof.
+- 2026-12-16: Added KSUN CI artifact symbol-overlap analysis: 114/243 undefined names overlap partial LH7n vendor CRC observations; the artifact's `__versions` section is empty, so this is not a CRC compatibility proof.
 
 - 2026-12-16: Cross-checked the 243 KSUN imports against the exact AOSP android12-5.10.209_r00 MTK/Transsion KMI lists: 124 names in MTK list, 112 also seen in LH7n vendor CRC observations; still not a stock V782 export/CRC proof.
 
-
 ## 2026-12-16 — KSUN kallsyms zero-address handling audit
 
-- Inspected pinned upstream userspace/ksuinit/src/lib.rs at commit 27f6c02a92446178d48e685abb76899e4be0562d.
-- Confirmed the loader temporarily attempts to set kptr_restrict=1, reads /proc/kallsyms, resolves undefined ELF symbols by name, rewrites resolved symbols as SHN_ABS, then calls init_module.
-- Found no zero-address guard: a matching kallsyms entry with address 0 becomes Some(0) and is passed to the ELF symbol rebinder as an absolute address of 0.
+- Inspected pinned upstream `userspace/ksuinit/src/lib.rs` at commit `27f6c02a92446178d48e685abb76899e4be0562d`.
+- Confirmed the loader temporarily attempts to set `kptr_restrict=1`, reads `/proc/kallsyms`, resolves undefined ELF symbols by name, rewrites resolved symbols as `SHN_ABS`, then calls `init_module`.
+- Found no zero-address guard: a matching kallsyms entry with address `0` becomes `Some(0)` and is passed to the ELF symbol rebinder as an absolute address of `0`.
 - If the sysctl write fails, the resolver instead returns an error before attempting module load. Whether the write succeeds on stock LH7n V782 is unknown; no runtime test was performed.
 - Clarified that the prior 243-name all-zero kallsyms dump is neither proof of missing symbols nor usable compatibility evidence, but exposes a source-level risk if those zero values reach the resolver.
-- Added LH7N_KSUN_KALLSYMS_ZERO_ADDRESS_AUDIT_2026-12-16.md.
+- Added `LH7N_KSUN_KALLSYMS_ZERO_ADDRESS_AUDIT_2026-12-16.md`.
 - No module was loaded, no security settings were changed, and no boot image or partition was modified.
-
 
 ## 2026-12-16 — KSUN v3.4.2 vs CI loader comparison
 
-- Fetched the official v3.4.2 source at commit 4c706b5938665866ebe16944a481a7b91e3396af and compared it with CI source commit 27f6c02a92446178d48e685abb76899e4be0562d.
+- Fetched the official v3.4.2 source at commit `4c706b5938665866ebe16944a481a7b91e3396af` and compared it with CI source commit `27f6c02a92446178d48e685abb76899e4be0562d`.
 - Confirmed both revisions use the same kptr_restrict read/write/restore approach.
 - Confirmed the v3.4.2 inline kallsyms resolver has no zero-address guard: matching symbols are unconditionally rebound as SHN_ABS with the parsed address.
-- The newer CI refactor has equivalent behavior: a matching address 0 becomes Some(0) and is bound as SHN_ABS at address 0.
+- The newer CI refactor has equivalent behavior: a matching address `0` becomes `Some(0)` and is bound as SHN_ABS at address `0`.
 - Both versions leave unmatched names undefined for the kernel's normal exported-symbol resolver and retain a separate vermagic retry path.
-- Updated LH7N_KSUN_KALLSYMS_ZERO_ADDRESS_AUDIT_2026-12-16.md. This remains a source-level finding; whether kptr_restrict can be changed by the loader on stock LH7n V782 is unknown and was not tested.
+- Updated `LH7N_KSUN_KALLSYMS_ZERO_ADDRESS_AUDIT_2026-12-16.md`. This remains a source-level finding; whether `kptr_restrict` can be changed by the loader on stock LH7n V782 is unknown and was not tested.
 - No module was loaded, no security settings were changed, and no boot image or partition was modified.
-
 
 ## 2026-12-16 — KSUN LKM alternative resolver and fallback audit
 
-- Read the official v3.4.2 userspace/ksuinit/src/lib.rs loader path end-to-end.
-- Found one address-discovery path for the LKM: /proc/kallsyms; no second resolver (kprobe, kallsyms_lookup_name, or symbol_get) in that userspace loader implementation.
-- Clarified that unmatched names remain undefined and may be handled by the kernel's ordinary exported-symbol resolver, while matched names are rebound as SHN_ABS absolute addresses.
-- Recorded why name presence is not ABI proof with CONFIG_MODVERSIONS=y: normal unresolved imports can undergo export/CRC checks, whereas userspace-prebound absolute symbols do not follow that same undefined-import path.
-- Confirmed the inspected v3.4.2 and CI LKM artifacts have empty __versions sections, so they provide no usable per-import CRC list for exact V782 comparison.
+- Read the official v3.4.2 `userspace/ksuinit/src/lib.rs` loader path end-to-end.
+- Found one address-discovery path for the LKM: `/proc/kallsyms`; no second resolver (kprobe, `kallsyms_lookup_name`, or `symbol_get`) in that userspace loader implementation.
+- Clarified that unmatched names remain undefined and may be handled by the kernel's ordinary exported-symbol resolver, while matched names are rebound as `SHN_ABS` absolute addresses.
+- Recorded why name presence is not ABI proof with `CONFIG_MODVERSIONS=y`: normal unresolved imports can undergo export/CRC checks, whereas userspace-prebound absolute symbols do not follow that same undefined-import path.
+- Confirmed the inspected v3.4.2 and CI LKM artifacts have empty `__versions` sections, so they provide no usable per-import CRC list for exact V782 comparison.
 - No module was loaded and no security settings or device partitions were changed.
-
 
 ## 2026-12-16 — Cross-OEM GKI release lineage re-check
 
 - Repeated global GitHub searches for the exact stock kernel release suffix and found it reported across multiple unrelated OEM devices, including Infinix MT6789, Lenovo tablets, Motorola PAROS and DuoQin MT8786.
 - Confirmed the suffix is useful evidence of shared Android 12 GKI 5.10.209 lineage, but is not a unique identifier for TECNO's complete vendor kernel source or ABI.
 - Reviewed ApexSU's generic GKI/LKM eligibility wording and classified it as a coarse manager heuristic, not device-specific import/export/CRC validation.
-- Repeated Dropbox searches for Module.symvers, System.map, vmlinux and related kernel-build terms; no matching files returned. This does not exclude nested archives or other account locations.
+- Repeated Dropbox searches for `Module.symvers`, `System.map`, `vmlinux` and related kernel-build terms; no matching files returned. This does not exclude nested archives or other account locations.
 - Compatibility decision unchanged: no stock V782 KSUN LKM compatibility proof; no module loaded and no device settings or partitions changed.
+
+## 2026-12-16 — TWRP device-tree kernel-source audit
+
+- Inspected the public `twrpdtgen/android_device_tecno_TECNO-LH7n` repository at commit `c494b98ee2e655622af8e36a45d016e075d4980b`.
+- BoardConfig declares `TARGET_KERNEL_SOURCE := kernel/tecno/TECNO-LH7n` and `TARGET_KERNEL_CONFIG := TECNO-LH7n_defconfig`, but also sets `TARGET_FORCE_PREBUILT_KERNEL := true` and points to `prebuilt/kernel`.
+- The complete tracked tree at that commit contains `prebuilt/dtb.img` but no tracked `prebuilt/kernel`, kernel source subtree, defconfig, `Module.symvers`, `System.map`, or `vmlinux`.
+- Scoped GitHub code search found no separate kernel-source or Module.symvers results in that repository.
+- Classified this as TWRP packaging metadata, not evidence of an available stock V782 kernel source/build output.
+- Added `LH7N_TWRP_DEVICE_TREE_KERNEL_SOURCE_AUDIT_2026-12-16.md`.
+- Compatibility decision unchanged: no stock V782 KSUN LKM ABI proof; no kernel image or module built, loaded, modified, or flashed.
