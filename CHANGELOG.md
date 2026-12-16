@@ -52,3 +52,13 @@
 - CI's `check_symbol` uses the DDK container's generic `vmlinux`; it does not validate the module against V782's export/provider map and CRC table.
 - Recorded LFS pointer SHA-256/size metadata for the generic source and kdir-min archives; actual LFS payloads and V782 generated ABI artifacts remain unavailable through the GitHub mirror.
 - Updated `LH7N_V782_GKI_MONTHLY_BRANCH_LINEAGE_AUDIT_2026-12-16.md`. Compatibility remains unverified; no module was loaded and no device settings or partitions changed.
+
+
+## 2026-12-16 — MT6789 RS4 KMI cross-reference
+
+- Reviewed the public itel RS4 (S666LN / MT6789) stock 5.10 kernel project as an independent comparison.
+- Its 198-module vendor set uses `module_layout=0x7c24b32d`, matching the value observed in the LH7n vendor-module CRC sample.
+- Its stock kernel vermagic is `5.10.237-android12-9-gf280f42a626b`, unlike LH7n V782's 5.10.209 build. Matching module_layout alone does not establish complete ABI equivalence.
+- Reviewed its KMI gate methodology: per-import CRC comparison against generated `vmlinux.symvers`, module-provider accounting, and optional reference-set provenance / unresolved-export baseline.
+- The RS4 repo does not publish its generated symvers in the tracked tree or reviewed release assets. It is a useful cross-device clue, not V782's missing ABI map.
+- Added the result and limitations to the GKI lineage audit.
