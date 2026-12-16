@@ -69,3 +69,12 @@
 - Confirmed the inspected KSUN Kconfig sets `CONFIG_KSU` default to `y` when its `KPROBES` and `EXT4_FS` dependencies are met; both are explicitly enabled in Chihiro's fetched defconfig.
 - Recorded this as a predicted Kconfig outcome only; final generated config remains unverified.
 - Source-level conclusion: expected insertion points and prerequisites are present, but exact revision pinning and device/vendor ABI integration remain open.
+
+## 2026-12-16 — Stock V782 LKM route added to audit
+
+- Added official KernelSU LKM mode behavior and current v3.0+ release policy.
+- Derived the stock KMI label `5.10-android12-9` from the known release `5.10.209-android12-9`; noted that matching KMI alone does not prove complete module symbol/CRC compatibility.
+- Preserved the earlier 90 missing GLOBAL symbol observation as a concern, not definitive proof; `/proc/kallsyms` is not a replacement for the exact stock build's `Module.symvers`.
+- Added a warning not to assume `boot` vs `init_boot` from Android version alone.
+- Distinguished community-tested Mahiru KSUN+SusFS custom kernels from the separate stock V782 LKM route.
+- No image patch, module load or partition write performed.
