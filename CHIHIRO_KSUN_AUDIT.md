@@ -258,7 +258,7 @@ Comparison with the previous v3.4.2 audit:
 
 - v3.4.2 official release asset: 231 unique undefined symbols (from the earlier audit); its SHA-256 is confirmed separately above.
 - 2026-12-15 dev CI binary: 243 unique GLOBAL undefined symbols.
-- Of the 104 symbols previously outside the inspected Chihiro ABI lists, 103 are also present in the new CI binary's undefined-symbol set. A preliminary hand-transcribed comparison reported two names absent, but that comparison input contained a transcription error (`security_secid_to_context` was entered instead of the original-list symbol `security_secctx_to_secid`). Therefore, the exact overlap count is not considered verified; it must be recomputed from the canonical saved `remaining_symbols.txt` before making a numeric claim.
+- A preliminary hand-transcribed comparison against the earlier 104-symbol ABI-outside list contained a symbol-name transcription error. The exact overlap count is therefore unverified and must be recomputed from the canonical saved `remaining_symbols.txt` before making a numeric claim.
 
 ### Important vermagic/KMI distinction
 
