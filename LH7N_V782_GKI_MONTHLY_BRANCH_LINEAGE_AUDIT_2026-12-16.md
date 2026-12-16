@@ -83,3 +83,29 @@ A name appearing in an AOSP KMI list, a vendor module CRC sample, or /proc/kalls
 The kernel release commit, CI build number, build banner timestamp, and May 2024 output-path clue now converge on Google android12-5.10-2024-05_r4 / build 12029497. This is a strong source-lineage match, not a complete binary/ABI match.
 
 Research only: no modules loaded, no security settings changed, and no boot image or partition modified.
+
+
+## 7. Transsion KMI delta after the matched r4 baseline
+
+Google's official May 2024 r5/r6 tag pages identify commit `03a8268611bed4f80f1ef8a6faae29b58934a536` as a child of the matched r4 commit `7c6bbcca33e1734642601acf07a14140116fa956`.
+
+That child commit is titled `ANDROID: GKI: Update symbols to symbol list` and its ABI change summary records six newly added fsnotify functions:
+
+- `fsnotify_add_mark`
+- `fsnotify_alloc_group`
+- `fsnotify_destroy_mark`
+- `fsnotify_init_mark`
+- `fsnotify_put_group`
+- `fsnotify_put_mark`
+
+The change updates both `android/abi_gki_aarch64.xml` and `android/abi_gki_aarch64_transsion`. Therefore these six additions belong to the later r5/r6 ABI update, not the r4 commit identified by the user's kernel release string.
+
+This is useful for avoiding a false-positive ABI comparison: do not use the later Transsion list as if it were the exact r4 baseline. It still does not establish the final TECNO V782 whitelist, because the user's config points to a generated `abi_symbollist.raw` and its actual contents remain unavailable.
+
+The currently indexed Android common `build.config.gki.aarch64` also lists MTK and Transsion as additional KMI lists. That current branch file is architectural context only; it is not substituted for the exact r4 file snapshot.
+
+## 8. Build artifact retrieval status
+
+Google's r4 tag page exposes the CI build reference `12029497/kernel_aarch64/latest`. Direct inspection through the available public page reader did not expose a browsable artifact manifest or the contents of `Module.symvers`, `vmlinux`, or `abi_symbollist.raw`.
+
+No public indexed result for build ID `12029497` plus those filenames was found in this pass. This is a retrieval limitation, not proof that the CI build never produced such files. The exact build outputs remain the best next target if an artifact manifest or archive can be obtained.
