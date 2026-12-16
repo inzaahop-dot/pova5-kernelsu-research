@@ -126,3 +126,14 @@
 - 2026-12-16: Added KSUN CI artifact symbol-overlap analysis: 114/243 undefined names overlap partial LH7n vendor CRC observations; the artifact's __versions section is empty, so this is not a CRC compatibility proof.
 
 - 2026-12-16: Cross-checked the 243 KSUN imports against the exact AOSP android12-5.10.209_r00 MTK/Transsion KMI lists: 124 names in MTK list, 112 also seen in LH7n vendor CRC observations; still not a stock V782 export/CRC proof.
+
+
+## 2026-12-16 — KSUN kallsyms zero-address handling audit
+
+- Inspected pinned upstream userspace/ksuinit/src/lib.rs at commit 27f6c02a92446178d48e685abb76899e4be0562d.
+- Confirmed the loader temporarily attempts to set kptr_restrict=1, reads /proc/kallsyms, resolves undefined ELF symbols by name, rewrites resolved symbols as SHN_ABS, then calls init_module.
+- Found no zero-address guard: a matching kallsyms entry with address 0 becomes Some(0) and is passed to the ELF symbol rebinder as an absolute address of 0.
+- If the sysctl write fails, the resolver instead returns an error before attempting module load. Whether the write succeeds on stock LH7n V782 is unknown; no runtime test was performed.
+- Clarified that the prior 243-name all-zero kallsyms dump is neither proof of missing symbols nor usable compatibility evidence, but exposes a source-level risk if those zero values reach the resolver.
+- Added LH7N_KSUN_KALLSYMS_ZERO_ADDRESS_AUDIT_2026-12-16.md.
+- No module was loaded, no security settings were changed, and no boot image or partition was modified.
