@@ -85,3 +85,28 @@ This only addresses a vermagic mismatch reported by the kernel. It does not repa
 
 **Conclusion:** the current generic KSUN LKM cannot be declared compatible with stock LH7n V782. The source audit identifies a concrete zero-address handling risk in its kallsyms resolver. The prior all-zero dump cannot be used as evidence of symbol availability or compatibility. Keep this as a static research finding; do not test it by altering kernel security settings or loading the module.
 
+
+
+## 7. Release v3.4.2 comparison (2026-12-16)
+
+The official v3.4.2 source tag resolves to commit `4c706b5938665866ebe16944a481a7b91e3396af` (release page identifies short commit `4c706b5`). The following files were fetched from that exact commit and compared with the 2026-12-15 CI source commit `27f6c02a92446178d48e685abb76899e4be0562d`:
+- `userspace/ksuinit/src/lib.rs`
+- `userspace/ksuinit/src/init.rs`
+- `userspace/ksud/src/late_load.rs`
+
+Pinned release source:
+- https://github.com/KernelSU-Next/KernelSU-Next/blob/4c706b5938665866ebe16944a481a7b91e3396af/userspace/ksuinit/src/lib.rs
+- https://github.com/KernelSU-Next/KernelSU-Next/blob/4c706b5938665866ebe16944a481a7b91e3396af/userspace/ksuinit/src/init.rs
+
+Findings:
+1. **kptr handling is the same:** both revisions read `/proc/sys/kernel/kptr_restrict`, attempt to write `1`, and attempt to restore the previous value in `Drop`.
+2. **The zero-address issue exists in v3.4.2 too:** the release implementation iterates kallsyms entries and, on a name match, unconditionally sets `st_shndx = SHN_ABS` and `st_value = addr`. There is no `addr != 0` test.
+3. **The newer CI code is a refactor, not a fix for this case:** it factors symbol collection and binding into `resolve_kallsyms()` and `bind_symbol()`. A matching zero address becomes `Some(0)` and is also bound as `SHN_ABS` with value 0.
+4. **Missing-name behavior is broadly the same:** symbols not matched in kallsyms remain undefined and are left for the kernel's normal exported-symbol resolver; the loader logs them.
+5. **Vermagic retry remains separate:** both revisions retain a retry path that reads the kernel log, rewrites `.modinfo` vermagic, and retries `init_module`. This does not address zero addresses or ABI/CRC mismatch.
+
+### Updated conclusion
+
+The zero-address handling concern is **not limited to the December 15 CI build**. It is also present in the official v3.4.2 source corresponding to the user's previously verified release asset. This is a static source-level finding, not proof that the phone's loader will encounter zero addresses: the code first attempts to change `kptr_restrict`, and whether that succeeds on stock LH7n V782 is unknown. The saved all-zero kallsyms output therefore remains inconclusive as a runtime prediction and cannot validate compatibility.
+
+No module was loaded, no security setting was changed, and no boot image or partition was modified.
