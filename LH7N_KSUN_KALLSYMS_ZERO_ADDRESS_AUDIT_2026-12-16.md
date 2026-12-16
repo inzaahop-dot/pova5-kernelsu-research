@@ -110,3 +110,29 @@ Findings:
 The zero-address handling concern is **not limited to the December 15 CI build**. It is also present in the official v3.4.2 source corresponding to the user's previously verified release asset. This is a static source-level finding, not proof that the phone's loader will encounter zero addresses: the code first attempts to change `kptr_restrict`, and whether that succeeds on stock LH7n V782 is unknown. The saved all-zero kallsyms output therefore remains inconclusive as a runtime prediction and cannot validate compatibility.
 
 No module was loaded, no security setting was changed, and no boot image or partition was modified.
+
+
+## 8. Alternative symbol-resolution paths and kernel fallback (2026-12-16)
+
+The pinned v3.4.2 userspace/ksuinit/src/lib.rs was inspected end-to-end. For the LKM path, the source exposes one address-discovery mechanism: kernel_symbols_iter() reads /proc/kallsyms while a Kptr guard is alive. load_module() calls that iterator, binds matching undefined symbols, and then invokes init_module. No second resolver (such as a kallsyms_lookup_name call, kprobe-based lookup, symbol_get, or a separate symbol-address service) appears in this userspace loader implementation.
+
+There is a limited fallback, but it is not an alternate address source:
+- A symbol name that is not found in the parsed kallsyms stream remains SHN_UNDEF.
+- The kernel's normal module loader may then resolve it through its exported-symbol tables, subject to the kernel's export and version checks.
+- A name that is found in kallsyms is instead rewritten to SHN_ABS with that address, including the zero-address case described above. It is no longer an undefined import for the normal resolver.
+
+### ABI / MODVERSIONS consequence
+
+This distinction matters with the stock config's CONFIG_MODVERSIONS=y. The normal kernel module-symbol resolution path can check the module's imported-symbol version CRCs for unresolved imports. A symbol that the userspace loader has already rewritten as an absolute ELF symbol is not presented to that normal undefined-symbol resolution path in the same way. Therefore, the LKM's __versions contents and the exact stock kernel ABI still need independent validation; matching symbol names or finding names in kallsyms is not a CRC compatibility proof.
+
+The official v3.4.2 asset previously inspected has a __versions section, but the inspected section was empty. The later CI artifact also had an empty __versions section. Neither artifact therefore supplies a useful per-import CRC table for comparison against the exact V782 build.
+
+### Result
+
+- Confirmed: the inspected v3.4.2 LKM loader has one kallsyms-based address source; no alternate resolver was found in that code path.
+- Confirmed: unmatched names are left for normal kernel exported-symbol resolution.
+- Confirmed: matched names are rebound as absolute addresses, not left for the normal export resolver.
+- Not established: whether the V782 kernel will expose non-zero addresses to this loader; whether the resulting addresses and internal data layouts are ABI-compatible; whether all required normal-export fallback symbols and CRCs match.
+- Practical research verdict: this route cannot be validated from the current all-zero kallsyms dump, the generic KMI tag, or the vendor-module CRC sample. The missing decisive artifact remains the exact stock V782 kernel's symbol/CRC build metadata (or an equivalent authoritative ABI dump).
+
+This is static source analysis only. No sysctl/security setting was changed, no module was loaded, and no device image or partition was modified.
