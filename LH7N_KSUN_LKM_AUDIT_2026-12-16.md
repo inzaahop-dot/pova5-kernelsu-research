@@ -136,3 +136,25 @@ The repository's precomputed partial CRC dataset covers 198 modules, 12,140 obse
 - **Strong ABI-family evidence:** the public payload belongs to the same 5.10.209 / Android 12-9 vendor-module ABI family as the stock LH7n module inventory.
 - **Still unproven:** exact binary identity with installed stock modules; kernel export-provider mapping; all 243 KSUN undefined imports; KSUN CRC compatibility; runtime compatibility.
 - **No change to the safety verdict:** research only. No modules loaded, no security settings changed, and no boot or partition writes performed.
+
+
+## 8. KSUN CI artifact import-name overlap check (2026-12-16)
+
+Downloaded GitHub Actions artifact `16909075127` from `KernelSU-Next/KernelSU-Next` (file `android12-5.10_kernelsu.ko`, 566,248 bytes) and inspected the ELF statically.
+
+Observed:
+- ELF64 AArch64 relocatable module.
+- 243 unique non-empty undefined symbol names.
+- `vermagic=5.10.252-dirty SMP preempt mod_unload modversions aarch64`.
+- `__versions` section is present but has size **0 bytes**; the module contains no imported-symbol CRC records.
+- Compared its 243 undefined symbol names with the partial CRC observations reconstructed from 198 LH7n vendor modules (12,140 observed version records; 2,734 unique symbol/CRC pairs).
+- 114 of 243 KSUN undefined symbol names occur in that vendor-module observation dataset; 129 do not occur in this sample.
+
+Interpretation and limitations:
+- The 114-name overlap is evidence that the symbol names are used by modules from the same broad LH7n 5.10.209 ABI family. It is **not** proof that each name is exported by the kernel: an observed import may be provided by another module, and this dataset does not identify export providers.
+- The 129 names without observations are **unknown**, not proven missing from the kernel.
+- Since this KSUN artifact has an empty `__versions` section, no KSUN-expected CRC values can be compared with the LH7n observations. The CRC dataset is not the original stock `Module.symvers`.
+- Its 5.10.252 vermagic differs from stock V782's 5.10.209 vermagic. Upstream loader code has a vermagic-rewrite retry path, but that does not establish symbol availability, ABI compatibility, or safe operation on this device.
+- This remains a static compatibility investigation only. No module was loaded and no device settings were changed.
+
+Conclusion: the overlap is useful partial evidence, but **KernelSU-Next LKM compatibility with stock LH7n V782 remains unproven**. A complete stock V782 export/CRC map (or exact stock build outputs) is still required for a conclusive static ABI assessment.
