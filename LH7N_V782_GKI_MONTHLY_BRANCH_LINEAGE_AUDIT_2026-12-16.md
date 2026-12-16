@@ -109,3 +109,36 @@ The currently indexed Android common `build.config.gki.aarch64` also lists MTK a
 Google's r4 tag page exposes the CI build reference `12029497/kernel_aarch64/latest`. Direct inspection through the available public page reader did not expose a browsable artifact manifest or the contents of `Module.symvers`, `vmlinux`, or `abi_symbollist.raw`.
 
 No public indexed result for build ID `12029497` plus those filenames was found in this pass. This is a retrieval limitation, not proof that the CI build never produced such files. The exact build outputs remain the best next target if an artifact manifest or archive can be obtained.
+
+
+## 9. Exact r4 KMI list snapshot recovered from the source mirror
+
+The exact r4 source snapshot was queried through the public `aosp-mirror/kernel_common` mirror at commit `7c6bbcca33e1734642601acf07a14140116fa956`. This recovered the files that the Google Gitiles page reader did not expose directly.
+
+Exact r4 files and blob identities:
+
+- `android/abi_gki_aarch64_mtk`: blob `4accdf1c433f5d870311d3b8ebdd99a853d0e5d8`; 2,802 unique symbol names.
+- `android/abi_gki_aarch64_transsion`: blob `3870b27f06fde7f59f3f3613144e9131840e0eb0`; 135 unique symbol names.
+- `android/abi_gki_aarch64`: blob `57914f291962e4b51885ee2cf3f3e449764a034f`; 2 entries in the base list.
+- `build.config.gki.aarch64` at the same commit explicitly includes both `android/abi_gki_aarch64_mtk` and `android/abi_gki_aarch64_transsion` in `ADDITIONAL_KMI_SYMBOL_LISTS`. It also sets `TRIM_NONLISTED_KMI=1`, `KMI_SYMBOL_LIST_STRICT_MODE=1`, and `KMI_ENFORCED=1`.
+
+### Correction to the earlier Transsion count
+
+The previously cited count of 84 belongs to the older `android12-5.10.209_r00` snapshot, not the matched May 2024 r4 snapshot.
+
+A direct file comparison found:
+
+- MTK list at r4 and `android12-5.10.209_r00` is byte-identical: same blob SHA `4accdf1c433f5d870311d3b8ebdd99a853d0e5d8`, 2,802 unique names.
+- Transsion list at `android12-5.10.209_r00`: 84 names, blob `d238c721db9e590082a3f8f278dfd01266c5ed7c`.
+- Transsion list at matched r4: 135 names, i.e. 51 additional names relative to r00. These include block-layer/SCSI symbols and Android block-I/O vendor-hook tracepoint names.
+- The later r5/r6 child commit `03a8268611bed4f80f1ef8a6faae29b58934a536` adds exactly six fsnotify names to the r4 Transsion list, taking it from 135 to 141. This independently matches Google's published r5/r6 ABI change summary.
+
+This corrects the earlier use of the r00 Transsion count as a proxy for r4. The exact r4 lists are now available as source snapshots, but they are still the upstream Google KMI allowlists, not the device's generated `abi_symbollist.raw` or the installed kernel's complete export/CRC map. Vendor build inputs may further constrain or alter the final result.
+
+Source snapshots:
+- https://github.com/aosp-mirror/kernel_common/blob/7c6bbcca33e1734642601acf07a14140116fa956/android/abi_gki_aarch64_mtk
+- https://github.com/aosp-mirror/kernel_common/blob/7c6bbcca33e1734642601acf07a14140116fa956/android/abi_gki_aarch64_transsion
+- https://github.com/aosp-mirror/kernel_common/blob/7c6bbcca33e1734642601acf07a14140116fa956/build.config.gki.aarch64
+- https://github.com/aosp-mirror/kernel_common/blob/android12-5.10-2024-05_r5/android/abi_gki_aarch64_transsion
+
+Compatibility conclusion is unchanged: KSUN LKM compatibility with stock HiOS V782 RU remains unverified.
