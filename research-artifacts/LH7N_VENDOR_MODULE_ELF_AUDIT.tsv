@@ -65,3 +65,13 @@ gt9886.ko	fd2b48261c5a88115b3b8f2c41cdbfba7731ad5d	5.10.209-android12-9-03722-g1
 gt9896s.ko	fdaf5791b20fb5b530eca9a7a32a4013ee6ce7f8	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	110	mtk_panel_ext,mtk_disp_notify
 gz_ipc_mod.ko	edccd0f606d2b052b266b77fde709d9182848d88	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	86	gz_trusty_mod
 gz_irq_mod.ko	a7097c3e1a3abed554b476b0b00d04029f6867ff	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	45	gz_trusty_mod
+gz_log_mod.ko	914552fdd8ea815109fc30f5335eb1119e96b849	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	46	gz_trusty_mod,mrdump
+gz_main_mod.ko	cf1b87e52138c8f5fa4901a7b3ce727f1781a76f	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	75	gz_tz_system,trusted_mem,mtk_sec_heap,gz_trusty_mod,gz_ipc_mod
+gz_trusty_mod.ko	eb7bfd68ff28006c9b174755f5b52e9f742a4b3f	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	62	
+gz_tz_system.ko	7790a204956fa0760d5a72eda3db6a5897f3dd8c	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	52	gz_ipc_mod,gz_trusty_mod,mcDrvModule
+gz_virtio_mod.ko	48fc8e195bba39899937d4012319e41045d14a93	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	61	gz_trusty_mod
+hf_manager.ko	512f9a4fe5bd1b60dc218dffa3836f6b6d815f05	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	65	
+imgsensor_isp6s.ko	10ac6b438a088e37175677c0dec739998337c322	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	135	clk-common,trancam_driver_elapsedtime
+iommu_gz.ko	5e10d38892a4c898f5bdd87ee9ca7b89f14f8884	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	28	gz_tz_system,mtk-smi
+load_track.ko	612ed476e06d9dadff589c201871202943b22a6e	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	24	
+look_around.ko	e4328503a6436593daeadecbb341675d8f2005bb	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	24	transsion_tranlog
