@@ -78,3 +78,11 @@
 - Added a warning not to assume `boot` vs `init_boot` from Android version alone.
 - Distinguished community-tested Mahiru KSUN+SusFS custom kernels from the separate stock V782 LKM route.
 - No image patch, module load or partition write performed.
+
+## 2026-12-16 — Exact official LKM identity and newer CI artifacts
+
+- Matched the user's previously analyzed `aarch64_android12-5.10_kernelsu.ko` SHA-256 exactly to the official KernelSU-Next v3.4.2 GitHub release asset (481,672 bytes; published 2026-10-13). Provenance confirmed; compatibility not confirmed.
+- Found newer 2026-12-15 public CI artifacts for `android12-5.10`: aarch64 KSUN LKM and a separate SusFS guard LKM, both from dev commit `27f6c02a92446178d48e685abb76899e4be0562d`.
+- Inspected build workflows: KSUN uses `CONFIG_KSU=m` in a KMI-selected DDK container; SusFS is built separately against the DDK KDIR. These are generic KMI builds, not builds against the exact LH7n V782 kernel tree.
+- Clarified that the newer CI binaries differ from v3.4.2 and SusFS needs its own independent ABI audit.
+- Next: static ELF comparison of the newer CI modules against the already examined v3.4.2 module; no loading, patching or flashing performed.
