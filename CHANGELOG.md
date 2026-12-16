@@ -112,12 +112,12 @@
 - The common Millennium kernel source repository is archived and is not proven to match the exact stock V782 build.
 - Dropbox searches for `Module.symvers`, `System.map`, and `vmlinux` returned no matching files. The existing kheaders and full diagnostics archives could not be inspected through Dropbox text extraction because of response-size limits.
 - Added `LH7N_MILLENNIUMOSS_KERNEL_TREE_AUDIT_2026-12-16.md`.
-- Conclusion unchanged: no stock V782 ABI proof for a generic KSUN LKM; no module loaded and no device partitions or settings changed.
+- Conclusion unchanged: no stock V782 ABI proof for a generic KSUN LKM; no module loaded and no device settings or partitions changed.
 
 ## 2026-12-16 — MillenniumOSS vendor module ELF spot-check
 
 - Fetched and parsed four actual vendor_dlkm ELF modules from the public LH7n kernel-assets repository: `zram.ko`, `zsmalloc.ko`, `archcounter_timesync.ko`, and `transsion_resmonitor.ko`.
-- All four have the exact vermagic string reported for the user's stock V782 vendor modules: `5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64`.
+- All four have the exact same vermagic string as the user's stock V782 vendor modules: `5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64`.
 - All four contain non-empty `__versions` sections (181, 60, 10, and 54 records respectively); sample CRCs agree with the precomputed partial MillenniumOSS vendor CRC observations.
 - Recorded this as strong evidence of the same LH7n 5.10.209 vendor-module ABI family, not proof of byte-for-byte identity or KSUN compatibility.
 - Updated `LH7N_KSUN_LKM_AUDIT_2026-12-16.md`; no modules loaded and no device settings or partitions changed.
@@ -170,5 +170,13 @@
 - The complete tracked tree at that commit contains `prebuilt/dtb.img` but no tracked `prebuilt/kernel`, kernel source subtree, defconfig, `Module.symvers`, `System.map`, or `vmlinux`.
 - Scoped GitHub code search found no separate kernel-source or Module.symvers results in that repository.
 - Classified this as TWRP packaging metadata, not evidence of an available stock V782 kernel source/build output.
-- Added `LH7N_TWRP_DEVICE_TREE_KERNEL_SOURCE_AUDIT_2026-12-16.md`.
 - Compatibility decision unchanged: no stock V782 KSUN LKM ABI proof; no kernel image or module built, loaded, modified, or flashed.
+
+## 2026-12-16 — LH7n vendor repository and blob audit
+
+- Inspected the Axion LH7n manifest and identified separate device, kernel-assets, common-kernel, and vendor repositories.
+- Inspected recursive Git trees for `Evolution-X-Devices/vendor_tecno_LH7n` (`bka`) and `MillenniumOSS/android_vendor_tecno_LH7n` (`sixteen-qpr2`); neither tree contains `.ko`, `modules.load`, `vendor_dlkm`, `Module.symvers`, or kernel image paths.
+- HiCo's source inventory identifies the Evolution-X vendor source at commit `c1d1bb138c6bacfcde654a3cfa8fba0316ecf591`, but its captured inventory has only 10 thermal configuration files.
+- The MillenniumOSS device tree's proprietary-files list labels its blobs as originating from `LH7n-H894JKLM-U-GL-250416V781`, not the user's `LH7n-H894LM-U-RU-250416V782`.
+- Added `LH7N_VENDOR_REPOSITORY_BLOB_AUDIT_2026-12-16.md`.
+- Conclusion unchanged: these ROM vendor repos do not supply stock V782 kernel source or symbol CRC artifacts; generic KSUN LKM compatibility remains unverified. No module was loaded and no device image or partition was changed.
