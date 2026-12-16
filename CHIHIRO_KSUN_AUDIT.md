@@ -147,3 +147,47 @@ The inspected KSUN `kernel/Kconfig` sets `default y` for `CONFIG_KSU`, with depe
 
 At source-structure level, the Chihiro branch appears to have the expected insertion points and the two explicit Kconfig prerequisites for the current KSUN source. The remaining source-integration uncertainties are revision pinning, any required hooks/config differences between the documentation and source, and a reproducible final config/build. Separately, the much larger device integration gate remains unresolved: stock V782 vendor-module ABI, DTB/DTBO, ramdisk and boot layout.
 
+
+
+## Stock V782 + KernelSU LKM route (2026-12-16)
+
+### Official LKM model
+
+Current official KernelSU installation documentation states that since KernelSU v3.0, official releases use LKM artifacts; ready-to-flash GKI image distribution is discontinued. In LKM mode, the device's existing kernel is retained and the module is loaded into it. The boot patching process injects the required early-boot integration into the appropriate boot image ramdisk and includes the LKM; it does not make an incompatible module compatible with the running kernel.
+
+Official documentation:
+- https://kernelsu.org/guide/installation.html
+- https://github.com/tiann/KernelSU/blob/main/userspace/ksud/src/boot_patch.rs
+
+### Device KMI
+
+The known stock release string is `5.10.209-android12-9`. Under the documented GKI naming convention, the KMI tuple is `5.10-android12-9`; the sublevel `209` is not part of the KMI. This is a useful compatibility identifier, but a matching KMI label alone does not prove that a particular third-party LKM's complete symbol requirements and CRCs match this vendor kernel.
+
+### Existing module investigation remains relevant, but is not conclusive
+
+The previously inspected file `aarch64_android12-5.10_kernelsu.ko` had 231 unique undefined references. Earlier checks found 90 GLOBAL symbols not present in the inspected ABI lists, while all 104 symbols remaining after the ABI-list comparison were visible by name in stock `/proc/kallsyms`. Only 21 had corresponding visible `__ksymtab`/ `__ksymtab_gpl` names in that view. These observations raise a real compatibility concern, but do not constitute a complete export/CRC audit: `/proc/kallsyms` is not a substitute for the exact stock build's `Module.symvers`, and the tested file must be confirmed as the exact LKM artifact intended for the selected KernelSU/KernelSU Next version.
+
+Therefore, do not treat the earlier 90-symbol result as definitive proof that every LKM route is impossible. It is a reason to identify and statically audit the exact module that the manager/patcher would embed.
+
+### Boot-image target is not assumed from Android version alone
+
+Official documentation says to patch the partition containing the generic ramdisk: `init_boot` on devices that use a separate `init_boot`, otherwise `boot`. Android 14 alone is not sufficient evidence to select the partition. The LH7n V782 partition layout and the actual image's ramdisk structure must be confirmed from the matching firmware before any patching plan is considered. No partition write or patch was performed.
+
+### Community evidence: Mahiru is a separate kernel route
+
+The POVA 5 Telegram update feed and 4PDA thread contain Mahiru releases described as KernelSU Next + SusFS builds and list LH7n among tested devices. This is evidence for the custom-kernel route on LH7n, not evidence that the same build or its LKM artifact works on the stock V782 kernel. Example references:
+- https://t.me/s/pova5series?q=%23Kernel
+- https://4pda.to/forum/index.php?showtopic=1081529&st=5820
+
+### Updated assessment
+
+| Route | Current assessment |
+|---|---|
+| Stock V782 + official KernelSU LKM | Valid route in principle; exact module/KMI/export compatibility still unverified |
+| Stock V782 + previously inspected generic KSUN `.ko` | Concerning symbol evidence; not confirmed compatible |
+| Mahiru KSUN + SusFS custom kernel | Community reports list LH7n as tested; does not establish stock V782 compatibility |
+| Chihiro + built-in KSUN | Plausible source-integration research route; not a ready stock replacement |
+
+**Conclusion:** Keep the stock-V782 LKM route open. It may be simpler than replacing the kernel, but the next decisive research item is to identify the exact LKM binary packaged by the intended manager/version and audit its undefined symbols and CRC expectations against the stock V782 kernel's actual exports. The current evidence is insufficient to recommend patching or installing it. Separately, confirm whether the relevant ramdisk is in `boot` or `init_boot`; do not infer this from Android 14.
+
+No image was patched, no module was loaded, and no partition was written.
