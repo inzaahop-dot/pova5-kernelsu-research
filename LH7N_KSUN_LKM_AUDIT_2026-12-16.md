@@ -1,0 +1,106 @@
+# LH7n / KernelSU Next LKM — дополнительный аудит (2026-12-16)
+
+Статус: исследование исходников и публичных артефактов. Совместимый с заводской HiOS V782 модуль не подтверждён. Никаких действий на телефоне не выполнялось.
+
+## 1. Новая подтверждённая зацепка: публичная сборочная база именно LH7n
+
+Публичный device tree MillenniumOSS:
+- https://github.com/MillenniumOSS/android_device_tecno_LH7n/tree/lineage-24.0
+
+В его `BoardConfig.mk` подтверждены:
+- `TARGET_BOARD_PLATFORM := mt6789`;
+- `LOCAL_KERNEL := $(COMMON_GKI_PATH)/chihiro/Image.gz`;
+- модули vendor_dlkm и ramdisk берутся из отдельного репозитория `android_device_tecno_LH7n-kernel`;
+- `TARGET_KERNEL_SOURCE` указывает на common-kernel headers.
+
+Репозиторий с device-specific kernel payloads:
+- https://github.com/MillenniumOSS/android_device_tecno_LH7n-kernel/tree/sixteen-mck
+
+В нём есть каталоги `ramdisk`, `vendor_dlkm`, DTB и DTBO; `vendor_dlkm/modules.load` содержит MT6789/Transsion-модули, включая GPU/FPSGO/thermal/audio-драйверы.
+
+Общий kernel prebuilt:
+- https://github.com/MillenniumOSS/android_device_millennium_common-kernel
+- README прямо указывает, что Chihiro предназначен в том числе для LH7n.
+
+**Ограничение:** это архитектура community-ROM, не исходники заводского ядра V782. Device tree использует Chihiro GKI image, а не stock HiOS kernel.
+
+## 2. Chihiro не совпадает с заводским ядром
+
+Публичный Chihiro source:
+- https://github.com/MillenniumOSS/android_kernel_common_android12-5.10/tree/chihiro-rebase
+
+Ветка `chihiro-rebase` имеет `SUBLEVEL = 257` (Linux 5.10.257), тогда как stock LH7n V782 работает на 5.10.209. Ветка `chihiro-main` имеет 5.10.260.
+
+Chihiro `gki_defconfig` включает:
+- `CONFIG_KPROBES=y`;
+- `CONFIG_MODULES=y`;
+- `CONFIG_MODVERSIONS=y`;
+- `CONFIG_EXT4_FS=y`;
+- `CONFIG_KALLSYMS_ALL=y`;
+- CFI и Clang LTO.
+
+Его build config включает MTK и Transsion KMI symbol lists, `TRIM_NONLISTED_KMI=1` и `KMI_ENFORCED=1`. Это подтверждает, что Chihiro строится как GKI/KMI-ориентированная база, но не доказывает совпадение ABI с stock V782.
+
+## 3. Что на самом деле делает официальный KSUN LKM workflow
+
+Исходники KernelSU Next:
+- https://github.com/KernelSU-Next/KernelSU-Next
+- https://github.com/KernelSU-Next/KernelSU-Next/blob/v3.4.2/.github/workflows/ddk-lkm-ksu.yml
+- https://github.com/KernelSU-Next/KernelSU-Next/blob/dev/kernel/Kconfig
+- https://github.com/KernelSU-Next/KernelSU-Next/blob/dev/kernel/tools/check_symbol.c
+
+Kconfig объявляет `KSU` как `tristate`, с зависимостями `KPROBES && EXT4_FS`; режим сборки модуля — `CONFIG_KSU=m`.
+
+Официальный CI для `android12-5.10`:
+- собирает `kernelsu.ko` в общем DDK-контейнере для KMI;
+- использует `CONFIG_KSU=m CC=clang make`;
+- не собирает модуль против исходников/конфига конкретного TECNO LH7n;
+- не проверяет stock LH7n `Module.symvers` и vendor module CRC.
+
+Скрипт `check_symbol.c` проверяет, что ELF-модуль содержит секцию `__versions` нулевого размера и что имена неопределённых символов находятся в таблице символов переданного `vmlinux`. Он не сравнивает CRC с заводским V782 и не доказывает, что каждый символ разрешён к экспорту именно в stock LH7n. Это полезная предварительная проверка, но не device-specific ABI validation.
+
+## 4. Важное уточнение по vermagic
+
+Нельзя считать, что различие только в первой части vermagic автоматически делает модуль несовместимым.
+
+В Linux 5.10 при `CONFIG_MODVERSIONS` функция `same_magic()` игнорирует часть строки vermagic до первого пробела, если у модуля присутствует секция `__versions`. Затем проверка версии символа использует CRC, если соответствующая запись присутствует. См. исходник:
+- https://android.googlesource.com/kernel/common/+/refs/heads/upstream-linux-5.10.y/kernel/module.c
+
+Следовательно:
+- отличие `5.10.209...` от `5.10.252-dirty` само по себе ещё не доказывает отказ;
+- одинаковый суффикс флагов vermagic также не доказывает совместимость;
+- нужны сведения о секции `__versions`, экспортируемых символах и реальных CRC;
+- пустая секция `__versions` не является проверкой совпадения CRC.
+
+Это уточняет прежнее заключение: несовпадение номера ядра в vermagic — не самостоятельный окончательный вердикт.
+
+## 5. Что остаётся неизвестным для stock V782
+
+Не найдено публичного подтверждения наличия полного набора артефактов именно для заводского LH7n V782:
+- точного исходного дерева, соответствующего stock release `5.10.209-android12-9-00016-g7c6bbcca33e1-ab12029497`;
+- stock `vmlinux` с полной таблицей символов;
+- stock `Module.symvers` / CRC для сборки внешнего модуля;
+- точного resolved .config и ABI symbol list для этой сборки;
+- проверки всех undefined imports KSUN против экспортов stock vmlinux и их CRC.
+
+AOSP/Chihiro/OnePlus источники полезны как ориентиры, но не заменяют эти данные.
+
+## 6. Вердикт
+
+| Уровень | Результат |
+|---|---|
+| Source-level feasibility | Да: базовые KSU prerequisites присутствуют в сообщённом stock config |
+| Существование KSUN LKM для KMI android12-5.10 | Да |
+| Сборка против общего KMI | Да, это делает официальный CI |
+| Сборка против точного stock LH7n V782 ABI | Не подтверждена |
+| Совместимость бинарника с экспортами/CRC stock LH7n | Не подтверждена |
+| Runtime-проверка на LH7n | Не проводилась |
+
+**Итог:** направление LKM технически правдоподобно, но сейчас нет оснований объявлять официальный `android12-5.10` бинарник совместимым с заводским ядром POVA 5. Chihiro — наиболее сильная LH7n-ориентированная публичная база, однако его ядро новее stock на 48 patchlevel и предназначено для community-ROM. Не использовать чужие образы или модули как готовое решение для V782.
+
+## Источники по общим правилам ABI/KMI
+
+- Android stable KMI: https://source.android.com/docs/core/architecture/kernel/stable-kmi
+- Android ABI monitoring: https://source.android.com/docs/core/architecture/kernel/abi-monitor
+- Linux external modules / Module.symvers: https://docs.kernel.org/kbuild/modules.html
+- KernelSU installation/LKM description: https://github.com/tiann/KernelSU/blob/main/website/docs/guide/installation.md
