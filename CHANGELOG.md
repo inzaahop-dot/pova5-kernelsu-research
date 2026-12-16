@@ -62,3 +62,10 @@
 - Identified a documentation/source discrepancy around `CONFIG_KSU_KPROBE_HOOKS` and `CONFIG_KPROBE_EVENTS`: these are listed in current non-GKI documentation but were not found in the inspected `dev` source index/Kconfig.
 - Added a warning to pin a specific KSUN revision and verify its own Kconfig before treating config options as requirements.
 - The setup script was inspected only; it was not executed against Chihiro and no source tree was modified.
+
+## 2026-12-16 — Chihiro build-system insertion-point check
+
+- Fetched Chihiro `drivers/Makefile` and `drivers/Kconfig`; neither currently contains a KSUN entry.
+- Confirmed the inspected KSUN Kconfig sets `CONFIG_KSU` default to `y` when its `KPROBES` and `EXT4_FS` dependencies are met; both are explicitly enabled in Chihiro's fetched defconfig.
+- Recorded this as a predicted Kconfig outcome only; final generated config remains unverified.
+- Source-level conclusion: expected insertion points and prerequisites are present, but exact revision pinning and device/vendor ABI integration remain open.
