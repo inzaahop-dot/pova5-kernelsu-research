@@ -19,3 +19,14 @@
 - Updated LH7N_V782_GKI_MONTHLY_BRANCH_LINEAGE_AUDIT_2026-12-16.md with the ABI delta and artifact retrieval status.
 - Exact V782 generated whitelist, Module.symvers and vendor delta remain unavailable; KSUN LKM compatibility remains unverified.
 - Research only; no modules loaded and no device settings or partitions changed.
+
+
+## 2026-12-16 — Exact Google r4 KMI lists recovered
+
+- Retrieved the exact `android/abi_gki_aarch64_mtk`, `android/abi_gki_aarch64_transsion`, base AArch64 list, and `build.config.gki.aarch64` from the public AOSP mirror at the matched r4 commit.
+- Confirmed r4 build config includes both MTK and Transsion KMI lists and enables strict non-listed KMI trimming/enforcement.
+- Exact r4 MTK list: 2,802 unique names; its blob is byte-identical to the `android12-5.10.209_r00` MTK list.
+- Corrected the prior Transsion count: 84 belongs to r00; the matched r4 snapshot contains 135 names. The later r5/r6 child adds six fsnotify names, reaching 141.
+- Updated `LH7N_V782_GKI_MONTHLY_BRANCH_LINEAGE_AUDIT_2026-12-16.md` with exact blob SHAs, source links, and the count correction.
+- These are exact upstream r4 KMI allowlists, not the device-generated `abi_symbollist.raw` or a complete V782 export/CRC map. KSUN LKM compatibility remains unverified.
+- Research only; no modules loaded and no device settings or partitions changed.
