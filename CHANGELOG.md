@@ -148,3 +148,13 @@
 - Both versions leave unmatched names undefined for the kernel's normal exported-symbol resolver and retain a separate vermagic retry path.
 - Updated LH7N_KSUN_KALLSYMS_ZERO_ADDRESS_AUDIT_2026-12-16.md. This remains a source-level finding; whether kptr_restrict can be changed by the loader on stock LH7n V782 is unknown and was not tested.
 - No module was loaded, no security settings were changed, and no boot image or partition was modified.
+
+
+## 2026-12-16 — KSUN LKM alternative resolver and fallback audit
+
+- Read the official v3.4.2 userspace/ksuinit/src/lib.rs loader path end-to-end.
+- Found one address-discovery path for the LKM: /proc/kallsyms; no second resolver (kprobe, kallsyms_lookup_name, or symbol_get) in that userspace loader implementation.
+- Clarified that unmatched names remain undefined and may be handled by the kernel's ordinary exported-symbol resolver, while matched names are rebound as SHN_ABS absolute addresses.
+- Recorded why name presence is not ABI proof with CONFIG_MODVERSIONS=y: normal unresolved imports can undergo export/CRC checks, whereas userspace-prebound absolute symbols do not follow that same undefined-import path.
+- Confirmed the inspected v3.4.2 and CI LKM artifacts have empty __versions sections, so they provide no usable per-import CRC list for exact V782 comparison.
+- No module was loaded and no security settings or device partitions were changed.
