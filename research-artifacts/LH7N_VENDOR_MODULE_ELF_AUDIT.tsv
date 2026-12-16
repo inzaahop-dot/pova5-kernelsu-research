@@ -24,4 +24,14 @@ c2k_usb_f_via_pcv.ko	075fc3f2e7833acb3ba9a3af6653cec00489f8c7	5.10.209-android12
 c2k_usb.ko	eb0aca7f4a11d336dcea6386f26f293912ef4bdc	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	63	ccci_md_all
 cam_qos.ko	0741e133c093950e2d132c072fa0970ea557e5bf	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	26	mtk-icc-core
 camera_dip_isp6s.ko	757180ecf90d0c614d2768fe377dd0aab21c8ab6	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	105	cmdq_helper_inf,mtk-smi,mtk-cmdq-drv-ext
-camera_eeprom.ko	6988f5df9f8b0f9bab1fa4788d1839d00d7aefca	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	45	
+camera_eeprom.ko	6988f5df9f8b0f9bab1fa4788d1839d00d7aefca	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	45
+camera_fdvt_isp51.ko	966d100eba19c1be6156acd918deab806fdfbab0	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	112	cmdq-sec-drv,mtk-cmdq-drv-ext,mtk-smi,mtk_sec_heap,system_heap
+camera_isp.ko	2a421dcd0edfe28e0eef81c8a009c565acfc728f	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	97	archcounter_timesync,mtk-smi-dbg,cam_qos
+camera_mem.ko	0530f784a2e28e2f1016bf3fe73898bf7956f94d	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	61	mtk-smi,mtk_sec_heap
+camera_rsc_isp60.ko	d551172690b32cc0903b7288bc4c6191ecc38845	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	101	mtk-cmdq-drv-ext,mtk-smi,irq-dbg
+ccci_auxadc.ko	ab3b238ccc8653a729c0f56bc18745e4c26e8bb2	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	10	ccci_util_lib
+ccci_ccif.ko	fe0ff80963244e814ade9e751f533889082ea8e1	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	78	ccci_md_all,ccci_util_lib,irq-dbg
+ccci_dpmaif.ko	a2435fa63dd409d30ef204f9aca2aee46118bd48	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	146	ccmni,mtk-dvfsrc,ccci_md_all,ccci_ccif,irq-dbg,mrdump,ccci_util_lib,aee_aed
+ccci_fsm_scp.ko	5d1c12527c2c62057037a2a4a4d8a76417eb0e6c	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	41	scp,ccci_md_all,mtk_tinysys_ipi,ccci_util_lib
+ccci_md_all.ko	950cde0bf0de22ff2598fc4f794c685444eda032	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	200	mtk_pbm,emi,transsion_tranlog,emi-mpu,ccci_util_lib,mediatek-drm,ccci_auxadc,ccmni,irq-dbg,mtk_mdpm,mrdump,aee_aed
+ccci_md_clk.ko	9aecbf5f7822db94516d25a773814313028f7e2d	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	8	ccci_util_lib
