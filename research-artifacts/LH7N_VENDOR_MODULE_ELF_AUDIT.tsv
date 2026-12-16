@@ -44,4 +44,14 @@ clk-disable-unused.ko	ca1221907efb8c822c8dffb84837d3258fdf77c2	5.10.209-android1
 cmdq-sec-drv.ko	dabb6dbce4d2b94af8a6eb04d8364ef493b4f85a	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	106	mtk-cmdq-drv-ext,mmprofile,aee_aed,gz_tz_system
 cmdq-test.ko	3c8e5e94faa2df99589f8c6fcea15bc7781bec90	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	120	mtk-cmdq-drv-ext,cmdq-sec-drv
 connadp.ko	86ef61b1e4a2ff82cbce8f15964fdcaf4b525bf0	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	29	
-connfem.ko	c0dae543b8b1b9f7b6d14c08afab6414c829fa4b	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	55	
+connfem.ko	c0dae543b8b1b9f7b6d14c08afab6414c829fa4b	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	55
+cpudvfs.ko	9a382a17b73a523fc8b95179dba4c5e447c8c44a	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	44	
+cpufreq_sugov_ext.ko	3cc772bb4425a33567fe3244cccd175d25293d95	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	107	thermal_interface
+cpuqos_v3.ko	fef03d06acb1f7d22d633a6efa2a59a58235d54b	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	64	mtk_slbc
+defrag_gc_ko.ko	3157697dee700d7242c5744af81d1084d0f085a7	4.19.191+ SMP preempt mod_unload modversions aarch64	40	
+dev_gc.ko	2f14f48759bff910f04a37d32a0ce84e10e6bf26	4.19.191+ SMP preempt mod_unload modversions aarch64	36	
+devmpu.ko	33614b18a251b77bf4133dc659d4df0c025a0980	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	16	aee_aed,log_store
+fair.ko	b88c9e4e853defd624d63a2f8bbcc4f34d7eab26	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	34	
+fhctl.ko	d998d12caa1a32304da039906b82acb2d1f04cb6	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	56	gpueb,mtk_tinysys_ipi,mcupm,aee_aed,clk-common
+flashlight.ko	e68bc29af87dd6502a4b2029a889d49404bc6528	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	53	mtk_pbm
+flashlights-aw36515.ko	12eda57fdf34d85887d0a5f67f622d775c82fd44	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	36	flashlight
