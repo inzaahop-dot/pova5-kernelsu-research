@@ -7,11 +7,11 @@
 - Stock kernel release: 5.10.209-android12-9-00016-g7c6bbcca33e1-ab12029497
 - Stock kernel build banner: #1 SMP PREEMPT Fri Jun 28 13:58:53 UTC 2024
 
-## 1. New exact build-config clue from the user's own V782 file
+## 1. Exact build-config clue from the user's V782 file
 
-Re-fetched /lh7n/stock_kernel_config.txt from the user's Dropbox and confirmed these exact entries:
+Re-fetched /lh7n/stock_kernel_config.txt from the user's Dropbox and confirmed:
 
-- CONFIG_CC_VERSION_TEXT = Android clang 12.0.5, based on r416183b
+- CONFIG_CC_VERSION_TEXT = Android Clang 12.0.5, based on r416183b
 - CONFIG_KPROBES=y
 - CONFIG_LTO_CLANG_FULL=y
 - CONFIG_CFI_CLANG=y
@@ -21,47 +21,65 @@ Re-fetched /lh7n/stock_kernel_config.txt from the user's Dropbox and confirmed t
 - CONFIG_UNUSED_KSYMS_WHITELIST points to:
   /mnt/disks/build-disk/src/android/common-android12-5.10-2024-05/out/android12-5.10/common/abi_symbollist.raw
 
-This is stronger provenance evidence than the kernel release string alone: the installed V782 kernel config preserves the build output path of a Google Android common 5.10 monthly branch snapshot, specifically the May 2024 branch naming.
+This identifies the May 2024 Android common 5.10 build tree naming and confirms that the build used a generated ABI symbol whitelist. The path is provenance metadata, not by itself a complete source or ABI identity.
 
-Important limitation: a build path is provenance metadata, not a cryptographic source identity. It does not reveal the exact source commit, local patch series, final allowlist contents, Module.symvers, or vmlinux.
+## 2. Exact Google release-tag match
 
-## 2. Independent cross-device corroboration
+Google's official Gitiles page for tag android12-5.10-2024-05_r4 reports:
 
-The same compiler identity and same CONFIG_UNUSED_KSYMS_WHITELIST path were found in public stock kernel configs for:
-- TECNO LI9 (public boot config dump)
-- Infinix NOTE 30 (public proc/.config dump)
-- DuoQin Qin F25 (public stock-device.config)
+- Tag object: 228c5eaa646a74d55b750bf5df5516cf65db687a
+- Tagged commit: 7c6bbcca33e1734642601acf07a14140116fa956
+- Commit tree: 7aaacd65eb090f0ed563f7cb9a8fa92403c3c916
+- Release label: android12-5.10 May 2024 release 4
+- CI artifact build: 12029497, target kernel_aarch64
 
-These are other devices/builds. They corroborate a shared build environment and monthly source branch, but do not establish that their final exported symbol sets or CRCs match the LH7n V782 RU kernel.
+The user's stock kernel release contains the abbreviated commit identity g7c6bbcca33e1 and build suffix ab12029497. Both correspond to the commit and CI build named by Google's r4 tag page.
 
-The DuoQin Qin F25 project reports the same full stock release string and documents a clean AOSP android12-5.10.209_r00 rebuild. Its README says it compared 11,860 common exported-symbol CRCs against its own stock vmlinux with zero mismatches, and found the stock config's source path pointed to common-android12-5.10-2024-05 rather than the public android12-5.10.209_r00 tag. This is a useful independent investigation, but its hardware is MT8786 and its measured CRC result is for that device only. It is not a measurement of TECNO LH7n V782.
+There is also a timestamp match: the Google commit's committer timestamp is Fri Jun 28 14:58:53 +0100, equivalent to 13:58:53 UTC, matching the user's kernel banner:
+#1 SMP PREEMPT Fri Jun 28 13:58:53 UTC 2024.
 
-## 3. What the May 2024 path means for this audit
+This is strong evidence that the V782 kernel's recorded base identity is the Google android12-5.10-2024-05_r4 source commit and CI build 12029497. It is substantially stronger than matching only the 5.10.209 release number or branch-name path.
 
-The config path explicitly points to the generated raw ABI symbol allowlist:
-- TRIM_UNUSED_KSYMS is enabled.
-- The kernel build used a generated abi_symbollist.raw file as the whitelist input.
-- The exact contents of that V782 build-time file are not embedded in the path and have not yet been recovered.
+Important boundary: this does not prove that the installed TECNO kernel is byte-for-byte the unmodified Google CI artifact. The vendor may have applied downstream patches, changed the configuration, or rebuilt using the same commit/build identity. The exact build inputs and output binary have not been compared.
 
-This matters because the KSUN LKM imports must be compared against the actual exported/allowed symbol set and CRCs. A generic AOSP MTK KMI list or another OEM's config is only a reference.
+Official references:
+- https://android.googlesource.com/kernel/common/+/refs/tags/android12-5.10-2024-05_r4
+- https://ci.android.com/builds/submitted/12029497/kernel_aarch64/latest
 
-## 4. Search for the actual whitelist and source snapshot
+## 3. What the May 2024 build path and GKI configuration mean
 
-A GitHub code search for abi_symbollist.raw and the May 2024 branch path returned multiple stock config dumps but did not expose the generated raw whitelist itself.
+The stock config enables TRIM_UNUSED_KSYMS and points it at generated abi_symbollist.raw. Consequently, the final symbol availability depends on the actual whitelist supplied to the build, not only on the source tree's potential exports.
 
-The monthly branch name is referenced by public build workflows and kernel documentation. A related AOSP tag android12-5.10-2024-05_r1 appears in a public kernel repository, but that is not proof it is byte-identical to the exact monthly branch snapshot used to build this V782 image.
+The Android common GKI build configuration declares a base AArch64 KMI list and additional platform/vendor lists, including MTK and Transsion in the relevant May 2024 branch lineage. This explains why generic AOSP-only symbol counts are not enough to establish the LH7n export set.
+
+Google's later May 2024 r6 tag records a subsequent Transsion ABI update adding six fsnotify functions to the ABI definition and Transsion symbol list. That is a later release than r4; it must not be silently treated as part of the r4 baseline.
 
 Still missing:
-- exact source commit used by TECNO for V782
-- any TECNO-local patch series on top of the common monthly branch
-- the V782 generated abi_symbollist.raw
+- the exact V782 generated abi_symbollist.raw
 - V782 Module.symvers / vmlinux / System.map
-- a complete provider/export and CRC map for the exact stock kernel
+- the exact vendor-local patch/config delta, if any, relative to the r4 source commit
+- the complete provider/export and CRC map for the installed V782 kernel
 
-## 5. Compatibility conclusion
+## 4. Cross-device corroboration
 
-This is a meaningful advance in identifying the stock build lineage: the user's V782 config directly names Google's common-android12-5.10-2024-05 output tree and the expected May 2024 ABI allowlist generation.
+The same compiler identity and May 2024 CONFIG_UNUSED_KSYMS_WHITELIST path were found in public stock configs for TECNO LI9, Infinix NOTE 30 and DuoQin Qin F25.
 
-It does not prove that the kernel is an unmodified AOSP tag build, nor does it provide the actual exported symbols or CRCs. The other-device CRC comparison cannot be transferred to LH7n.
+These other devices corroborate reuse of the same build environment and branch naming, but do not establish identical device ABI or CRCs.
 
-**Decision:** KSUN LKM compatibility with stock HiOS V782 RU remains unverified. Do not treat the shared branch path, compiler, kernel release string, or another OEM's zero-CRC-difference report as a compatibility certificate. Research only; no modules loaded, no security settings changed, and no boot image or partition modified.
+The DuoQin Qin F25 project reports 11,860 matching exported-symbol CRCs against its own stock vmlinux after rebuilding its own kernel. Its hardware is MT8786. That result belongs only to the DuoQin device and cannot be transferred to TECNO LH7n.
+
+## 5. KSUN LKM implications
+
+The exact r4 lineage narrows the source baseline for future ABI analysis. It does not by itself certify a generic KSUN LKM.
+
+The official KSUN v3.4.2 and examined CI LKM artifacts have an empty __versions table, while the stock V782 kernel enables MODVERSIONS. The loader's kallsyms path also encounters zero-valued addresses on this device. These are separate unresolved compatibility concerns.
+
+A name appearing in an AOSP KMI list, a vendor module CRC sample, or /proc/kallsyms is not equivalent to proving that the exact stock kernel exports that symbol with the required CRC and semantics.
+
+## 6. Compatibility conclusion
+
+**Decision: KSUN LKM compatibility with stock HiOS V782 RU remains unverified.**
+
+The kernel release commit, CI build number, build banner timestamp, and May 2024 output-path clue now converge on Google android12-5.10-2024-05_r4 / build 12029497. This is a strong source-lineage match, not a complete binary/ABI match.
+
+Research only: no modules loaded, no security settings changed, and no boot image or partition modified.
