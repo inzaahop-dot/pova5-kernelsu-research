@@ -199,3 +199,5 @@ vdec-fmt.ko	73376c5374a8ee33f959b986cb963d8a417b74ca	5.10.209-android12-9-03722-
 widevine_driver.ko	0b0888a19d4d6d3d88cc091ae7825b5cc5837abf	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	28	mtk_sec_heap
 wmt_chrdev_wifi.ko	8f3904c36c49a2950ca0d92e758b121656df58a6	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	52	wmt_drv
 wmt_drv.ko	9cdf3bc4d39b1d6c1629cf16e8102ddd7b03eb74	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	257	btif_drv,aee_aed,mtk_disp_notify,connadp,emi-mpu,device-apc-common,ccci_md_all
+zram.ko	13ac2052fde7e2ab5c5b4dd08c67eb6f1ddaeccf	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	181	zsmalloc,transsion_tranlog,tran_rhi
+zsmalloc.ko	7566978feebfcaa55059bf5c7be4d3bccf79bebb	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	60	
