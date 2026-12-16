@@ -225,3 +225,31 @@ Source references:
 - https://github.com/Ylarod/ddk/blob/8f7ccf83755992689a9da696f84c9c26710dec59/build/build-ddk.py
 - https://github.com/longuirom/ddk-prebuilts/blob/main/src/src.android12-5.10.tar.zst
 - https://github.com/longuirom/ddk-prebuilts/blob/main/kdir-min/kdir.android12-5.10.tar.zst
+
+
+## 12. Independent MT6789 / Android 12-5.10 KMI cross-reference (itel RS4)
+
+An independent public kernel project for itel RS4 (S666LN, MediaTek MT6789 / Helio G99) was reviewed as a cross-device reference, not as a substitute for LH7n evidence.
+
+Its stock 5.10 branch documents:
+
+- Google ACK base: `android12-5.10-lts`.
+- Stock vendor module set: 198 `vendor_dlkm` modules.
+- Stock module vermagic prefix: `5.10.237-android12-9-gf280f42a626b`.
+- Required `module_layout` CRC: `0x7c24b32d`.
+- The maintainer states the 198-module set is gated against each build's generated `vmlinux.symvers`; the project README reports all 198 matching for its tested builds.
+
+This `module_layout` CRC is the same value independently observed in the LH7n vendor-module CRC sample already recorded in this repository. It is useful corroboration that these MT6789 devices share a common Android 12 / 5.10 KMI baseline at least for `module_layout`.
+
+The RS4 source pin is `694b971462ebbf56801d9254362df6552e09c68f` on `android12-5.10-lts` (5.10.272), while the LH7n stock kernel is 5.10.209 and matches Google's May 2024 r4 commit. The devices and stock kernel revisions are not identical. A matching `module_layout` CRC does not establish that every imported symbol, export/provider, CFI type, or CRC matches between the two devices.
+
+The RS4 repository's `lib/kmi_check.py` is a useful methodological reference: it compares every vendor module's `__versions` entries against a built `vmlinux.symvers`, separately checks module-to-module providers, and optionally asserts the vendor-module vermagic provenance and a boot-tested unresolved-export baseline. It also explicitly warns that a CRC gate cannot detect a stale vendor-module reference set unless provenance is checked.
+
+The RS4 repository does not publish its generated `vmlinux.symvers` in the tracked source tree or release assets reviewed here. Therefore it provides a cross-device ABI clue and a validation methodology, but no direct missing V782 symbol table.
+
+Sources:
+- https://github.com/riza220201/itel-rs4-kernel/tree/5.10
+- https://github.com/riza220201/itel-rs4-kernel/blob/5.10/device.conf
+- https://github.com/riza220201/itel-rs4-kernel/blob/5.10/sources.lock
+- https://github.com/riza220201/itel-rs4-kernel/blob/5.10/lib/kmi_check.py
+- https://github.com/riza220201/itel-rs4-kernel/releases
