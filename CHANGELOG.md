@@ -81,3 +81,11 @@
 - `module_layout` matches exactly at CRC `0x7c24b32d`.
 - The baseline is an older 2021 GKI build, not LH7n V782's 2024 build 12029497. This corroborates common GKI ABI lineage but does not validate all V782 exports or KSUN imports.
 - Added exact provenance, blob identity, counts, and limitations to the GKI lineage audit. No device changes or module loading.
+
+
+## 2026-12-16 — LH7n vendor symbols cross-referenced with r4 KMI
+
+- Of 1,288 LH7n vendor-observed symbols absent from the older generic 5.10.43 GKI symvers, 9 are present in the exact May 2024 r4 KMI lists: 8 MTK and 1 Transsion.
+- Recorded the nine symbol names and clarified that the older generic symvers is not a completeness baseline for the V782 device.
+- The other 1,279 absent names remain unresolved and may be vendor-specific or module-provided interfaces.
+- Added the cross-reference to the GKI lineage audit. No device changes or module loading.
