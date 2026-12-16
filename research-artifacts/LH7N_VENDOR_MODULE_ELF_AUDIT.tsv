@@ -165,3 +165,13 @@ rps_perf.ko	8998dfe5e7d3e26790b45eb92fae0f253760b10a	5.10.209-android12-9-03722-
 scheduler.ko	a3b7130b9db40b3155506039a8ba775efc9dd572	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	141	thermal_interface,cpufreq_sugov_ext
 scp.ko	e36b658903802ee33490001c456f185fd8ffd144	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	143	clk-common,mtk_tinysys_ipi,mtk-mbox,aee_aed,mtk-afe-external,emi-mpu
 sensorhub.ko	29f4c1b63f86439e7344318a6aaaf451ab8a56b4	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	92	scp,hf_manager,mtk_tinysys_ipi
+shrink_slabd.ko	0475d759decd1daf853f8396589bd87ee89acdc7	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	32	transsion_tranlog
+snd-soc-audiodsp-common.ko	1759d781e77c7264a7822f580bab05b2561f88d0	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	75	adsp,audio_ipi,aee_aed
+snd-soc-fs1599.ko	9f08ca7c9d29e9bd86cfae4876c57a2349b0c657	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	57	
+snd-soc-mt6366.ko	15cf90ddce1679016bfaaa8885b3996925256cf5	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	60	mt6358-accdet
+snd-soc-mt6789-afe.ko	9d62db6cd300c5111bd1cc301b257cd95af71328	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	119	snd-soc-mtk-common,mtk-scp-audio,snd-soc-mtk-scp-ultra,aee_aed
+snd-soc-mtk-common.ko	9918d2e8fd01e64c1da304a6ef031253d8df16eb	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	80	ccci_util_lib,ccci_md_all,adsp,audio_ipi,mtk-afe-external,aee_aed,mtk-scp-audio,snd-soc-audiodsp-common
+snd-soc-mtk-scp-ultra.ko	821e0d4eeafde4ee9cc66c1e71e7d6ad2cbfae38	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	50	scp,mtk_tinysys_ipi,mtk-afe-external,mtk-scp-ultra
+snd-soc-rt5512.ko	c760898b9cffbd7fd5e0aa517a8dec436a962237	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	78	richtek_spm_cls,mtk-sp-spk-amp
+snd-soc-tfa98xx.ko	9e425e7d5b1a95c3ea1d340a25048fdf8bcbe01c	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	103	mtk-sp-spk-amp
+soc_temp_lvts.ko	08b3453a11e2569706eba47198ef899d8cdcb6ab	5.10.209-android12-9-03722-g174995868616-dirty SMP preempt mod_unload modversions aarch64	41	
