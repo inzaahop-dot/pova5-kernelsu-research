@@ -309,3 +309,83 @@ Upstream source references:
 - https://github.com/KernelSU-Next/KernelSU-Next/blob/27f6c02a92446178d48e685abb76899e4be0562d/userspace/ksuinit/src/lib.rs
 - https://github.com/KernelSU-Next/KernelSU-Next/blob/27f6c02a92446178d48e685abb76899e4be0562d/kernel/preinit/runner/runner.c
 - https://github.com/KernelSU-Next/KernelSU-Next/blob/27f6c02a92446178d48e685abb76899e4be0562d/userspace/ksud/src/debug.rs
+
+
+## 2026-12-17 — Exact LH7n vendor-module set cross-checked against Millennium assets
+
+This is a stronger device-specific result than matching filenames alone.
+
+### Device-tree wiring
+
+The MillenniumOSS/android_device_tecno_LH7n device tree was inspected on branches lineage-23.2, lineage-24.0, axion-16.2 and pixelos-16.2. The relevant kernel wiring is consistent:
+
+- LOCAL_KERNEL points to device/millennium/common-kernel/chihiro/Image.gz.
+- Boot header version is 4 and BOARD_USES_GENERIC_KERNEL_IMAGE is true.
+- DTBO is separate and DTB is included in boot; DTB/DTBO assets come from the separate LH7n kernel-assets repository.
+- Ramdisk modules come from its ramdisk directory; vendor modules come from vendor_dlkm.
+- TARGET_KERNEL_SOURCE points to the common kernel-headers tree; platform is mt6789.
+
+The common-kernel README on branch seventeen explicitly identifies Chihiro as built from android_kernel_common_android12-5.10/chihiro-rebase and intended for devices including LH7n. This is evidence of a real community-ROM build path for LH7n, not evidence that the same image is a drop-in replacement for stock HiOS.
+
+### Exact vendor_dlkm load-list match
+
+Compared the stock /lh7n/v782report.txt modules.load section with MillenniumOSS/android_device_tecno_LH7n-kernel, branch sixteen-mck, file vendor_dlkm/modules.load (Git blob 4a744e893634ee13561050d20743afc27b43dc4d).
+
+Result: 177 of 177 module names match, in the same order; zero additions and zero omissions.
+
+This strongly indicates that the device-specific vendor_dlkm asset set was assembled around the same LH7n stock module inventory. It does not prove that every binary is byte-identical or that every module import CRC matches Chihiro.
+
+### Binary-level spot checks
+
+Four actual ELF modules were fetched from the MillenniumOSS sixteen-mck branch and inspected without loading them:
+
+| Module | File size | Git blob SHA | vermagic release | __versions |
+|---|---:|---|---|---|
+| board_temp.ko | 23,904 bytes | 74b26a8d71549c2d86535623df06d902651f6363 | 5.10.209-android12-9-03722-g174995868616-dirty | Present |
+| mali_kbase_mt6789.ko | 1,671,480 bytes | 55e83df1cbf9da5a7a0385e89d50553e4504f2da | same | Present |
+| fpsgo.ko | 65,984 bytes | f3f155bb337020e595c98ae1b0a612d431f14ba7 | same | Present |
+| cpufreq_sugov_ext.ko | 99,304 bytes | 3cc772bb4425a33567fe3244cccd175d25293d95 | same | Present |
+
+The four sizes exactly match the corresponding entries in the user's stock V782 v782report.txt. Each inspected module contains a __versions section. Each has module_layout CRC 0x7c24b32d, matching the previously recorded stock LH7n module-layout CRC.
+
+This is strong evidence that the Millennium device-specific repository carries the same stock-generation vendor-module set. It still does not replace a full per-symbol CRC comparison against Chihiro's actual kernel exports.
+
+### Important kernel-loader detail: 5.10.209 versus 5.10.257
+
+The Chihiro chihiro-rebase source's own kernel/module.c was inspected (blob 8b4c0cbccfa80e7c838b95b9cb0285536e470cff). When a module has version CRCs, its same_magic() implementation skips the first space-delimited kernel-release token and compares the remaining vermagic flags. It then validates module_layout and each imported symbol's CRC.
+
+Therefore, the 5.10.209 versus 5.10.257 release-prefix difference is not automatically fatal for a module that contains __versions. The actual CRCs and remaining vermagic flags still have to match.
+
+The four sample modules have the expected SMP preempt mod_unload modversions aarch64 suffix and contain __versions. Their matching module_layout CRC is encouraging, but a matching module_layout CRC alone does not prove that every imported symbol CRC matches the Chihiro kernel.
+
+AOSP's GKI documentation defines KMI stability within the same LTS/Android KMI generation and requires vendor modules and the GKI kernel to work together:
+- https://source.android.com/docs/core/architecture/kernel/stable-kmi
+- https://source.android.com/docs/core/architecture/kernel/gki-versioning
+
+### Chihiro source and pinned KSUN integration readiness
+
+The source branch selected by the Chihiro README is chihiro-rebase:
+- Makefile blob b1c7ceef3edc11bcbe846c424922a669428e27ef reports Linux 5.10.257.
+- gki_defconfig blob a7c370a2c85a374098c8f2803302ed60c90e6018 enables KPROBES, MODULES, MODULE_UNLOAD, MODVERSIONS, EXT4_FS, Full LTO and CFI.
+- drivers/Makefile blob 5762280377186c47739ed9da226022b061658895 has no existing KSUN entry.
+- drivers/Kconfig blob dcecc9f6e33f78de53cf18655624b27d2abe76c4 has no existing KSUN source entry.
+
+Pinned KernelSU-Next revision 27f6c02a92446178d48e685abb76899e4be0562d was rechecked:
+- Its kernel/Kconfig blob 88e228117f102e86708efbab11629f552671557c declares CONFIG_KSU with depends on KPROBES && EXT4_FS and default y.
+- Its kernel/setup.sh blob 292e2c022e5cbe7515811fc9b9007918c6ef1c95 uses the expected symlink plus Makefile/Kconfig integration.
+
+Therefore the existing pinned source-integration script and minimal config fragment are structurally suitable to test against a clean Chihiro source checkout. They have not yet been run against a full Chihiro worktree, and no Chihiro build has been produced.
+
+### Hard gates still open
+
+1. Obtain Chihiro's actual generated Module.symvers or equivalent ABI/CRC artifact for the exact prebuilt kernel revision used by the LH7n ROM tree.
+2. Compare every imported symbol CRC for the full stock vendor-module set, not just module_layout.
+3. Confirm the exact Chihiro prebuilt Image.gz commit/revision paired with the sixteen-mck DTB/DTBO and module assets.
+4. Integrate the pinned KSUN source into a disposable Chihiro source worktree and verify the resolved final .config.
+5. Only after reproducible build and static ABI checks, consider a separate, carefully reviewed device-validation plan. This report does not authorize flashing or replacing the current HiOS kernel.
+
+### Updated assessment
+
+Chihiro is now the strongest device-specific custom-kernel research path: its official device tree selects it for LH7n, its vendor_dlkm load list exactly matches the stock V782 list, and sampled vendor modules retain the stock 5.10.209 vermagic and module_layout CRC. The kernel loader's own MODVERSIONS logic explains how a newer 5.10 sublevel can still be compatible when all required CRCs match.
+
+The remaining unknown is decisive: the complete stock vendor-module CRC set has not yet been compared with the exact Chihiro kernel's exports. Project status remains research-only. No module was loaded, no kernel was built, and no device partition was changed during this audit.
