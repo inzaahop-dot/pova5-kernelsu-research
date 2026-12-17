@@ -21,6 +21,7 @@
 - [SOURCE_AUDIT.md](SOURCE_AUDIT.md) — проверка исходников MillenniumOSS, Mahiru и других кандидатов.
 - [CHIHIRO_KSUN_AUDIT.md](CHIHIRO_KSUN_AUDIT.md) — отдельный аудит Chihiro, ABI и встроенной интеграции KernelSU Next.
 - [GKI_5.10.209_KSUN_REFERENCE.md](GKI_5.10.209_KSUN_REFERENCE.md) — найденный build reference Android GKI 5.10.209 с KernelSU Next.
+- [KSUN_INTEGRATION_R1.md](KSUN_INTEGRATION_R1.md) — pinned source-integration scaffold, ограничения и проверки.
 - [CHANGELOG.md](CHANGELOG.md) — журнал исследования.
 
 ## Самая перспективная новая зацепка
