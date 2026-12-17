@@ -36,6 +36,8 @@ This is materially better than relying on a generic Android 12 / 5.10 defconfig.
 
 `v782report.txt` and `LH7N_ROOT_READONLY_MODULE_AUDIT.txt` record the MTK/Transsion vendor module set, including Mali MT6789, FPSGO, cpufreq_sugov_ext and other platform components. The device audit records boot_a/boot_b, vendor_boot_a/vendor_boot_b and dtbo_a/dtbo_b partition nodes. These are device integration requirements, not source files.
 
+The newer `MAHIRU_DEVICE_AUDIT_20261217_221654.txt` confirms the active slot is `_a`, and lists both `/dev/block/by-name/boot_a` and `vendor_boot_a`. It does not list a separate `init_boot` partition. Thus any future offline patch workflow must be based on the actual boot/vendor_boot layout and ramdisk placement, not assume Android 14 implies init_boot.
+
 ## KSUN LKM audit: important correction
 
 `v782ru_ksun_audit_report.json` is a static analysis of the official KSUN v3.4.2 module with SHA-256:
@@ -50,6 +52,8 @@ The report records:
 - the module imports the VFS namespace also present in the V782 kernel.
 
 This corrects the overly pessimistic earlier summary that treated the import list as unresolved. The static symbol-name/address coverage is encouraging, but it does not prove runtime compatibility. The five unmatched CFI type IDs remain unresolved, and the report does not prove that the loader's symbol rebinding plus the module's CFI behavior is safe on this exact full-LTO/CFI kernel. No load test should be inferred from this report.
+
+The detailed `KSUN_CFI_DEEP_AUDIT.txt` confirms the candidate module has a `__cfi_check` section and records the five unmatched items as wrappers/helpers including `ksu_wrapper_sendpage`, `ksu_wrapper_remap_file_range`, `ksu_prune_allowlist`, `ksu_get_feature`, `ksu_set_feature`, and `ksu_feature_apply_forced`. The report's own symbol listing shows these functions/jump-table entries inside the module; this does not establish that the matching kernel-side type IDs exist. The candidate module's `vermagic` remains `5.10.252-dirty`, and its `__versions` section is empty in the recorded ELF section listing. Treat it as an interesting static candidate, not an approved LKM for this phone.
 
 ## Candidate kernel findings
 
@@ -69,7 +73,9 @@ Therefore it is a useful reference for the existence of a 5.10.209 KSUN-enabled 
 
 ### Mahiru v26.0.2 Snowdrop KWS
 
-The Mahiru reports identify a 5.10.250 kernel and compare its config to stock V782. They record a change from stock Full LTO to Thin LTO and do not establish matching vendor module CRCs or a complete V782 source/build provenance. Mahiru is a separate community kernel lineage, not the stock V782 source base.
+The Mahiru reports identify a 5.10.250 kernel and compare its config to stock V782. The final audit reports 5,360 stock options, 5,416 Mahiru options, 5,355 common options, and 19 differing values among common options. It records a change from stock Full LTO to Thin LTO, as well as other config changes such as TCP congestion defaults. It does not establish matching vendor module CRCs or a complete V782 source/build provenance.
+
+The deeper ABI audit confirms the image banner is `5.10.250-Mahiru-v26.0.2-Snowdrop-KWS-MillenniumTeam+`. It also records that stock `Module.symvers` and stock `System.map/vmlinux` were unavailable to that audit, and the module inventory / undefined-symbol extraction outputs were empty. Its AnyKernel script targets `BLOCK=boot` and calls `flash_boot`. Mahiru is a separate community kernel lineage, not the stock V782 source base, and the audit did not establish its ABI against the V782 vendor modules.
 
 ## What is actually available vs missing
 
@@ -92,6 +98,8 @@ The Mahiru reports identify a 5.10.250 kernel and compare its config to stock V7
 
 The Dropbox folder is not random clutter: it contains valuable, detailed stock V782 evidence that was not incorporated into the first PR scaffold. The most useful additions are the actual stock config/toolchain, module inventory, kernel headers archive, and a more complete KSUN CFI/import audit.
 
-However, these artifacts are diagnostic/build-interface evidence, not the full kernel source. The next valid step is to verify and unpack the archived headers, then locate the exact V782 source manifest/vendor patch tree. The generic rama982 image and newer Mahiru tree must not be relabelled as stock V782.
+The new reports narrow the next step further: the generic KSUN LKM has encouraging symbol-name coverage, but unresolved CFI type IDs, a different vermagic build string, and an empty recorded `__versions` section prevent treating it as compatible. Mahiru and rama982 are not validated replacements for V782. The actual boot layout also points to `boot` plus `vendor_boot`, not an assumed `init_boot`.
+
+The next valid engineering step is to verify and unpack the archived headers, then locate the exact V782 source manifest/vendor patch tree and matching build metadata. The generic rama982 image and newer Mahiru tree must not be relabelled as stock V782.
 
 No module was loaded, no kernel was built, and no device partition was changed during this reconciliation.
