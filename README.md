@@ -25,11 +25,21 @@
 - [DROPBOX_LH7N_EVIDENCE_RECONCILIATION.md](DROPBOX_LH7N_EVIDENCE_RECONCILIATION.md) — разбор существующих файлов из Dropbox `/lh7n`.
 - [CHANGELOG.md](CHANGELOG.md) — журнал исследования.
 
-## Самая перспективная новая зацепка
+## Два направления исследования
 
-Найден [Enginex0/Super-Builders](https://github.com/Enginex0/Super-Builders): его workflow собирает KernelSU Next для Android 12 / Linux 5.10.209. В его `device-profiles.json` профиль Xiaomi Redmi 14C содержит тот же stock kernel release suffix, timestamp и Clang 12.0.5, что и зафиксированные на LH7n. Это указывает на общий GKI build lineage и даёт полезную базу для дальнейшего сравнения.
+### 1. Chihiro — наиболее сильная LH7n custom-kernel зацепка
 
-**Это не означает, что образ Redmi 14C подходит TECNO.** Workflow собирает generic GKI и не доказывает совместимость с MT6789 vendor modules, DTB/DTBO и boot/vendor_boot текущей HiOS V782. Подробности и ограничения — в [отдельном аудите](GKI_5.10.209_KSUN_REFERENCE.md).
+Device tree MillenniumOSS для LH7n выбирает `chihiro/Image.gz`. Дополнительная сверка дала точное совпадение списка `vendor_dlkm/modules.load`: **177/177 имён в том же порядке**, что и в стоковом V782 отчёте. Четыре проверенных vendor-модуля имеют стоковый vermagic 5.10.209, секцию `__versions` и совпадающий с ранее зафиксированным стоковым CRC `module_layout=0x7c24b32d`.
+
+Это делает Chihiro наиболее предметной основой для отдельного исследования KSUN на LH7n. Но полного сравнения CRC всех импортируемых символов с точными экспортами Chihiro пока нет. Это не готовый образ для установки на HiOS V782.
+
+Подробности: [CHIHIRO_KSUN_AUDIT.md](CHIHIRO_KSUN_AUDIT.md).
+
+### 2. Stock V782 — отдельная ветка исследования
+
+[Enginex0/Super-Builders](https://github.com/Enginex0/Super-Builders) содержит workflow сборки KSUN для Android 12 / Linux 5.10.209. В профиле lake есть тот же stock release suffix, timestamp и Clang 12.0.5, что и у LH7n. Это полезный reference для интеграции KSUN в общий GKI 5.10.209, но не полный исходный код TECNO и не доказательство ABI-совместимости.
+
+Подробности: [GKI_5.10.209_KSUN_REFERENCE.md](GKI_5.10.209_KSUN_REFERENCE.md).
 
 ## Текущий вывод
 
