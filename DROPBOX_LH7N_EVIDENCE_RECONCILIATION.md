@@ -55,6 +55,22 @@ This corrects the overly pessimistic earlier summary that treated the import lis
 
 The detailed `KSUN_CFI_DEEP_AUDIT.txt` confirms the candidate module has a `__cfi_check` section and records the five unmatched items as wrappers/helpers including `ksu_wrapper_sendpage`, `ksu_wrapper_remap_file_range`, `ksu_prune_allowlist`, `ksu_get_feature`, `ksu_set_feature`, and `ksu_feature_apply_forced`. The report's own symbol listing shows these functions/jump-table entries inside the module; this does not establish that the matching kernel-side type IDs exist. The candidate module's `vermagic` remains `5.10.252-dirty`, and its `__versions` section is empty in the recorded ELF section listing. Treat it as an interesting static candidate, not an approved LKM for this phone.
 
+## Public source research: a real LH7n build lineage exists, but is not stock V782
+
+A new public-source lead was identified in the MillenniumOSS organization:
+
+- `android_kernel_common_android12-5.10` has Chihiro branches.
+- `android_device_tecno_LH7n` is the POVA 5 device tree.
+- `android_device_millennium_common-kernel` documents the prebuilt Chihiro kernel as the option for LH7n and explicitly says it is for devices that cannot handle MGLRU, including LH7n.
+- The LH7n `BoardConfig.mk` points `LOCAL_KERNEL` to `device/millennium/common-kernel/chihiro/Image.gz`, sets `BOARD_USES_GENERIC_KERNEL_IMAGE := true`, boot header v4, separate DTBO, and installs vendor modules from a separate LH7n kernel/prebuilt directory.
+
+This is a genuine LH7n-oriented GKI source/build lineage, unlike a random MTK 5.10 image. But it is not the V782 stock source tree:
+- Chihiro branch versions checked: `chihiro-dev` = 5.10.250, `chihiro-rebase` = 5.10.257, `chihiro-main` = 5.10.260, `chihiro-lnx-stable` = 5.10.264.
+- The latest checked `chihiro-lnx-stable` `gki_defconfig` enables KPROBES, MODULES, MODULE_UNLOAD, MODVERSIONS, Full LTO and CFI, but has no `CONFIG_KSU` entry.
+- The device tree's kernel path is a prebuilt generic GKI image plus prebuilt vendor modules; it does not expose a matching V782 vendor kernel source checkout.
+
+Therefore Chihiro is a possible *separate custom GKI kernel base* for a future controlled build/integration investigation, not proof that we have the exact 5.10.209 V782 source. Adding KSUN to it would be a distinct kernel build path and would still require checking vendor module ABI compatibility and the actual boot/vendor_boot packaging. No build or device test has been done.
+
 ## Candidate kernel findings
 
 ### rama982 GKI v1.11
@@ -87,6 +103,7 @@ The deeper ABI audit confirms the image banner is `5.10.250-Mahiru-v26.0.2-Snowd
 | Stock module inventory / metadata | Present |
 | Stock symbol snapshot / compatibility report | Present |
 | Kernel headers archive | Present; archive integrity/extraction still to verify |
+| LH7n-oriented Chihiro GKI source lineage | Publicly available; separate from V782 |
 | Exact V782 kernel source checkout | Not identified |
 | Transsion/MediaTek vendor source patch set for V782 | Not identified |
 | Exact V782 source commit / manifest | Not identified |
@@ -100,6 +117,8 @@ The Dropbox folder is not random clutter: it contains valuable, detailed stock V
 
 The new reports narrow the next step further: the generic KSUN LKM has encouraging symbol-name coverage, but unresolved CFI type IDs, a different vermagic build string, and an empty recorded `__versions` section prevent treating it as compatible. Mahiru and rama982 are not validated replacements for V782. The actual boot layout also points to `boot` plus `vendor_boot`, not an assumed `init_boot`.
 
-The next valid engineering step is to verify and unpack the archived headers, then locate the exact V782 source manifest/vendor patch tree and matching build metadata. The generic rama982 image and newer Mahiru tree must not be relabelled as stock V782.
+The Chihiro source is now the strongest public lead for a separate LH7n-oriented GKI build path, but it is newer than stock V782 and does not include KSUN in the checked defconfig. It should not be mixed into the V782 integration branch without explicitly changing the project goal to a custom GKI kernel.
+
+The next valid engineering step is to verify and unpack the archived headers, then locate the exact V782 source manifest/vendor patch tree and matching build metadata. In parallel, Chihiro can be retained as a separate, clearly labelled research candidate. The generic rama982 image and newer Mahiru tree must not be relabelled as stock V782.
 
 No module was loaded, no kernel was built, and no device partition was changed during this reconciliation.
