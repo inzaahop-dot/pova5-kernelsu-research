@@ -89,3 +89,15 @@
 - Recorded the nine symbol names and clarified that the older generic symvers is not a completeness baseline for the V782 device.
 - The other 1,279 absent names remain unresolved and may be vendor-specific or module-provided interfaces.
 - Added the cross-reference to the GKI lineage audit. No device changes or module loading.
+
+
+## 2026-12-17 — Chihiro LH7n vendor-module set cross-check
+
+- Rechecked the MillenniumOSS LH7n device tree across LineageOS 23.2/24.0, Axion 16.2 and PixelOS 16.2 branches. The device tree selects the Chihiro common GKI Image.gz and loads device-specific DTB/DTBO, ramdisk modules and vendor_dlkm modules from the LH7n kernel-assets repository.
+- Compared stock V782 v782report.txt modules.load with MillenniumOSS/android_device_tecno_LH7n-kernel branch sixteen-mck vendor_dlkm/modules.load: exact 177/177 name and order match.
+- Parsed four vendor module ELF files (board_temp, mali_kbase_mt6789, fpsgo and cpufreq_sugov_ext). All have stock 5.10.209 vermagic, __versions sections, and module_layout CRC 0x7c24b32d; their file sizes match the corresponding entries in the user's stock report.
+- Inspected Chihiro chihiro-rebase kernel/module.c: when module CRCs are present, same_magic ignores the first release token and checks remaining vermagic flags; the loader then validates module_layout and imported-symbol CRCs. Therefore the 5.10.209/5.10.257 prefix difference alone is not a compatibility verdict.
+- Rechecked Chihiro chihiro-rebase: 5.10.257, KPROBES/MODULES/MODULE_UNLOAD/MODVERSIONS/EXT4/LTO/CFI enabled, no existing KSUN entries in drivers/Makefile or drivers/Kconfig.
+- Rechecked pinned KSUN revision 27f6c02a92446178d48e685abb76899e4be0562d; its Kconfig requires KPROBES and EXT4_FS, with CONFIG_KSU default y.
+- Updated CHIHIRO_KSUN_AUDIT.md and README.md. Work is isolated in branch work/chihiro-ksun-lh7n-r1.
+- Full per-symbol CRC comparison against the exact Chihiro kernel exports remains unavailable. No kernel build, module load, boot or flash was performed.
