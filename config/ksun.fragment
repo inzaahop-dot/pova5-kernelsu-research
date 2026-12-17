@@ -1,0 +1,5 @@
+# Minimal options declared by the pinned KSUN kernel/Kconfig.
+# Merge into the target defconfig/config fragment; do not assume they are enabled.
+CONFIG_KPROBES=y
+CONFIG_EXT4_FS=y
+CONFIG_KSU=y
