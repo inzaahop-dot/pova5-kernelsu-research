@@ -101,3 +101,13 @@
 - Rechecked pinned KSUN revision 27f6c02a92446178d48e685abb76899e4be0562d; its Kconfig requires KPROBES and EXT4_FS, with CONFIG_KSU default y.
 - Updated CHIHIRO_KSUN_AUDIT.md and README.md. Work is isolated in branch work/chihiro-ksun-lh7n-r1.
 - Full per-symbol CRC comparison against the exact Chihiro kernel exports remains unavailable. No kernel build, module load, boot or flash was performed.
+
+## 2026-12-18 — Chihiro prebuilt provenance corrected to exact 5.10.264 source
+
+- Inspected the MillenniumOSS common-kernel `sixteen-qpr2` commit that updates Chihiro's published `Image.gz`.
+- Its commit message explicitly identifies source branch `chihiro-lnx-stable` and source commit `fc7c7a17a1f0cced21503002d8dda7ce9c0ea2cf`.
+- Read the Makefile at that exact source commit: Linux version is 5.10.264. Corrected the previous assumption that `chihiro-rebase` 5.10.257 was the source for this published image.
+- Recorded published image Git blob `de4b3e212626f7fb58427ed71f574d67e78775ca` (16,686,965 bytes) from common-kernel branch `sixteen-qpr2`.
+- Confirmed the inspected `build.config.gki.aarch64` contains many KMI lists beyond base/MTK/Transsion and enables strict KMI trimming/enforcement. Earlier three-list counts remain preliminary only.
+- Exact pairing between this 5.10.264 Image.gz and LH7n `sixteen-mck` vendor_dlkm modules, plus complete imported-symbol CRC validation, remains unresolved.
+- Decision remains NO-GO for installation/flashing. Research only; no kernel was built, loaded, installed, or flashed.
