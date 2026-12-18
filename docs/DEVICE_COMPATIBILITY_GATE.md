@@ -35,3 +35,23 @@ Important: a PASS from this script means **device preflight passed only**. It do
 ## Current decision
 
 **NO-GO for installing or flashing a Chihiro/KSUN package at this stage.** Exact Chihiro image provenance and complete per-symbol CRC validation remain unresolved. Keep the known-good stock boot path intact.
+
+
+## Latest static ABI evidence (2026-12-18)
+
+Chihiro `chihiro-rebase` contains `android/abi_gki_aarch64.xml` with 7,298 exported symbol CRC records. Its `module_layout` CRC is `0x7c24b32d`, matching four sampled LH7n vendor modules.
+
+A direct `__versions` comparison against the Chihiro ABI XML found:
+
+| LH7n module | Imported symbols | Present in ABI XML | CRC mismatches |
+|---|---:|---:|---:|
+| board_temp.ko | 21 | 21 | 0 |
+| mali_kbase_mt6789.ko | 386 | 341 | 0 |
+| fpsgo.ko | 58 | 9 | 0 |
+| cpufreq_sugov_ext.ko | 107 | 106 | 0 |
+
+All 477 imported-symbol entries with a matching ABI XML record have identical CRCs. The other 95 entries are not represented in this GKI ABI XML and remain unresolved; they may be provided by device/vendor modules. This is not a full module-set ABI pass.
+
+The Chihiro build config also declares strict KMI enforcement and includes MediaTek and Transsion KMI symbol lists. Exact candidate-kernel `Module.symvers` or equivalent provider CRC evidence is still required to close the missing vendor-symbol checks.
+
+**Current gate:** partial ABI match confirmed for four sampled modules; complete compatibility remains UNKNOWN / NO-GO. Do not install or flash.
