@@ -504,3 +504,51 @@ References:
 - https://github.com/MillenniumOSS/android_device_tecno_LH7n/blob/lineage-24.0/BoardConfig.mk
 
 No image was downloaded, patched, built, booted or flashed. No module was loaded and no device partition was changed.
+
+
+## Critical provenance correction and exact Chihiro prebuilt — 2026-12-18
+
+**Correction:** the previously inspected repository `MillenniumOSS/android_kernel_common_android12-5.10` branch `chihiro-rebase` (Linux 5.10.257) is **not** the source revision named by the published common-kernel prebuilt. Do not use that 5.10.257 branch as the candidate source for the prebuilt described below.
+
+The common prebuilt repository `MillenniumOSS/android_device_millennium_common-kernel`, branch `seventeen`, README identifies `chihiro/Image.gz` as KagamiChihiro and says it is built from `MillenniumOSS/android_kernel_common_millennium_android12-5.10`, branch `chihiro-main`.
+
+Exact public provenance found:
+- Prebuilt repository branch head commit: `992ccd685dcec356a3348e22b679750dcef2751e` (2026-12-01).
+- Chihiro image path: `chihiro/Image.gz`.
+- Image Git blob SHA: `9ecb3a255be123140cddbea13f96b7c9cd9a1fbc`.
+- Image size: 16,677,079 bytes.
+- Prebuilt commit message explicitly says it was compiled from source commit `64f3fa590c50062bfba48099084a218be27ce7db` in `MillenniumOSS/android_kernel_common_millennium_android12-5.10`.
+- The source commit is on `chihiro-main`; its Makefile reports Linux **5.10.275**, not 5.10.257.
+- Source commit's `android/abi_gki_aarch64.xml` blob SHA: `0b41652cdef1ae3d70d9414a920f51e021a9f233`, containing 7,298 symbol CRC records.
+- Chihiro ABI XML reports `module_layout` CRC `0x7c24b32d`.
+
+The LH7n device tree `BoardConfig.mk` explicitly sets `LOCAL_KERNEL := $(COMMON_GKI_PATH)/chihiro/Image.gz`, and loads DTB/DTBO and vendor modules from the LH7n kernel-assets repository. Its common prebuilt README lists LH7n among devices intended for Chihiro. This establishes the intended ROM build pairing, not compatibility with stock HiOS as a whole.
+
+### Four vendor-module CRC spot checks against the exact Chihiro ABI XML
+
+The `__versions` entries of four LH7n vendor modules from `android_device_tecno_LH7n-kernel` branch `sixteen-mck` were parsed and compared to the ABI XML from exact source commit `64f3fa...`:
+
+| Module | Imports | Present in Chihiro ABI XML | CRC mismatches |
+|---|---:|---:|---:|
+| `board_temp.ko` | 21 | 21 | **0** |
+| `mali_kbase_mt6789.ko` | 386 | 341 | **0** |
+| `fpsgo.ko` | 58 | 9 | **0** |
+| `cpufreq_sugov_ext.ko` | 107 | 106 | **0** |
+
+All four also carry `module_layout` CRC `0x7c24b32d`, matching the exact Chihiro ABI XML. All symbol imports present in that GKI ABI XML matched their recorded CRCs in these four modules.
+
+Imports absent from the GKI ABI XML remain unresolved; they may be vendor-private symbols provided by other modules or by the device-specific kernel build. In particular, the four-module spot check does **not** prove the complete 177-module dependency graph or all vendor-to-vendor symbol CRCs.
+
+### Exact source config
+
+The exact `chihiro-main` source commit has `CONFIG_KPROBES=y`, `CONFIG_LTO_CLANG_FULL=y`, `CONFIG_CFI_CLANG=y`, `CONFIG_MODULES=y`, `CONFIG_MODULE_UNLOAD=y`, and `CONFIG_MODVERSIONS=y` in its `gki_defconfig`. The build config enables strict KMI enforcement and trimming of non-listed KMI symbols.
+
+### Revised status
+
+- Exact Chihiro prebuilt and source commit provenance: **FOUND**.
+- Candidate source version: **5.10.275** (the earlier 5.10.257 source branch was not the selected prebuilt source).
+- Four representative vendor modules vs exact Chihiro GKI ABI CRCs: **PASS for all checked GKI symbols**.
+- Vendor-private symbol CRCs and complete module set: **NOT YET VERIFIED**.
+- Exact prebuilt binary was identified by Git blob and size; its bytes were not independently downloaded/rebuilt in this pass.
+- Static compatibility with the entire V782 stock kernel/module environment: **NOT PROVEN**.
+- Installation/flash decision remains **NO-GO** pending full module graph/CRC and artifact pairing checks.
