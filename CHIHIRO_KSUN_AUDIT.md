@@ -575,3 +575,10 @@ This materially strengthens the device-specific ABI evidence: the non-GKI symbol
 Detailed method and provider evidence: [docs/LH7N_VENDOR_MODULE_CRC_SPOTCHECK.md](docs/LH7N_VENDOR_MODULE_CRC_SPOTCHECK.md).
 
 **Updated status:** four sampled modules have a complete static import-CRC match against the exact Chihiro 5.10.275 ABI and LH7n provider exports. Overall status remains UNKNOWN / NO-GO for installation or flashing until the remaining required module set and exact DTB/DTBO/module bundle provenance are validated.
+
+
+### Module inventory scope update (2026-12-18)
+
+The LH7n `vendor_dlkm` asset directory contains 201 `.ko` files. Its `modules.load` contains 177 unique entries, all of which have matching module files; 24 additional modules are present but not in the default load list. The four sampled consumers are among the 177 default-load modules.
+
+The four-consumer CRC audit is complete for those consumers, but provider modules' own imports have not all been validated. Matching a consumer's import CRC to a provider export does not certify that provider's own dependency chain. Full default-load dependency-closure validation remains required; the 24 optional modules are a secondary scope.
