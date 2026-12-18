@@ -64,3 +64,18 @@ Until those gates pass, status remains **research-only**. No phone-side changes 
 - KSUN setup script at pinned revision: https://github.com/KernelSU-Next/KernelSU-Next/blob/27f6c02a92446178d48e685abb76899e4be0562d/kernel/setup.sh
 - KSUN Kconfig at pinned revision: https://github.com/KernelSU-Next/KernelSU-Next/blob/27f6c02a92446178d48e685abb76899e4be0562d/kernel/Kconfig
 - Google common-kernel lineage commit: https://android.googlesource.com/kernel/common/+/7c6bbcca33e1734642601acf07a14140116fa956
+
+
+## Exact Chihiro prebuilt source pin (2026-12-18 correction)
+
+The current published LH7n Chihiro `Image.gz` was traced to source commit `64f3fa590c50062bfba48099084a218be27ce7db` in `MillenniumOSS/android_kernel_common_millennium_android12-5.10`. That source is Linux 5.10.275. The earlier 5.10.257 `chihiro-rebase` branch is not the exact source commit named by the latest prebuilt update and must not be used as the active target.
+
+The integration scaffold is now pinned to this exact 5.10.275 source commit:
+- `scripts/check-chihiro-source.sh` performs a read-only source identity/config/ABI preflight.
+- `scripts/integrate-ksun.sh` now refuses to edit a source tree unless its Git HEAD equals the exact pinned Chihiro commit and its Makefile identifies 5.10.275.
+
+The exact source defconfig enables KPROBES, MODULES, MODULE_UNLOAD, MODVERSIONS, EXT4_FS, Full LTO and CFI. Its drivers/Makefile and drivers/Kconfig have no pre-existing KSUN entries. This establishes that the planned source integration has valid insertion points at this exact source revision; it does not establish a successful build.
+
+A four-module LH7n CRC spot-check against this exact 5.10.275 ABI and actual vendor/ramdisk provider exports resolved all 572 imported-symbol records with zero CRC mismatches. The remaining vendor modules and exact DTB/DTBO/module asset pairing are still pending.
+
+**Status remains research-only.** The checker and integration script have not been run against a local Chihiro source worktree; no build was started, and no image or device partition was modified.
