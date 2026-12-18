@@ -423,3 +423,45 @@ A repository code search for `Module.symvers` did not surface a checked-in artif
 - Exact per-symbol CRC validation: **BLOCKED / NOT PROVEN**.
 - Chihiro 5.10.257 versus stock V782 5.10.209: still requires exact build/ABI evidence; release-number difference alone is not the whole ABI verdict.
 - Install/flash decision: **NO-GO** until exact candidate image provenance and complete imported-symbol CRC checks are available.
+
+
+## 2026-12-18 — Chihiro ABI XML versus real LH7n vendor-module CRCs
+
+### ABI source discovered
+
+The selected Chihiro source branch `MillenniumOSS/android_kernel_common_android12-5.10:chihiro-rebase` contains `android/abi_gki_aarch64.xml` (12,871,594 characters), with 7,298 unique exported ELF symbol records and CRC values. Its `module_layout` CRC is `0x7c24b32d`, equal to the value recorded in all four sampled LH7n vendor modules.
+
+The branch's `build.config.gki.aarch64` also makes the KMI scope explicit:
+- `ABI_DEFINITION=android/abi_gki_aarch64.xml`
+- `KMI_SYMBOL_LIST=android/abi_gki_aarch64`
+- `ADDITIONAL_KMI_SYMBOL_LISTS` includes the generic, MediaTek and Transsion lists plus other device-family lists.
+- `TRIM_NONLISTED_KMI=1`, `KMI_SYMBOL_LIST_STRICT_MODE=1`, and `KMI_ENFORCED=1`.
+
+This means the ABI XML is useful evidence for the Chihiro GKI-exported symbol CRCs, but it is not a complete list of symbols exported by all device/vendor modules.
+
+### Exact __versions comparison on four modules
+
+The four ELF files from `MillenniumOSS/android_device_tecno_LH7n-kernel:sixteen-mck` were parsed using their actual 64-bit `struct modversion_info` entries (8-byte CRC followed by the symbol name). Each module's imported-symbol CRCs were compared against the CRCs in Chihiro's ABI XML:
+
+| Module | __versions entries | Symbols present in Chihiro ABI XML | CRC mismatches among those present | Symbols not in GKI ABI XML |
+|---|---:|---:|---:|---:|
+| `board_temp.ko` | 21 | 21 | 0 | 0 |
+| `mali_kbase_mt6789.ko` | 386 | 341 | 0 | 45 |
+| `fpsgo.ko` | 58 | 9 | 0 | 49 |
+| `cpufreq_sugov_ext.ko` | 107 | 106 | 0 | 1 |
+
+All four have `module_layout=0x7c24b32d`. All 477 imported-symbol entries that could be compared directly against the ABI XML have matching CRCs; no mismatches were found. The total 572 imported entries comprise 21 + 386 + 58 + 107.
+
+The symbols absent from the GKI ABI XML are not automatically failures. Several are MediaTek/Transsion-specific or appear to be provided by other vendor modules (for example GPU GED/GPU frequency and FPSGO-related interfaces). Their provider and CRC must be resolved from the complete Chihiro/vendor module export set or exact `Module.symvers`; until then these entries remain UNKNOWN.
+
+### What this proves and what it does not
+
+**Proven:** for these four actual LH7n vendor modules, every imported symbol that is represented in Chihiro's published GKI ABI XML has an identical CRC. The common `module_layout` CRC also matches.
+
+**Not proven:** all imports in these four modules, all imports in the other 173 modules, exact vendor-module provider CRCs, the precise Image.gz/DTB/DTBO/module bundle pairing, or successful runtime loading. This is a strong partial ABI match, not a complete compatibility certificate.
+
+### Updated decision
+
+The 5.10.209 versus 5.10.257 difference remains a version-prefix difference that must be evaluated through the loader's MODVERSIONS checks, not ignored. The available evidence now supports continued Chihiro ABI investigation, but **NO-GO remains in force for installing or flashing** until every required vendor import is resolved and exact prebuilt provenance is pinned.
+
+Read-only source and ELF inspection only; no modules were loaded, no kernel was built, and no device partitions were modified.
