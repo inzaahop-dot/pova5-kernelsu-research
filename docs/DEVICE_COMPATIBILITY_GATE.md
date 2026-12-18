@@ -55,3 +55,22 @@ All 477 imported-symbol entries with a matching ABI XML record have identical CR
 The Chihiro build config also declares strict KMI enforcement and includes MediaTek and Transsion KMI symbol lists. Exact candidate-kernel `Module.symvers` or equivalent provider CRC evidence is still required to close the missing vendor-symbol checks.
 
 **Current gate:** partial ABI match confirmed for four sampled modules; complete compatibility remains UNKNOWN / NO-GO. Do not install or flash.
+
+
+## Exact active Chihiro prebuilt source correction (2026-12-18)
+
+The published `chihiro/Image.gz` was traced through its update commit, which explicitly identifies the source commit used to build it:
+
+- Prebuilt update commit: `992ccd685dcec356a3348e22b679750dcef2751e`
+- Image blob: `9ecb3a255be123140cddbea13f96b7c9cd9a1fbc` (16,677,079 bytes)
+- Actual source repository: `MillenniumOSS/android_kernel_common_millennium_android12-5.10`
+- Actual source commit: `64f3fa590c50062bfba48099084a218be27ce7db`
+- Actual Linux version in that source: **5.10.275**.
+
+This supersedes 5.10.257 as the exact active prebuilt source target. The older 5.10.257 branch was a stale lineage reference, not the source commit named by the latest prebuilt update.
+
+The exact 5.10.275 source enables KPROBES, MODULES, MODULE_UNLOAD, MODVERSIONS, EXT4_FS, Full LTO and CFI. Its ABI XML has 7,298 symbol CRC records and `module_layout=0x7c24b32d`. Rechecking four LH7n vendor modules against this exact ABI XML produced 477 directly comparable imports with zero CRC mismatches; 95 other imports are absent from this GKI ABI XML and remain unresolved because they may be supplied by vendor modules.
+
+The exact 5.10.275 `kernel/module.c` confirms that with version CRCs present, `same_magic()` skips the first release token and compares the remaining vermagic flags. Thus 5.10.209 versus 5.10.275 is not automatically fatal, but every required CRC and the remaining module ABI still need validation.
+
+**Current gate remains UNKNOWN / NO-GO:** exact prebuilt source is now pinned and four sample modules partially match, but the complete vendor-module import/provider CRC set and exact DTB/DTBO/module bundle pairing are still unverified. Do not install or flash.
