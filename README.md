@@ -58,3 +58,11 @@ Device tree MillenniumOSS для LH7n выбирает `chihiro/Image.gz`. До�
 - [KernelSU — документация](https://kernelsu.org/)
 - [Enginex0/Super-Builders — Android 12 / 5.10 KSUN build reference](https://github.com/Enginex0/Super-Builders)
 - [WildKernels — OnePlus KSUN/SUSFS releases](https://github.com/WildKernels/OnePlus_KernelSU_SUSFS/releases)
+
+
+## Current LH7n / Chihiro checkpoint (2026-12-18)
+
+- Exact published Chihiro prebuilt source is pinned to Linux 5.10.275 commit [64f3fa590c50062bfba48099084a218be27ce7db](https://github.com/MillenniumOSS/android_kernel_common_millennium_android12-5.10/commit/64f3fa590c50062bfba48099084a218be27ce7db), not the older 5.10.257 lineage reference.
+- Four representative LH7n vendor modules have a complete static import-CRC match: 572/572 imports resolved, zero CRC mismatches. See [the spot-check report](docs/LH7N_VENDOR_MODULE_CRC_SPOTCHECK.md).
+- The full 177-module default load set and its provider dependency closure are not yet audited. Overall status remains **research-only / NO-GO for installation or flashing**.
+- Read-only checks: [device preflight](scripts/device-compat-check.sh), [exact Chihiro source preflight](scripts/check-chihiro-source.sh), and [compatibility gate](docs/DEVICE_COMPATIBILITY_GATE.md).
