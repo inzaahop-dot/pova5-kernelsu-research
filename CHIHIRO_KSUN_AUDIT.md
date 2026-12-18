@@ -582,3 +582,10 @@ Detailed method and provider evidence: [docs/LH7N_VENDOR_MODULE_CRC_SPOTCHECK.md
 The LH7n `vendor_dlkm` asset directory contains 201 `.ko` files. Its `modules.load` contains 177 unique entries, all of which have matching module files; 24 additional modules are present but not in the default load list. The four sampled consumers are among the 177 default-load modules.
 
 The four-consumer CRC audit is complete for those consumers, but provider modules' own imports have not all been validated. Matching a consumer's import CRC to a provider export does not certify that provider's own dependency chain. Full default-load dependency-closure validation remains required; the 24 optional modules are a secondary scope.
+
+
+### Exact-source build-artifact search (2026-12-18)
+
+The exact 5.10.275 source repository's public Actions runs API reports only three runs, all Dependabot dependency-graph updates; there are no kernel build runs in the available Actions history. The exact source commit tree also did not expose a committed `Module.symvers` file. Therefore no matching build-produced `Module.symvers` or downloadable kernel build artifact was found through this repository's public CI history.
+
+This explains why the remaining provider/kernel CRC closure cannot be certified from a ready-made build artifact. The published ABI XML and the device module binaries allow the four-module spot-check above, but a full exact-build `Module.symvers` or equivalent generated export-CRC table is still the preferred evidence for the entire module set.
