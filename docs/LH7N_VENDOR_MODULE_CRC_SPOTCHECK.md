@@ -65,3 +65,10 @@ A successful static CRC match does not prove runtime stability, CFI safety, corr
 ## Current decision
 
 **Promising partial compatibility evidence; overall status remains UNKNOWN / NO-GO for installation or flashing.** The next step is to extend the same CRC audit to the remaining required module set and pin the exact device asset bundle revision.
+
+
+## Module inventory and dependency-closure caveat
+
+The `vendor_dlkm` directory in the same `sixteen-mck` branch contains 201 `.ko` files. Its `modules.load` file lists 177 unique modules; 24 additional `.ko` files are present but not listed for the default load sequence. The four audited consumers are in the 177-entry load list.
+
+The CRC comparison above validates each sampled consumer's imports against GKI ABI records or provider-module export CRCs. It does **not** yet validate every provider module's own imports or every module in the 177-entry default load list. A provider can export the correct CRC for a consumer while still having an unresolved dependency of its own. Full dependency-closure validation is still required.
