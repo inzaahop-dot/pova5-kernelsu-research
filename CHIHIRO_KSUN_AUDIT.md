@@ -465,3 +465,42 @@ The symbols absent from the GKI ABI XML are not automatically failures. Several 
 The 5.10.209 versus 5.10.257 difference remains a version-prefix difference that must be evaluated through the loader's MODVERSIONS checks, not ignored. The available evidence now supports continued Chihiro ABI investigation, but **NO-GO remains in force for installing or flashing** until every required vendor import is resolved and exact prebuilt provenance is pinned.
 
 Read-only source and ELF inspection only; no modules were loaded, no kernel was built, and no device partitions were modified.
+
+
+## 2026-12-18 correction — exact current Chihiro prebuilt provenance (supersedes 5.10.257 as the active target)
+
+A later inspection of the actual common-kernel prebuilt history identified the exact source commit used for the currently published `chihiro/Image.gz`:
+
+- Common prebuilt repository: `MillenniumOSS/android_device_millennium_common-kernel`
+- Prebuilt update commit: `992ccd685dcec356a3348e22b679750dcef2751e` (2026-12-01)
+- `chihiro/Image.gz` Git blob: `9ecb3a255be123140cddbea13f96b7c9cd9a1fbc`, 16,677,079 bytes
+- The update commit message explicitly says the image was built from `MillenniumOSS/android_kernel_common_millennium_android12-5.10`, branch `chihiro-main`, source commit `64f3fa590c50062bfba48099084a218be27ce7db`.
+- That exact source commit's Makefile reports Linux `5.10.275`.
+
+This corrects the earlier assumption that the current prebuilt image was built from the older `android_kernel_common_android12-5.10:chihiro-rebase` branch at 5.10.257. The common prebuilt README still names that older source repository/branch, but the newer prebuilt update commit contains explicit, more recent source provenance. The 5.10.257 source branch must not be used as the exact active build target.
+
+### Exact 5.10.275 source checks
+
+At source commit `64f3fa590c50062bfba48099084a218be27ce7db`:
+- `gki_defconfig` enables `CONFIG_KPROBES=y`, `CONFIG_MODULES=y`, `CONFIG_MODULE_UNLOAD=y`, `CONFIG_MODVERSIONS=y`, `CONFIG_EXT4_FS=y`, `CONFIG_LTO_CLANG_FULL=y`, and `CONFIG_CFI_CLANG=y`.
+- `build.config.gki.aarch64` references `android/abi_gki_aarch64.xml`, includes MediaTek and Transsion KMI symbol lists, and enables strict KMI enforcement / trimming settings.
+- The exact 5.10.275 ABI XML contains 7,298 unique exported symbol CRC records and has `module_layout=0x7c24b32d`.
+- Repeating the four-module `__versions` comparison against this exact 5.10.275 ABI XML produced the same results: board_temp 21/21 found, mali_kbase_mt6789 341/386 found, fpsgo 9/58 found, cpufreq_sugov_ext 106/107 found; zero CRC mismatches among the 477 imported-symbol entries represented in the ABI XML. All four module_layout CRCs match.
+- The exact 5.10.275 `kernel/module.c` also contains `same_magic(..., has_crcs)`; when CRCs are present it skips the first release token before comparing the remaining vermagic string. It then validates `module_layout` and imported symbol CRCs through the normal MODVERSIONS path.
+
+### Exact device-tree wiring
+
+The LH7n `lineage-24.0/BoardConfig.mk` was fetched directly. It sets `LOCAL_KERNEL := $(COMMON_GKI_PATH)/chihiro/Image.gz`, obtains DTB/DTBO and ramdisk/vendor_dlkm modules from the separate `device/tecno/LH7n-kernel` repository, and targets `mt6789`. This confirms the published community-ROM build wiring, not a stock-HiOS drop-in package.
+
+### Updated interpretation
+
+The correct comparison is now stock V782 5.10.209 against the exact published Chihiro prebuilt sourced from Linux 5.10.275—not 5.10.257. The module-loader source confirms that the first vermagic release token is ignored when CRCs are present, so the sublevel difference is not automatically fatal. The four sampled modules show a strong partial CRC match against the exact 5.10.275 ABI XML.
+
+Still unresolved: the 95 imports in the four samples absent from the GKI ABI XML, the full remaining 173 vendor modules, the exact vendor-module provider CRCs and exact DTB/DTBO/module bundle commit pairing. Therefore the decision remains **NO-GO for installation/flashing** until all required imports and bundle provenance are validated.
+
+References:
+- https://github.com/MillenniumOSS/android_device_millennium_common-kernel/commit/992ccd685dcec356a3348e22b679750dcef2751e
+- https://github.com/MillenniumOSS/android_kernel_common_millennium_android12-5.10/commit/64f3fa590c50062bfba48099084a218be27ce7db
+- https://github.com/MillenniumOSS/android_device_tecno_LH7n/blob/lineage-24.0/BoardConfig.mk
+
+No image was downloaded, patched, built, booted or flashed. No module was loaded and no device partition was changed.
