@@ -389,3 +389,37 @@ Therefore the existing pinned source-integration script and minimal config fragm
 Chihiro is now the strongest device-specific custom-kernel research path: its official device tree selects it for LH7n, its vendor_dlkm load list exactly matches the stock V782 list, and sampled vendor modules retain the stock 5.10.209 vermagic and module_layout CRC. The kernel loader's own MODVERSIONS logic explains how a newer 5.10 sublevel can still be compatible when all required CRCs match.
 
 The remaining unknown is decisive: the complete stock vendor-module CRC set has not yet been compared with the exact Chihiro kernel's exports. Project status remains research-only. No module was loaded, no kernel was built, and no device partition was changed during this audit.
+
+## 2026-12-18 — KMI list scope review
+
+The selected Chihiro branch's `build.config.gki.aarch64` was inspected. It sets:
+- `ABI_DEFINITION=android/abi_gki_aarch64.xml`
+- `KMI_SYMBOL_LIST=android/abi_gki_aarch64`
+- `KMI_ENFORCED=1`
+- `TRIM_NONLISTED_KMI=1`
+- `KMI_SYMBOL_LIST_STRICT_MODE=1`
+
+It additionally references the following list files (among others): `android/abi_gki_aarch64_generic`, `android/abi_gki_aarch64_mtk`, `android/abi_gki_aarch64_transsion`, `android/abi_gki_aarch64_arg`, and `android/abi_gki_aarch64_type_visibility`.
+
+Fetched list sizes at the selected `chihiro-rebase` ref:
+| List | Lines | Blob |
+|---|---:|---|
+| `abi_gki_aarch64` | 5 | `57914f291962e4b51885ee2cf3f3e449764a034f` |
+| `abi_gki_aarch64_core` | 10 | `a2444513ad177bbe4e06a2b2d27c3464a06c2a49` |
+| `abi_gki_aarch64_generic` | 2,319 | `f0808ba8372e8d33d85edc64f44901b183eeb2a1` |
+| `abi_gki_aarch64_mtk` | 3,360 | `4accdf1c433f5d870311d3b8ebdd99a853d0e5d8` |
+| `abi_gki_aarch64_transsion` | 143 | `d8f080416a6365fd44f70db165232bc1bd8339c4` |
+| `abi_gki_aarch64_arg` | 2,593 | `2157227b63197c147a0c946e9f4669d091c7155d` |
+| `abi_gki_aarch64_type_visibility` | 7 | `97a077fdf46e7fefacfe07e7261ceb0c07c18d08` |
+
+This confirms that the earlier import-name comparison against only the base, MTK and Transsion lists was incomplete: the full build configuration includes additional lists and enforcement settings. These ABI lists describe exported KMI symbol membership; they are **not a substitute for the exact built kernel's Module.symvers / CRC map**.
+
+A repository code search for `Module.symvers` did not surface a checked-in artifact. No exact Chihiro-build `Module.symvers`, complete exported CRC map, or verified ABI dump has been obtained in this pass. Consequently, per-import CRC compatibility remains **UNKNOWN**. Do not interpret a symbol's presence in a KMI list as proof that its CRC matches the LH7n vendor module.
+
+### Updated gate decision
+
+- Device identity preflight: implemented as a read-only script; not yet executed on the phone.
+- KMI list scope: inspected; full symbol-list union is broader than the first pass.
+- Exact per-symbol CRC validation: **BLOCKED / NOT PROVEN**.
+- Chihiro 5.10.257 versus stock V782 5.10.209: still requires exact build/ABI evidence; release-number difference alone is not the whole ABI verdict.
+- Install/flash decision: **NO-GO** until exact candidate image provenance and complete imported-symbol CRC checks are available.
