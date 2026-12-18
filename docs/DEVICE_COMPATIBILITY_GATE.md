@@ -95,3 +95,10 @@ This is a complete CRC pass for these four modules, not for the entire 177-modul
 Detailed report: [LH7n vendor module CRC spot-check](LH7N_VENDOR_MODULE_CRC_SPOTCHECK.md).
 
 **Current gate:** four-module static ABI gate PASS; full module-set gate still UNKNOWN / NO-GO. Do not install or flash.
+
+
+### Full-set scope clarification (2026-12-18)
+
+The asset directory has 201 `.ko` files, while `modules.load` lists 177 unique modules. All 177 listed modules have corresponding files; 24 additional modules are not in the default load list. The four sampled consumers are included in the default load list.
+
+The four-module CRC pass validates consumer imports only. It does not yet validate the imports of every provider module or the full dependency closure of all 177 default-loaded modules. Overall compatibility remains UNKNOWN / NO-GO.
