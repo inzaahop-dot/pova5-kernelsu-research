@@ -71,3 +71,20 @@ Those checks are encouraging, but do not prove all imported symbol CRCs match th
 **NO-GO for installation or flashing.** We have corrected the source provenance, but have not completed the exact Image.gz-to-vendor-modules pairing or full symbol CRC checks. Keep the known-good stock boot path intact.
 
 No kernel was built, loaded, installed, or flashed during this research.
+
+
+## Follow-up: exact source-commit KMI/config inspection (2026-12-18)
+
+The exact source commit `fc7c7a17...` was inspected directly. Its `build.config.gki.aarch64` has the same KMI-list layout previously observed on `chihiro-rebase`:
+- Base list: `android/abi_gki_aarch64`
+- Additional lists include `android/abi_gki_aarch64_mtk` and `android/abi_gki_aarch64_transsion`, plus core, generic, type-visibility, argument and other platform lists.
+- `TRIM_NONLISTED_KMI=1`, `KMI_SYMBOL_LIST_STRICT_MODE=1`, `KMI_ENFORCED=1`.
+
+Exact list blob identities at `fc7c7a17...`:
+- base AArch64: `57914f291962e4b51885ee2cf3f3e449764a034f`
+- MTK: `4accdf1c433f5d870311d3b8ebdd99a853d0e5d8`
+- Transsion: `d8f080416a6365fd44f70db165232bc1bd8339c4`
+
+The exact commit's `gki_defconfig` blob is `f631f6fd9f088795479a83ed35eccf9095eb061e`. Its `drivers/Makefile` and `drivers/Kconfig` still have no KSUN integration entry. The previously calculated sample-module symbol-name counts using only base/MTK/Transsion remain a subset check: the build config lists many additional KMI lists, and symbol availability/CRC still needs validation against the exact built kernel export data.
+
+This confirms the list configuration but does not supply the generated `Module.symvers`/ABI CRC artifact. No compatibility pass is granted.
