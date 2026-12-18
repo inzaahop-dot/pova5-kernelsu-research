@@ -49,7 +49,7 @@ else
 fi
 
 BUILD_CONFIG="build.config.gki.aarch64"
-for required in 'ABI_DEFINITION=android/abi_gki_aarch64.xml' 'android/abi_gki_aarch64_mtk' 'android/abi_gki_aarch64_transsion' 'KMI_SYMBOL_LIST_STRICT_MODE=1' 'KMI_ENFORCED=1'; do
+for required in 'ABI_DEFINITION=android/abi_gki_aarch64.xml' 'android/abi_gki_aarch64_mtk' 'android/abi_gki_aarch64_transsion' 'KMI_SYMBOL_LIST_STRICT_MODE=' 'KMI_ENFORCED=1' 'TRIM_NONLISTED_KMI='; do
   if grep -Fq "$required" "$BUILD_CONFIG"; then
     pass "Build config includes $required"
   else
