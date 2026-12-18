@@ -552,3 +552,26 @@ The exact `chihiro-main` source commit has `CONFIG_KPROBES=y`, `CONFIG_LTO_CLANG
 - Exact prebuilt binary was identified by Git blob and size; its bytes were not independently downloaded/rebuilt in this pass.
 - Static compatibility with the entire V782 stock kernel/module environment: **NOT PROVEN**.
 - Installation/flash decision remains **NO-GO** pending full module graph/CRC and artifact pairing checks.
+
+
+## 2026-12-18 — Four-module CRC audit extended through vendor providers
+
+The earlier 95 imports absent from the GKI ABI XML were investigated against the actual CRC export records (`__crc_<symbol>`) of LH7n provider modules from `android_device_tecno_LH7n-kernel:sixteen-mck` and the ramdisk module set.
+
+This resolved the previously missing imports for all four sampled consumers:
+
+| Consumer | Total imports | Resolved by exact Chihiro GKI ABI | Resolved by LH7n provider modules | Unresolved | CRC mismatches |
+|---|---:|---:|---:|---:|---:|
+| board_temp.ko | 21 | 21 | 0 | 0 | 0 |
+| mali_kbase_mt6789.ko | 386 | 341 | 45 | 0 | 0 |
+| fpsgo.ko | 58 | 9 | 49 | 0 | 0 |
+| cpufreq_sugov_ext.ko | 107 | 106 | 1 | 0 | 0 |
+| **Total** | **572** | **477** | **95** | **0** | **0** |
+
+All 572 imported-symbol records across these four modules were resolved, with exact CRC matches and no mismatches. For the Mali module, the provider exports were found across modules including `ged.ko`, `mtk_gpufreq_wrapper.ko`, `gpueb.ko`, `mtk_fpsgo.ko`, `mtk_gpu_qos.ko`, `sspm_v3.ko`, `mtk_gpu_hal.ko`, `mrdump.ko`, `irq-dbg.ko` and `tinysys-scmi.ko`. The `set_cpu_min_opp` import in `cpufreq_sugov_ext.ko` matches the export in `thermal_interface.ko` at CRC `0x08217b97`.
+
+This materially strengthens the device-specific ABI evidence: the non-GKI symbols were not simply assumed to be missing; their actual vendor/ramdisk providers and CRCs were checked. It remains a four-module spot-check, not a full audit of all 177 vendor_dlkm modules plus all ramdisk modules. Exact asset bundle commit pairing and runtime behavior are still open.
+
+Detailed method and provider evidence: [docs/LH7N_VENDOR_MODULE_CRC_SPOTCHECK.md](docs/LH7N_VENDOR_MODULE_CRC_SPOTCHECK.md).
+
+**Updated status:** four sampled modules have a complete static import-CRC match against the exact Chihiro 5.10.275 ABI and LH7n provider exports. Overall status remains UNKNOWN / NO-GO for installation or flashing until the remaining required module set and exact DTB/DTBO/module bundle provenance are validated.
