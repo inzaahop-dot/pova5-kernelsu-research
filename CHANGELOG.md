@@ -111,3 +111,12 @@
 - Confirmed the inspected `build.config.gki.aarch64` contains many KMI lists beyond base/MTK/Transsion and enables strict KMI trimming/enforcement. Earlier three-list counts remain preliminary only.
 - Exact pairing between this 5.10.264 Image.gz and LH7n `sixteen-mck` vendor_dlkm modules, plus complete imported-symbol CRC validation, remains unresolved.
 - Decision remains NO-GO for installation/flashing. Research only; no kernel was built, loaded, installed, or flashed.
+
+
+## 2026-12-18 — Exact 5.10.264 source-commit KMI lists rechecked
+
+- Re-read `build.config.gki.aarch64` at the exact published-image source commit `fc7c7a17...`, not only at `chihiro-rebase`.
+- Confirmed the exact commit uses base AArch64 plus many additional KMI lists, including MTK and Transsion, with strict non-listed KMI trimming/enforcement.
+- Captured exact base, MTK, Transsion list blob SHAs and the exact `gki_defconfig` blob SHA.
+- Confirmed the exact source commit's `drivers/Makefile` and `drivers/Kconfig` do not yet contain KSUN integration entries.
+- Complete candidate-kernel export/CRC data and the exact Image.gz-to-vendor-module pairing remain unresolved; NO-GO for installation/flashing remains.
